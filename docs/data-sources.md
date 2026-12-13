@@ -54,3 +54,12 @@ Sources accessed 14 December 2026: [subdivisions and blocks](https://birbhum.gov
 - Three villages named explicitly in individual GP profiles: [Chakaipur / Kusumba](https://birbhumdprdo.in/gpprofile?a_id=108886), [Barshal / Barshal](https://birbhumdprdo.in/gpprofile?a_id=108881), [Chakpara / Kharun](https://birbhumdprdo.in/gpprofile?a_id=108885).
 
 Sources accessed 14 December 2026. These are administrative name snapshots, not independently surveyed boundaries. Internal IDs are not LGD identifiers. Bengali aliases are partial search aids. No new personal contact information, constituency assignment or police jurisdiction is inferred. Existing Ward 1 and Chakaipur representative pilots remain reachable. Remaining villages, wards in other municipalities and database-backed Super Admin editing/bulk import require further source acquisition and a separate additive migration.
+
+## Phase D.3 — Birbhum police and public safety
+
+The [station directory](https://birbhumpolice.wb.gov.in/PoliceStations) lists 28 stations (25 general, two women, one cybercrime); page dated 1 June 2026, accessed 14 December 2026. Public office numbers and email addresses only. The seed adds 25 missing names, preserves the three original rows and all admin edits through existing conflict handling. Existing installations must run the idempotent seed after deployment. PINs are supplied only where checked on official station pages; no fabricated coordinates, officer names or station boundaries. Officer names in existing maintained records are not independently refreshed here. Station office addresses are locality-level references.
+- [Control room](https://birbhumpolice.wb.gov.in/PoliceControlRoom), [SP office](https://birbhumpolice.wb.gov.in/ImportantTelephoneNumbers), [organisation chart](https://birbhumpolice.wb.gov.in/Organisation-Structure)
+- [Public grievance cell](https://birbhumpolice.wb.gov.in/PublicGrievanceCell), [official FIR search](https://birbhumpolice.wb.gov.in/fir-search)
+- Official station details: Sadaipur (10), Md Bazar (11), Panrui (16), Illambazar (17), Margram (21), Mayureswar (22), Nanoor (23), Labpur (24), all under /ps-detail/.
+
+Station emails are source snapshots, separate from editable database phone/name records. Individual SI/DSP names, complete OC/IC refresh and verified address-level jurisdiction mapping remain pending. No automatic case filing or status synchronisation is claimed.

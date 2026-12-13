@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PublicSafety } from "@/components/public-safety";
 export const metadata = { title: "Emergency and legal help | BanglaTrack" };
 export default function Help() {
   return (
@@ -62,6 +63,14 @@ export default function Help() {
         <a href="https://scourtapp.nic.in/lsams/nologin/applicationFiling.action?requestLocale=en">
           Apply for legal aid · অনলাইন আবেদন ও হেল্পলাইন
         </a>
+      </section>
+      <section className="admin-box form-stack">
+        <PublicSafety />
+        <h3>FIR / GD and complaint follow-up · অভিযোগের পরবর্তী পদক্ষেপ</h3>
+        <p>Report the incident to police. Keep your GD reference or FIR copy, and contact the station for the assigned investigating officer. For refusal to record information about a cognizable offence, section 173(4) of BNSS provides a written escalation by post to the Superintendent of Police; seek legal aid if needed.</p>
+        <p lang="bn">থানায় ঘটনা জানান, জিডি নম্বর বা এফআইআরের কপি রাখুন। তদন্তকারী কর্মকর্তার তথ্য থানায় জেনে নিন। আমলযোগ্য অপরাধের তথ্য নথিভুক্ত করতে অস্বীকার করলে আইনি সহায়তা নিয়ে পুলিশ সুপারের কাছে লিখিতভাবে ডাকযোগে জানান।</p>
+        <a href="https://www.indiacode.nic.in/handle/123456789/20099">BNSS · official legislation</a>
+        <p>BanglaTrack is not an official complaint filing service; it stores personal follow-up records only.</p>
       </section>
       <p>Official resources checked 14 Dec 2026.</p>
     </main>

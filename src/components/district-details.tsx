@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { policeContact, matchesPoliceStation, policeDirectorySource, policeSourceDate, policeSourceAccessed } from "@/data/birbhum-police";
+import { PublicSafety } from "./public-safety";
 import { Building2, Landmark, Mail, MapPin, Phone, Search, Shield, UsersRound } from "lucide-react";
 import { Empty, OfficialLink } from "./common";
 import type { Directory, District } from "@/lib/directory";
@@ -85,12 +87,13 @@ export function Police({
         <Shield size={17} />
         <h3>Police jurisdictions</h3>
       </div>
+      {d.slug === "birbhum" && <PublicSafety />}
       {units.length === 0 && <Empty>No jurisdiction has been added for {d.name}.</Empty>}
       <label className="inline-search">
         <Search size={16} />
         <input
-          placeholder="Filter stations or PIN codes"
-          aria-label="Filter stations or PIN codes"
+          placeholder="Filter stations, officers or office PIN"
+          aria-label="Filter stations, officers or office PIN"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -100,9 +103,7 @@ export function Police({
           .filter(
             (s) =>
               s.jurisdiction_id === u.id &&
-              (s.station_name + " " + (s.pin_codes || ""))
-                .toLowerCase()
-                .includes(query.toLowerCase()),
+              matchesPoliceStation(s.station_name, s.pin_codes, s.officer_in_charge, query, d.slug === "birbhum"),
           )
           .sort((a, b) => Number(b.id === initialStation) - Number(a.id === initialStation));
         return (
@@ -133,7 +134,8 @@ export function Police({
                 key={s.id}
               >
                 <strong>{s.station_name}</strong>
-                <p>OC / IC · {s.officer_in_charge || "Not listed"}</p>
+                <p>OC / IC · {s.officer_in_charge || "Confirm with station"}</p>
+                {d.slug === "birbhum" && policeContact(s.station_name) && <small>{policeContact(s.station_name)?.kind} · Official directory snapshot {policeSourceDate}</small>}
                 {(s.address || s.pin_codes) && (
                   <div className="address">
                     <MapPin size={13} />
@@ -143,7 +145,9 @@ export function Police({
                 <div className="contacts">
                   <Telephone phone={s.landline} />
                   <Telephone phone={s.mobile} />
+                  {d.slug === "birbhum" && policeContact(s.station_name) && <a className="text-link" href={"mailto:" + policeContact(s.station_name)?.email}>Email station office (source snapshot)</a>}
                 </div>
+                {d.slug === "birbhum" && <p><a href={policeDirectorySource}>Official station directory</a> · Accessed {policeSourceAccessed}</p>}
               </div>
             ))}
             {filtered.length === 0 && (
