@@ -29,6 +29,7 @@ import { TrackerBadge, TrackerPanel } from "./tracker-panel";
 import { LocalDirectory, pilotAreas } from "./local-directory";
 import { searchBirbhumLocalities } from "@/data/birbhum-localities";
 import { searchDeepLocalities, localityPath } from "@/data/birbhum-deep-localities";
+import { searchLocalRepresentatives } from "@/data/birbhum-representatives";
 
 const tabs = [
   { name: "Overview", icon: Landmark },
@@ -128,6 +129,10 @@ export function Workspace({
         }
         for (const area of searchDeepLocalities(query)) {
           found.push({ district: d.id, title: area.name + " · " + area.kind, detail: d.name + " · " + localityPath(area).slice(0, -1).map((p) => p.name).join(" · "), tab: 0, record: area.id });
+        }
+        for (const { rep, locality } of searchLocalRepresentatives(query)) {
+          if (!found.some((result) => result.district === d.id && result.tab === 0 && result.record === locality.id))
+            found.push({ district: d.id, title: rep.name + " · " + rep.role, detail: localityPath(locality).map((p) => p.name).join(" · "), tab: 0, record: locality.id });
         }
         for (const area of pilotAreas) {
           const terms = [area.title, area.name, area.role, "Rampurhat Birbhum 731224 MP Satabdi Roy"].join(" ").toLowerCase();
