@@ -27,6 +27,7 @@ import { Overview, Police, Assembly } from "./district-details";
 import { TrackerBadge, TrackerPanel } from "./tracker-panel";
 
 import { LocalDirectory, pilotAreas } from "./local-directory";
+import { searchBirbhumLocalities } from "@/data/birbhum-localities";
 
 const tabs = [
   { name: "Overview", icon: Landmark },
@@ -121,6 +122,9 @@ export function Workspace({
             record: s.id,
           });
       if (d.slug === "birbhum") {
+        for (const area of searchBirbhumLocalities(query)) {
+          found.push({ district: d.id, title: area.name + " · " + area.kind, detail: (area.subdivision ? area.subdivision + " subdivision · " : "") + d.name + (area.pin ? " · Office PIN " + area.pin : ""), tab: 0, record: area.id });
+        }
         for (const area of pilotAreas) {
           const terms = [area.title, area.name, area.role, "Rampurhat Birbhum 731224 MP Satabdi Roy"].join(" ").toLowerCase();
           if (terms.includes(q)) found.push({ district: d.id, title: area.title, detail: area.role + " · " + area.name, tab: 0, record: area.id });
@@ -264,7 +268,7 @@ export function Workspace({
               <input
                 ref={searchRef}
                 role="combobox"
-                aria-label="Search district, police station, PIN code or MLA"
+                aria-label="Search district, locality, police station, PIN code or representative"
                 aria-expanded={searching && Boolean(query.trim())}
                 aria-controls="atlas-results"
                 aria-activedescendant={

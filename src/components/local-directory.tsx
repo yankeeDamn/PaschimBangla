@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { Directory } from "@/lib/directory";
+import { birbhumLocalities, sourceChecked } from "@/data/birbhum-localities";
 
 export const pilotAreas = [
   {
@@ -33,6 +34,7 @@ export function LocalDirectory({
 }) {
   const [id, setId] = useState(initialArea ?? 0);
   const area = pilotAreas.find((a) => a.id === id);
+  const locality = birbhumLocalities.find((entry) => entry.id === id);
   const mla = data.mlas.find(
     (m) => m.district_id === districtId && m.constituency_no === 291,
   );
@@ -46,16 +48,33 @@ export function LocalDirectory({
     >
       <h3>Who represents my area?</h3>
       <label>
-        Choose your ward or village
+        Choose your locality or pilot ward / village
         <select value={id} onChange={(e) => setId(Number(e.target.value))}>
-          <option value={0}>Select a Rampurhat pilot area</option>
-          {pilotAreas.map((a) => (
-            <option key={a.id} value={a.id}>
-              {a.title}
-            </option>
+          <option value={0}>Select a Birbhum locality</option>
+          <optgroup label="Rampurhat representative pilot">
+            {pilotAreas.map((a) => (
+              <option key={a.id} value={a.id}>{a.title}</option>
+            ))}
+          </optgroup>
+          {(["Subdivision", "Development block", "Municipality"] as const).map((kind) => (
+            <optgroup key={kind} label={kind}>
+              {birbhumLocalities.filter((entry) => entry.kind === kind).map((entry) => (
+                <option key={entry.id} value={entry.id}>{entry.name}{entry.subdivision ? " · " + entry.subdivision : ""}</option>
+              ))}
+            </optgroup>
           ))}
         </select>
       </label>
+      {locality && (
+        <article aria-live="polite">
+          <small>{locality.kind}</small>
+          <h4>{locality.name}</h4>
+          <p>{locality.subdivision ? locality.subdivision + " subdivision · " : ""}Birbhum</p>
+          {locality.pin && <p>Municipal office PIN · {locality.pin}</p>}
+          <p><a href={locality.source}>Official district directory</a> · Source accessed {sourceChecked}</p>
+          <p>Local representative and police jurisdiction mappings are not verified for this entry. Use the district directory and confirm with the relevant office. An office PIN does not establish your jurisdiction.</p>
+        </article>
+      )}
       {area && (
         <div className="form-stack" aria-live="polite">
           <article>
