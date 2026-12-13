@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { Directory } from "@/lib/directory";
 import { sourceChecked } from "@/data/birbhum-localities";
+import { Representatives } from "./representatives";
 import { civicLocalities, deepSourceAccessed, localityChildren, localityPath } from "@/data/birbhum-deep-localities";
 
 export const pilotAreas = [
@@ -37,9 +38,7 @@ export function LocalDirectory({
   const area = pilotAreas.find((a) => a.id === id);
   const locality = civicLocalities.find((entry) => entry.id === id);
   const children = locality ? localityChildren(locality.id) : [];
-  const mla = data.mlas.find(
-    (m) => m.district_id === districtId && m.constituency_no === 291,
-  );
+
   const station = data.stations.find(
     (s) => s.district_id === districtId && s.station_name === "Rampurhat",
   );
@@ -90,50 +89,12 @@ export function LocalDirectory({
           {locality.id === 2001 && <button type="button" className="text-link" onClick={() => setId(1)}>Open existing Ward 1 representative pilot</button>}
           {locality.id === 3001 && <button type="button" className="text-link" onClick={() => setId(2)}>Open existing Chakaipur representative pilot</button>}
           <p>Village coverage is a limited pilot. Other municipal ward directories are not yet indexed.</p>
-          <p>Local representative and police jurisdiction mappings are not verified for this entry. Use the district directory and confirm with the relevant office. An office PIN does not establish your jurisdiction.</p>
+          <p>Police jurisdiction is not verified for this entry. Confirm with the relevant station. An office PIN does not establish your jurisdiction.</p>
         </article>
       )}
+      <Representatives locality={locality ?? civicLocalities.find((entry) => entry.id === (id === 1 ? 2001 : id === 2 ? 3001 : 0))} data={data} districtId={districtId} />
       {area && (
         <div className="form-stack" aria-live="polite">
-          <article>
-            <small>{area.role}</small>
-            <h4>{area.name}</h4>
-            <p>{area.office}</p>
-            <a className="text-link" href={"mailto:" + area.email}>
-              {area.email}
-            </a>
-            <p>
-              <a href={area.url}>Local authority directory</a> · Checked 14 Dec
-              2026
-            </p>
-          </article>
-          <article>
-            <small>MP · Birbhum parliamentary constituency</small>
-            <h4>Satabdi Roy</h4>
-            <a className="text-link" href="mailto:satabdi.roy@mpls.sansad.in">
-              Email parliamentary office
-            </a>
-            <p>
-              <a href="https://sansad.in/ls/members/biography/4506">
-                Lok Sabha profile
-              </a>{" "}
-              · Checked 14 Dec 2026
-            </p>
-          </article>
-          {mla && (
-            <article>
-              <small>
-                MLA · {mla.constituency_name} ({mla.constituency_no})
-              </small>
-              <h4>{mla.mla_name}</h4>
-              <p>
-                {mla.party} {mla.contact_info}
-              </p>
-              <a href="https://results.eci.gov.in/">
-                Election Commission results
-              </a>
-            </article>
-          )}
           <article>
             <small>Police and investigating officer</small>
             <h4>Rampurhat Police Station</h4>
