@@ -42,3 +42,7 @@ The seed lists the 2026 assembly election winners for seats 158–168 and 275–
 - [BNSS section 173 and FIR procedure](https://bprd.mha.gov.in/uploads/pdf/Final_BNSS.pdf)
 - [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/) and [tracking instructions](https://www.cybercrime.gov.in/webform/FAQ.aspx)
 - [West Bengal RTI filing and first appeals](https://rtionline.wb.gov.in/aspx/index.aspx) and [Right to Information Act, sections 7 and 19](https://www.indiacode.nic.in/bitstream/123456789/13072/1/rti_act_2005.pdf)
+
+## Phase D.1 — Birbhum administrative locality pilot
+
+Sources accessed 14 December 2026: [subdivisions and blocks](https://birbhum.gov.in/sub-divisions-and-blocks/) (page last updated 29 October 2021) and [municipalities](https://birbhum.gov.in/public-utility-category/municipality/) (page last updated 27 November 2026). The locality index contains 3 subdivisions, 19 development blocks and 6 municipalities. English and Bengali aliases are search aids, not official boundary data. Municipal PIN codes describe offices, not entire service areas. No electoral or police mappings are inferred. The existing two representative pilot entries are unchanged. Full village, ward and gram panchayat coverage and admin-managed locality records remain future work.
