@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import type { Directory } from "@/lib/directory";
-import { birbhumLocalities, sourceChecked } from "@/data/birbhum-localities";
+import { sourceChecked } from "@/data/birbhum-localities";
+import { civicLocalities, deepSourceAccessed, localityChildren, localityPath } from "@/data/birbhum-deep-localities";
 
 export const pilotAreas = [
   {
@@ -34,7 +35,8 @@ export function LocalDirectory({
 }) {
   const [id, setId] = useState(initialArea ?? 0);
   const area = pilotAreas.find((a) => a.id === id);
-  const locality = birbhumLocalities.find((entry) => entry.id === id);
+  const locality = civicLocalities.find((entry) => entry.id === id);
+  const children = locality ? localityChildren(locality.id) : [];
   const mla = data.mlas.find(
     (m) => m.district_id === districtId && m.constituency_no === 291,
   );
@@ -56,10 +58,10 @@ export function LocalDirectory({
               <option key={a.id} value={a.id}>{a.title}</option>
             ))}
           </optgroup>
-          {(["Subdivision", "Development block", "Municipality"] as const).map((kind) => (
+          {(["Subdivision", "Development block", "Municipality", "Gram panchayat", "Municipal ward", "Village"] as const).map((kind) => (
             <optgroup key={kind} label={kind}>
-              {birbhumLocalities.filter((entry) => entry.kind === kind).map((entry) => (
-                <option key={entry.id} value={entry.id}>{entry.name}{entry.subdivision ? " · " + entry.subdivision : ""}</option>
+              {civicLocalities.filter((entry) => entry.kind === kind).map((entry) => (
+                <option key={entry.id} value={entry.id}>{localityPath(entry).map((part) => part.name).join(" / ")}</option>
               ))}
             </optgroup>
           ))}
@@ -69,9 +71,25 @@ export function LocalDirectory({
         <article aria-live="polite">
           <small>{locality.kind}</small>
           <h4>{locality.name}</h4>
-          <p>{locality.subdivision ? locality.subdivision + " subdivision · " : ""}Birbhum</p>
-          {locality.pin && <p>Municipal office PIN · {locality.pin}</p>}
-          <p><a href={locality.source}>Official district directory</a> · Source accessed {sourceChecked}</p>
+          <nav aria-label="Administrative hierarchy" className="form-stack">
+            <small>Birbhum</small>
+            {localityPath(locality).map((part) => (
+              <button key={part.id} type="button" className="text-link" disabled={part.id === locality.id} onClick={() => setId(part.id)}>{part.kind} · {part.name}</button>
+            ))}
+          </nav>
+          {"pin" in locality && locality.pin && <p>Municipal office PIN · {locality.pin}</p>}
+          <p><a href={locality.source}>Official source directory</a> · Source accessed {"parentId" in locality ? deepSourceAccessed : sourceChecked}</p>
+          {children.length > 0 && (
+            <label>Browse within {locality.name}
+              <select value="" onChange={(e) => { if (e.target.value) setId(Number(e.target.value)); }}>
+                <option value="">Select a child locality</option>
+                {children.map((child) => <option key={child.id} value={child.id}>{child.name} · {child.kind}</option>)}
+              </select>
+            </label>
+          )}
+          {locality.id === 2001 && <button type="button" className="text-link" onClick={() => setId(1)}>Open existing Ward 1 representative pilot</button>}
+          {locality.id === 3001 && <button type="button" className="text-link" onClick={() => setId(2)}>Open existing Chakaipur representative pilot</button>}
+          <p>Village coverage is a limited pilot. Other municipal ward directories are not yet indexed.</p>
           <p>Local representative and police jurisdiction mappings are not verified for this entry. Use the district directory and confirm with the relevant office. An office PIN does not establish your jurisdiction.</p>
         </article>
       )}

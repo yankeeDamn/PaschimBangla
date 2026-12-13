@@ -46,3 +46,11 @@ The seed lists the 2026 assembly election winners for seats 158–168 and 275–
 ## Phase D.1 — Birbhum administrative locality pilot
 
 Sources accessed 14 December 2026: [subdivisions and blocks](https://birbhum.gov.in/sub-divisions-and-blocks/) (page last updated 29 October 2021) and [municipalities](https://birbhum.gov.in/public-utility-category/municipality/) (page last updated 27 November 2026). The locality index contains 3 subdivisions, 19 development blocks and 6 municipalities. English and Bengali aliases are search aids, not official boundary data. Municipal PIN codes describe offices, not entire service areas. No electoral or police mappings are inferred. The existing two representative pilot entries are unchanged. Full village, ward and gram panchayat coverage and admin-managed locality records remain future work.
+
+## Phase D.1b — deep locality pilot
+
+- [Birbhum DPRDO gram panchayat register](https://birbhumdprdo.in/reportps): 167 source-listed GPs, grouped into 19 existing development blocks.
+- [Rampurhat municipal ward directory](https://rampurhatmunicipality.in/councilors.html): wards 1–18.
+- Three villages named explicitly in individual GP profiles: [Chakaipur / Kusumba](https://birbhumdprdo.in/gpprofile?a_id=108886), [Barshal / Barshal](https://birbhumdprdo.in/gpprofile?a_id=108881), [Chakpara / Kharun](https://birbhumdprdo.in/gpprofile?a_id=108885).
+
+Sources accessed 14 December 2026. These are administrative name snapshots, not independently surveyed boundaries. Internal IDs are not LGD identifiers. Bengali aliases are partial search aids. No new personal contact information, constituency assignment or police jurisdiction is inferred. Existing Ward 1 and Chakaipur representative pilots remain reachable. Remaining villages, wards in other municipalities and database-backed Super Admin editing/bulk import require further source acquisition and a separate additive migration.
