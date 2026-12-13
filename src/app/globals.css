@@ -1910,3 +1910,7 @@ label small {
 .map-marker:hover {
   filter: brightness(1.12);
 }
+
+.help-link {display:block;width:fit-content;max-width:96%;margin:8px auto;color:#164e42;text-decoration:underline;font-weight:600}
+.help-page {max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+.help-page a:not(.btn),[aria-label="Local representatives"] a {color:#175c49;text-decoration:underline}

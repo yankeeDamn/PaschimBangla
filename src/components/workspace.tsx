@@ -26,6 +26,8 @@ import { DistrictMap, type MapCount, type MapFocus, type StationPin } from "./ma
 import { Overview, Police, Assembly } from "./district-details";
 import { TrackerBadge, TrackerPanel } from "./tracker-panel";
 
+import { LocalDirectory, pilotAreas } from "./local-directory";
+
 const tabs = [
   { name: "Overview", icon: Landmark },
   { name: "Police & Thanas", icon: Shield },
@@ -118,6 +120,12 @@ export function Workspace({
             tab: 1,
             record: s.id,
           });
+      if (d.slug === "birbhum") {
+        for (const area of pilotAreas) {
+          const terms = [area.title, area.name, area.role, "Rampurhat Birbhum 731224 MP Satabdi Roy"].join(" ").toLowerCase();
+          if (terms.includes(q)) found.push({ district: d.id, title: area.title, detail: area.role + " · " + area.name, tab: 0, record: area.id });
+        }
+      }
       for (const m of data.mlas.filter((m) => m.district_id === d.id))
         if ((m.mla_name + " " + m.constituency_name).toLowerCase().includes(q))
           found.push({
@@ -179,6 +187,7 @@ export function Workspace({
           <Account user={user} />
         </div>
       </header>
+      <a className="help-link" href="/help">Emergency &amp; legal help · জরুরি ও আইনি সহায়তা</a>
       <div className="workspace-top">
         <div>
           <span className="eyebrow">
@@ -263,7 +272,7 @@ export function Workspace({
                 }
                 value={query}
                 onFocus={() => setSearching(true)}
-                placeholder="Search district, station, PIN or MLA"
+                placeholder="Search place, PIN or representative"
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setSearching(true);
@@ -433,7 +442,10 @@ export function Workspace({
               </div>
               <div className="drawer-scroll" ref={drawer} role="tabpanel">
                 {tab === 0 ? (
-                  <Overview data={data} district={district} />
+                  <>
+                    {district.slug === "birbhum" && <LocalDirectory key={district.id+"-"+matchTab+"-"+record} data={data} districtId={district.id} initialArea={matchTab === 0 ? record : undefined} />}
+                    <Overview data={data} district={district} />
+                  </>
                 ) : tab === 1 ? (
                   <Police
                     key={district.id + "-" + record}
