@@ -28,6 +28,7 @@ import { TrackerBadge, TrackerPanel } from "./tracker-panel";
 
 import { LocalDirectory, pilotAreas } from "./local-directory";
 import { searchBirbhumLocalities } from "@/data/birbhum-localities";
+import { searchDeepLocalities, localityPath } from "@/data/birbhum-deep-localities";
 
 const tabs = [
   { name: "Overview", icon: Landmark },
@@ -124,6 +125,9 @@ export function Workspace({
       if (d.slug === "birbhum") {
         for (const area of searchBirbhumLocalities(query)) {
           found.push({ district: d.id, title: area.name + " · " + area.kind, detail: (area.subdivision ? area.subdivision + " subdivision · " : "") + d.name + (area.pin ? " · Office PIN " + area.pin : ""), tab: 0, record: area.id });
+        }
+        for (const area of searchDeepLocalities(query)) {
+          found.push({ district: d.id, title: area.name + " · " + area.kind, detail: d.name + " · " + localityPath(area).slice(0, -1).map((p) => p.name).join(" · "), tab: 0, record: area.id });
         }
         for (const area of pilotAreas) {
           const terms = [area.title, area.name, area.role, "Rampurhat Birbhum 731224 MP Satabdi Roy"].join(" ").toLowerCase();
