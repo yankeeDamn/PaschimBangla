@@ -1,0 +1,219 @@
+[
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 158,
+    "constituency_name": "Kolkata Port",
+    "mla_name": "Firhad Hakim",
+    "party": "All India Trinamool Congress"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 159,
+    "constituency_name": "Bhabanipur",
+    "mla_name": "Adhikari Suvendu",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 160,
+    "constituency_name": "Rashbehari",
+    "mla_name": "Dasgupta Swapan",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 161,
+    "constituency_name": "Ballygunge",
+    "mla_name": "Sobhandeb Chattopadhyay",
+    "party": "All India Trinamool Congress"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 162,
+    "constituency_name": "Chowrangee",
+    "mla_name": "Bandyopadhyay Nayna",
+    "party": "All India Trinamool Congress"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 163,
+    "constituency_name": "Entally",
+    "mla_name": "Sandipan Saha",
+    "party": "All India Trinamool Congress"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 164,
+    "constituency_name": "Beleghata",
+    "mla_name": "Kunal Kumar Ghosh",
+    "party": "All India Trinamool Congress"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 165,
+    "constituency_name": "Jorasanko",
+    "mla_name": "Vijay Ojha",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 166,
+    "constituency_name": "Shyampukur",
+    "mla_name": "Purnima Chakraborty",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 167,
+    "constituency_name": "Maniktola",
+    "mla_name": "Tapas Roy",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "kolkata",
+    "constituency_no": 168,
+    "constituency_name": "Kashipur-Belgachhia",
+    "mla_name": "Ritesh Tiwari",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "paschim-bardhaman",
+    "constituency_no": 275,
+    "constituency_name": "Pandabeswar",
+    "mla_name": "Jitendra Kumar Tewari",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "paschim-bardhaman",
+    "constituency_no": 276,
+    "constituency_name": "Durgapur Purba",
+    "mla_name": "Chandra Sekhar Banerjee",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "paschim-bardhaman",
+    "constituency_no": 277,
+    "constituency_name": "Durgapur Paschim",
+    "mla_name": "Lakshman Chandra Ghorui",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "paschim-bardhaman",
+    "constituency_no": 278,
+    "constituency_name": "Raniganj",
+    "mla_name": "Partha Ghosh",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "paschim-bardhaman",
+    "constituency_no": 279,
+    "constituency_name": "Jamuria",
+    "mla_name": "Dr. Bijan Mukherjee",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "paschim-bardhaman",
+    "constituency_no": 280,
+    "constituency_name": "Asansol Dakshin",
+    "mla_name": "Agnimitra Paul",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "paschim-bardhaman",
+    "constituency_no": 281,
+    "constituency_name": "Asansol Uttar",
+    "mla_name": "Krishnendu Mukherjee",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "paschim-bardhaman",
+    "constituency_no": 282,
+    "constituency_name": "Kulti",
+    "mla_name": "Ajay Kumar Poddar",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "paschim-bardhaman",
+    "constituency_no": 283,
+    "constituency_name": "Barabani",
+    "mla_name": "Arijit Roy",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 284,
+    "constituency_name": "Dubrajpur",
+    "mla_name": "Anup Kumar Saha",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 285,
+    "constituency_name": "Suri",
+    "mla_name": "Jagannath Chattopadhyay",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 286,
+    "constituency_name": "Bolpur",
+    "mla_name": "Chandranath Sinha",
+    "party": "All India Trinamool Congress"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 287,
+    "constituency_name": "Nanoor",
+    "mla_name": "Bidhan Chandra Majhi",
+    "party": "All India Trinamool Congress"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 288,
+    "constituency_name": "Labhpur",
+    "mla_name": "Debasis Ojha (Haku Da)",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 289,
+    "constituency_name": "Sainthia",
+    "mla_name": "Krishna Kanta Saha",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 290,
+    "constituency_name": "Mayureswar",
+    "mla_name": "Dudh Kumar Mondal",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 291,
+    "constituency_name": "Rampurhat",
+    "mla_name": "Dhruba Saha",
+    "party": "Bharatiya Janata Party"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 292,
+    "constituency_name": "Hansan",
+    "mla_name": "Fayezul Haque (Kajal Sk)",
+    "party": "All India Trinamool Congress"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 293,
+    "constituency_name": "Nalhati",
+    "mla_name": "Rajendra Prasad Singh(Raju Singh)",
+    "party": "All India Trinamool Congress"
+  },
+  {
+    "district_slug": "birbhum",
+    "constituency_no": 294,
+    "constituency_name": "Murarai",
+    "mla_name": "Dr. Mosarraf Hossain",
+    "party": "All India Trinamool Congress"
+  }
+]

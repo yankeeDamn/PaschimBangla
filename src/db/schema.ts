@@ -1,0 +1,230 @@
+import { relations, sql } from "drizzle-orm";
+import {
+  check,
+  date,
+  doublePrecision,
+  foreignKey,
+  index,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+  unique,
+  uuid,
+} from "drizzle-orm/pg-core";
+import { roles, statuses, type GuideSnapshot, type GuideStep, type Helpline } from "../lib/model";
+
+export const roleEnum = pgEnum("user_role", roles);
+export const statusEnum = pgEnum("tracker_status", statuses);
+const updated = () =>
+  timestamp("updated_at", { withTimezone: true, mode: "string" }).defaultNow().notNull();
+
+export const users = pgTable(
+  "users",
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    name: text().notNull(),
+    email: text().notNull().unique(),
+    password_hash: text().notNull(),
+    role: roleEnum().notNull().default("CUSTOMER"),
+    created_at: timestamp({ withTimezone: true, mode: "string" }).defaultNow().notNull(),
+  },
+  (t) => [check("users_normal_email", sql.raw("email = lower(trim(email))"))],
+);
+export const sessions = pgTable(
+  "sessions",
+  {
+    token_hash: text().primaryKey(),
+    user_id: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    expires_at: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [index("sessions_expiry").on(t.expires_at)],
+);
+export const authWindows = pgTable(
+  "auth_windows",
+  {
+    key: text().primaryKey(),
+    attempts: integer().notNull(),
+    expires_at: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [index("auth_windows_expiry").on(t.expires_at)],
+);
+
+export const stateGovernance = pgTable(
+  "state_governance",
+  {
+    id: serial().primaryKey(),
+    state_name: text().notNull().default("West Bengal"),
+    ruling_party: text(),
+    chief_minister: text(),
+    governor: text(),
+    emergency_helplines: jsonb().$type<Helpline[]>().notNull().default([]),
+    updated_at: updated(),
+  },
+  (t) => [check("one_state", sql.raw("id = 1"))],
+);
+export const districts = pgTable("districts", {
+  id: serial().primaryKey(),
+  name: text().notNull().unique(),
+  slug: text().notNull().unique(),
+  division: text().notNull(),
+  geojson_key: text().notNull().unique(),
+  hq_town: text(),
+  dm_name: text(),
+  dm_phone: text(),
+  dm_email: text(),
+  official_portal_url: text(),
+  updated_at: updated(),
+});
+export const jurisdictions = pgTable(
+  "police_jurisdictions",
+  {
+    id: serial().primaryKey(),
+    district_id: integer()
+      .notNull()
+      .references(() => districts.id, { onDelete: "cascade" }),
+    jurisdiction_name: text().notNull(),
+    head_designation: text().notNull(),
+    officer_name: text(),
+    control_room_phone: text(),
+    official_email: text(),
+    updated_at: updated(),
+  },
+  (t) => [
+    unique("jurisdiction_district_name").on(t.district_id, t.jurisdiction_name),
+    unique("jurisdiction_district_id").on(t.district_id, t.id),
+    check(
+      "jurisdiction_designation",
+      sql.raw(
+        "head_designation in ('Superintendent of Police (SP)', 'Commissioner of Police (CP)')",
+      ),
+    ),
+  ],
+);
+export const stations = pgTable(
+  "police_stations",
+  {
+    id: serial().primaryKey(),
+    district_id: integer()
+      .notNull()
+      .references(() => districts.id, { onDelete: "cascade" }),
+    jurisdiction_id: integer().notNull(),
+    station_name: text().notNull(),
+    officer_in_charge: text(),
+    pin_codes: text(),
+    landline: text(),
+    mobile: text(),
+    address: text(),
+    latitude: doublePrecision(),
+    longitude: doublePrecision(),
+  },
+  (t) => [
+    foreignKey({
+      name: "station_jurisdiction_in_district",
+      columns: [t.district_id, t.jurisdiction_id],
+      foreignColumns: [jurisdictions.district_id, jurisdictions.id],
+    }).onDelete("cascade"),
+    unique("station_jurisdiction_name").on(t.jurisdiction_id, t.station_name),
+    unique("station_district_id").on(t.district_id, t.id),
+    check(
+      "station_map_point",
+      sql.raw(
+        "(latitude IS NULL AND longitude IS NULL) OR (latitude IS NOT NULL AND longitude IS NOT NULL AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180)",
+      ),
+    ),
+  ],
+);
+export const mlas = pgTable(
+  "mlas",
+  {
+    id: serial().primaryKey(),
+    district_id: integer()
+      .notNull()
+      .references(() => districts.id, { onDelete: "cascade" }),
+    constituency_no: integer().notNull().unique(),
+    constituency_name: text().notNull(),
+    mla_name: text().notNull(),
+    party: text().notNull(),
+    contact_info: text(),
+  },
+  (t) => [index("mlas_district").on(t.district_id)],
+);
+export const guides = pgTable("action_guides", {
+  id: serial().primaryKey(),
+  category: text().notNull().unique(),
+  title: text().notNull(),
+  steps: jsonb().$type<GuideStep[]>().notNull(),
+  required_documents: jsonb().$type<string[]>().notNull().default([]),
+  timeline: text().notNull().default(""),
+  updated_at: updated(),
+});
+export const trackers = pgTable(
+  "customer_trackers",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    user_id: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    district_id: integer()
+      .notNull()
+      .references(() => districts.id, { onDelete: "restrict" }),
+    police_station_id: integer().references(() => stations.id, { onDelete: "set null" }),
+    category: text().notNull(),
+    reference_number: text().notNull(),
+    title: text().notNull(),
+    status: statusEnum().notNull().default("PENDING"),
+    filed_date: date().notNull(),
+    next_followup_date: date(),
+    notes: text(),
+    completed_checklist_steps: jsonb().$type<number[]>().notNull().default([]),
+    guide_snapshot: jsonb().$type<GuideSnapshot>(),
+    updated_at: updated(),
+  },
+  (t) => [
+    foreignKey({
+      name: "tracker_station_in_district",
+      columns: [t.district_id, t.police_station_id],
+      foreignColumns: [stations.district_id, stations.id],
+    }),
+    index("tracker_owner_district").on(t.user_id, t.district_id),
+  ],
+);
+
+export const userRelations = relations(users, ({ many }) => ({
+  trackers: many(trackers),
+  sessions: many(sessions),
+}));
+export const sessionRelations = relations(sessions, ({ one }) => ({
+  user: one(users, { fields: [sessions.user_id], references: [users.id] }),
+}));
+export const districtRelations = relations(districts, ({ many }) => ({
+  jurisdictions: many(jurisdictions),
+  stations: many(stations),
+  mlas: many(mlas),
+  trackers: many(trackers),
+}));
+export const jurisdictionRelations = relations(jurisdictions, ({ one, many }) => ({
+  district: one(districts, { fields: [jurisdictions.district_id], references: [districts.id] }),
+  stations: many(stations),
+}));
+export const stationRelations = relations(stations, ({ one, many }) => ({
+  district: one(districts, { fields: [stations.district_id], references: [districts.id] }),
+  jurisdiction: one(jurisdictions, {
+    fields: [stations.jurisdiction_id],
+    references: [jurisdictions.id],
+  }),
+  trackers: many(trackers),
+}));
+export const mlaRelations = relations(mlas, ({ one }) => ({
+  district: one(districts, { fields: [mlas.district_id], references: [districts.id] }),
+}));
+export const trackerRelations = relations(trackers, ({ one }) => ({
+  user: one(users, { fields: [trackers.user_id], references: [users.id] }),
+  district: one(districts, { fields: [trackers.district_id], references: [districts.id] }),
+  station: one(stations, { fields: [trackers.police_station_id], references: [stations.id] }),
+}));

@@ -1,0 +1,44 @@
+# BanglaTrack starter data
+
+Reviewed on 13 December 2026. Office and election records are snapshots. The Super Admin can amend individual records or import transfer lists. A blank contact means a maintained value is unavailable.
+
+## Geography
+
+The 23 district polygons are decoded from the state-specific 2019 TopoJSON release. The GeoJSON retains the upstream district property, including **Maldah**, **Medinipur East** and **Medinipur West**. Shared boundary arcs were decoded before rounding to five decimal places. Faint neighboring-state outlines use the same dataset. The included MIT notice covers these map assets.
+
+- [Upstream boundary source at the pinned revision](https://github.com/guneetnarula/indian-district-boundaries/tree/d0347469bf845b96dd98fc61e80a28a8235190eb/topojson/state-wise)
+- [Boundary licence](../public/maps/BOUNDARY-LICENSE.txt)
+- [Government of West Bengal district directory](https://wb.gov.in/government-district-and-localgovt.aspx)
+- [Government district profile with division assignments, page 3](https://wbmsmeefc.wb.gov.in/documents/district_profiles/district_profile_SOUTH_24_PARAGANAS.pdf)
+
+## State and district offices
+
+- [Chief Minister](https://wb.gov.in/government-meet-the-chief-minister.aspx) and [Governor](https://wb.gov.in/government-meet-the-governor.aspx)
+- [West Bengal Police emergency numbers](https://wbpolice.gov.in/wbp/Common/WBP_Emergency_Dial.aspx)
+- [Birbhum District Magistrate](https://birbhum.gov.in/dm-profiles/)
+- [Paschim Bardhaman District Magistrate](https://paschimbardhaman.gov.in/district-magistrate-office/)
+- [Kolkata Collector of Stamp and Revenue](https://kolkatacollectorate.wb.gov.in/whos-who/)
+
+## Police directory and map pins
+
+PIN codes identify station addresses. A postal-code search is a way to find directory records. Police jurisdiction for a particular incident must be confirmed with the station.
+
+- [Birbhum control room](https://birbhumpolice.wb.gov.in/PoliceControlRoom) and [station directory](https://birbhumpolice.wb.gov.in/PoliceStations)
+- [Suri](https://birbhumpolice.wb.gov.in/ps-detail/1), [Rampurhat](https://birbhumpolice.wb.gov.in/ps-detail/14) and [Bolpur](https://birbhumpolice.wb.gov.in/ps-detail/13)
+- [Asansol-Durgapur directory](https://asansoldurgapurpolice.wb.gov.in/ImportantTelephoneNumbers), [Asansol South](https://asansoldurgapurpolice.wb.gov.in/ps-detail/4), [Durgapur](https://asansoldurgapurpolice.wb.gov.in/ps-detail/11), [Raniganj](https://asansoldurgapurpolice.wb.gov.in/ps-detail/21) and [Kulti](https://asansoldurgapurpolice.wb.gov.in/ps-detail/18)
+- [Kolkata officers, control room and stations](https://kolkatapolice.gov.in/contact/) and [Kolkata Police leadership](https://kolkatapolice.gov.in/hierarchy/)
+
+Station markers are locality-scale points. The Birbhum and Paschim Bardhaman samples use rounded centres of the station maps embedded in the police directory. The Kolkata points use the public Bowbazar and Park Street location listings. Administrators can supply more precise positions in the station editor.
+
+- [Bowbazar point, © OpenStreetMap contributors](https://www.openstreetmap.org/node/9609217317) and [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+- [Park Street location](https://in.near-place.com/park-street-police-station-89-park-street-kolkata)
+
+## Assembly and citizen guides
+
+The seed lists the 2026 assembly election winners for seats 158–168 and 275–294. Their constituency numbers and names support directory searches. The October by-election list was checked for subsequent changes in these seats.
+
+- [May 2026 constituency results, compiled list](https://voterslist.in/wp-content/uploads/2026/05/west-bengal-election-results-2026-winners-list.pdf) and [constituency-wise results](https://indianexpress.com/article/india/west-bengal-assembly-election-results-2026-winners-constituency-wise-seat-wise-full-list-10665665/)
+- [Election Commission of India October by-election results](https://results.eci.gov.in/ResultAcByeOct2026/)
+- [BNSS section 173 and FIR procedure](https://bprd.mha.gov.in/uploads/pdf/Final_BNSS.pdf)
+- [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/) and [tracking instructions](https://www.cybercrime.gov.in/webform/FAQ.aspx)
+- [West Bengal RTI filing and first appeals](https://rtionline.wb.gov.in/aspx/index.aspx) and [Right to Information Act, sections 7 and 19](https://www.indiacode.nic.in/bitstream/123456789/13072/1/rti_act_2005.pdf)
