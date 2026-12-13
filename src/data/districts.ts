@@ -1,0 +1,41 @@
+import type { divisions } from "../lib/model";
+type Entry = [
+  name: string,
+  division: (typeof divisions)[number],
+  headquarters: string,
+  domain: string,
+  boundaryKey?: string,
+];
+const entries: Entry[] = [
+  ["Alipurduar", "Jalpaiguri", "Alipurduar", "alipurduar.gov.in"],
+  ["Bankura", "Medinipur", "Bankura", "bankura.gov.in"],
+  ["Birbhum", "Burdwan", "Suri", "birbhum.gov.in"],
+  ["Cooch Behar", "Jalpaiguri", "Cooch Behar", "coochbehar.gov.in"],
+  ["Dakshin Dinajpur", "Malda", "Balurghat", "ddinajpur.nic.in"],
+  ["Darjeeling", "Jalpaiguri", "Darjeeling", "darjeeling.gov.in"],
+  ["Hooghly", "Burdwan", "Chinsurah", "hooghly.nic.in"],
+  ["Howrah", "Presidency", "Howrah", "howrah.gov.in"],
+  ["Jalpaiguri", "Jalpaiguri", "Jalpaiguri", "jalpaiguri.gov.in"],
+  ["Jhargram", "Medinipur", "Jhargram", "jhargram.gov.in"],
+  ["Kalimpong", "Jalpaiguri", "Kalimpong", "kalimpong.gov.in"],
+  ["Kolkata", "Presidency", "Kolkata", "kolkatacollectorate.wb.gov.in"],
+  ["Malda", "Malda", "English Bazar", "malda.gov.in", "Maldah"],
+  ["Murshidabad", "Malda", "Berhampore", "murshidabad.gov.in"],
+  ["Nadia", "Presidency", "Krishnanagar", "nadia.gov.in"],
+  ["North 24 Parganas", "Presidency", "Barasat", "north24parganas.gov.in"],
+  ["Paschim Bardhaman", "Burdwan", "Asansol", "paschimbardhaman.gov.in"],
+  ["Paschim Medinipur", "Medinipur", "Medinipur", "paschimmedinipur.gov.in", "Medinipur West"],
+  ["Purba Bardhaman", "Burdwan", "Bardhaman", "purbabardhaman.nic.in"],
+  ["Purba Medinipur", "Medinipur", "Tamluk", "purbamedinipur.gov.in", "Medinipur East"],
+  ["Purulia", "Medinipur", "Purulia", "purulia.gov.in"],
+  ["South 24 Parganas", "Presidency", "Alipore", "s24pgs.gov.in"],
+  ["Uttar Dinajpur", "Malda", "Raiganj", "uttardinajpur.gov.in"],
+];
+export const districtSeed = entries.map(([name, division, hq_town, domain, key]) => ({
+  name,
+  slug: name.toLowerCase().replaceAll(" ", "-"),
+  division,
+  geojson_key: key ?? name,
+  hq_town,
+  official_portal_url: "https://" + domain + "/",
+}));

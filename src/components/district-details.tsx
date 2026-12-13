@@ -1,0 +1,195 @@
+import { useState } from "react";
+import { Building2, Landmark, Mail, MapPin, Phone, Search, Shield, UsersRound } from "lucide-react";
+import { Empty, OfficialLink } from "./common";
+import type { Directory, District } from "@/lib/directory";
+export function Telephone({ phone }: { phone?: string | null }) {
+  if (!phone) return null;
+  return (
+    <a className="text-link" href={"tel:" + phone.replace(/[^\d+]/g, "")}>
+      <Phone size={14} />
+      {phone}
+    </a>
+  );
+}
+export function Overview({ district: d, data }: { district: District; data: Directory }) {
+  return (
+    <div className="drawer-content">
+      <div className="section-head">
+        <Landmark size={17} />
+        <h3>District administration</h3>
+      </div>
+      <dl className="facts">
+        <div>
+          <dt>Headquarters</dt>
+          <dd>{d.hq_town || "Not listed"}</dd>
+        </div>
+        <div>
+          <dt>Division</dt>
+          <dd>{d.division}</dd>
+        </div>
+      </dl>
+      <div className="office-card">
+        <span className="mini-tag">
+          {d.geojson_key === "Kolkata" ? "Collector (Stamp & Revenue)" : "District magistrate"}
+        </span>
+        <h4>{d.dm_name || "Officer name not listed"}</h4>
+        <Telephone phone={d.dm_phone} />
+        {d.dm_email && (
+          <a className="text-link" href={"mailto:" + d.dm_email}>
+            <Mail size={14} />
+            {d.dm_email}
+          </a>
+        )}
+        <OfficialLink href={d.official_portal_url}>Official district website</OfficialLink>
+      </div>
+      <div className="section-head">
+        <Building2 size={17} />
+        <h3>State government</h3>
+      </div>
+      {data.state ? (
+        <dl className="facts">
+          <div>
+            <dt>Government in power</dt>
+            <dd>{data.state.ruling_party || "Not listed"}</dd>
+          </div>
+          <div>
+            <dt>Chief minister</dt>
+            <dd>{data.state.chief_minister || "Not listed"}</dd>
+          </div>
+          <div>
+            <dt>Governor</dt>
+            <dd>{data.state.governor || "Not listed"}</dd>
+          </div>
+        </dl>
+      ) : (
+        <Empty>State leadership has yet to be added.</Empty>
+      )}
+    </div>
+  );
+}
+export function Police({
+  district: d,
+  data,
+  initialStation,
+}: {
+  district: District;
+  data: Directory;
+  initialStation?: number;
+}) {
+  const [query, setQuery] = useState("");
+  const units = data.jurisdictions.filter((j) => j.district_id === d.id);
+  const all = data.stations.filter((s) => s.district_id === d.id);
+  return (
+    <div className="drawer-content">
+      <div className="section-head">
+        <Shield size={17} />
+        <h3>Police jurisdictions</h3>
+      </div>
+      {units.length === 0 && <Empty>No jurisdiction has been added for {d.name}.</Empty>}
+      <label className="inline-search">
+        <Search size={16} />
+        <input
+          placeholder="Filter stations or PIN codes"
+          aria-label="Filter stations or PIN codes"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </label>
+      {units.map((u) => {
+        const filtered = all
+          .filter(
+            (s) =>
+              s.jurisdiction_id === u.id &&
+              (s.station_name + " " + (s.pin_codes || ""))
+                .toLowerCase()
+                .includes(query.toLowerCase()),
+          )
+          .sort((a, b) => Number(b.id === initialStation) - Number(a.id === initialStation));
+        return (
+          <section key={u.id} className="jurisdiction">
+            <div className="office-card police-card">
+              <span className="mini-tag">{u.head_designation}</span>
+              <h4>{u.jurisdiction_name}</h4>
+              <p>{u.officer_name || "Officer name awaiting confirmation"}</p>
+              {u.control_room_phone && (
+                <div className="contact-row">
+                  <small>Control room</small>
+                  <Telephone phone={u.control_room_phone} />
+                </div>
+              )}
+              {u.official_email && (
+                <a className="text-link" href={"mailto:" + u.official_email}>
+                  <Mail size={14} />
+                  {u.official_email}
+                </a>
+              )}
+            </div>
+            <h4 className="list-heading">
+              Police stations <span>{filtered.length}</span>
+            </h4>
+            {filtered.map((s) => (
+              <div
+                className={"station-card" + (s.id === initialStation ? " matched" : "")}
+                key={s.id}
+              >
+                <strong>{s.station_name}</strong>
+                <p>OC / IC · {s.officer_in_charge || "Not listed"}</p>
+                {(s.address || s.pin_codes) && (
+                  <div className="address">
+                    <MapPin size={13} />
+                    {[s.address, s.pin_codes].filter(Boolean).join(" · ")}
+                  </div>
+                )}
+                <div className="contacts">
+                  <Telephone phone={s.landline} />
+                  <Telephone phone={s.mobile} />
+                </div>
+              </div>
+            ))}
+            {filtered.length === 0 && (
+              <Empty>
+                {query
+                  ? "No station matches this filter."
+                  : "No stations have been listed for this jurisdiction."}
+              </Empty>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+export function Assembly({
+  district,
+  data,
+  match,
+}: {
+  district: District;
+  data: Directory;
+  match?: number;
+}) {
+  const list = data.mlas
+    .filter((v) => v.district_id === district.id)
+    .sort((a, b) => Number(b.id === match) - Number(a.id === match));
+  return (
+    <div className="drawer-content">
+      <div className="section-head">
+        <UsersRound size={17} />
+        <h3>Assembly constituencies</h3>
+        <span className="count">{list.length}</span>
+      </div>
+      {list.map((m) => (
+        <article className={"assembly-row" + (m.id === match ? " matched" : "")} key={m.id}>
+          <span className="ac-no">{String(m.constituency_no).padStart(3, "0")}</span>
+          <div>
+            <h4>{m.constituency_name}</h4>
+            <p>{m.mla_name}</p>
+            <small>{m.party}</small>
+            {m.contact_info && <p>{m.contact_info}</p>}
+          </div>
+        </article>
+      ))}
+      {!list.length && <Empty>No assembly records have been added for {district.name}.</Empty>}
+    </div>
+  );
+}
