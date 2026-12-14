@@ -28,6 +28,7 @@ import { TrackerBadge, TrackerPanel } from "./tracker-panel";
 
 import { LocalDirectory, pilotAreas } from "./local-directory";
 import { searchBirbhumLocalities } from "@/data/birbhum-localities";
+import { matchesPoliceStation } from "@/data/birbhum-police";
 import { searchDeepLocalities, localityPath } from "@/data/birbhum-deep-localities";
 
 const tabs = [
@@ -114,7 +115,7 @@ export function Workspace({
       if ((d.name + " " + d.geojson_key).toLowerCase().includes(q))
         found.push({ district: d.id, title: d.name, detail: "District · " + d.division, tab: 0 });
       for (const s of data.stations.filter((s) => s.district_id === d.id))
-        if ((s.station_name + " " + (s.pin_codes || "")).toLowerCase().includes(q))
+        if (matchesPoliceStation(s.station_name, s.pin_codes, s.officer_in_charge, query, d.slug === "birbhum"))
           found.push({
             district: d.id,
             title: s.station_name,
