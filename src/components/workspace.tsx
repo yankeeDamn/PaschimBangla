@@ -384,9 +384,9 @@ export function Workspace({
                         ),
                     )
                     .map((t) => (
+                      <div key={t.id}>
                       <button
                         className="all-tracker"
-                        key={t.id}
                         onClick={() =>
                           select(t.district_id, 3, t.police_station_id ?? undefined, t.id)
                         }
@@ -401,6 +401,8 @@ export function Workspace({
                         </small>
                         {t.next_followup_date && <small>Follow up {t.next_followup_date}</small>}
                       </button>
+                      <a className="text-link" href={"/drafts/tracker/" + t.id}>Prepare RTI / escalation draft</a>
+                      </div>
                     ))}
                 </div>
               </div>

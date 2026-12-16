@@ -251,6 +251,7 @@ export function TrackerPanel({
               <Trash2 size={14} />
             </button>
           </div>
+          <a className="text-link" href={"/drafts/tracker/" + t.id}>Prepare RTI / escalation draft</a>
           {confirm === t.id && (
             <div className="confirm">
               <span>Delete this personal record?</span>
