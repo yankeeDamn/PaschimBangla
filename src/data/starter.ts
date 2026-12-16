@@ -1,4 +1,5 @@
 import { categories, designations, type GuideSnapshot } from "../lib/model";
+import { birbhumAdditionalStationSeed } from "./birbhum-police";
 export const officeContacts: Record<
   string,
   { dm_name: string; dm_phone: string; dm_email: string }
@@ -141,7 +142,7 @@ const stationPoints: Record<string, [number, number]> = {
   Bowbazar: [22.569, 88.357],
   "Park Street": [22.55, 88.356],
 };
-export const stationSeed = stationEntries.map(
+const existingStationSeed = stationEntries.map(
   ([slug, station_name, officer_in_charge, pin, landline, mobile, address]) => ({
     slug,
     station_name,
@@ -154,6 +155,7 @@ export const stationSeed = stationEntries.map(
     address,
   }),
 );
+export const stationSeed = [...existingStationSeed, ...birbhumAdditionalStationSeed];
 const bnss = "https://bprd.mha.gov.in/uploads/pdf/Final_BNSS.pdf";
 const cyber = "https://cybercrime.gov.in/";
 const rti = "https://rtionline.wb.gov.in/aspx/index.aspx";
