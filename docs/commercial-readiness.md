@@ -1,0 +1,4 @@
+# Commercial readiness gates
+D.5 foundation: protected read-only source review, existing CRUD and import unchanged. Persistent verification, publication, audit history and representative editing remain pending.
+H.1–H.3 foundation: free standard RTI template and browser print; no automatic translation, personalized legal advice, stored documents or payments.
+Before monetization: independent professional-conduct review, privacy/retention policy, tenant isolation tests, server-side entitlements, Cashfree sandbox signed webhooks and idempotency, refunds and explicit production approval. No commissions, paid ranking, lawyer advertising or public booking activation. Chamber Pro is private practice software only. No sensitive data in reminder links. Legal notices require advocate review. Keep emergency help and basic templates free.
