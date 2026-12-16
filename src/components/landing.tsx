@@ -34,6 +34,7 @@ export function Landing() {
         </div>
       </header>
       <a className="help-link" href="/help">Emergency &amp; legal help · জরুরি ও আইনি সহায়তা</a>
+      <a className="help-link" href="/services">Government offices &amp; public services · সরকারি পরিষেবা</a>
       <div className="cover-layout">
         <div className="cover-copy">
           <div className="eyebrow">

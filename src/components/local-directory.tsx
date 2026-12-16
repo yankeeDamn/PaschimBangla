@@ -67,6 +67,7 @@ export function LocalDirectory({
           ))}
         </select>
       </label>
+      <a className="text-link" href={"/services" + (locality ? "?locality=" + locality.id : id === 1 ? "?locality=2001" : id === 2 ? "?locality=3001" : "")}>Find government offices and public services for this area</a>
       {locality && (
         <article aria-live="polite">
           <small>{locality.kind}</small>
