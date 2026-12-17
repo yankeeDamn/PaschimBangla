@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { DistrictMap } from "../src/components/map";
 import { randomUUID } from "node:crypto";
 import { eq, inArray } from "drizzle-orm";
 import { db, getPool } from "../src/db";
@@ -20,6 +23,13 @@ import {
   listConsultations,
 } from "../src/lib/consultation-service";
 import { HttpError } from "../src/lib/http";
+
+test("the server renders the chamber pin title before the atlas hydrates", () => {
+  const markup = renderToStaticMarkup(
+    createElement(DistrictMap, { advocates: [firstAdvocate], onSelect() {} }),
+  );
+  assert.ok(markup.includes("<title>Advocate Suraj Lala · Birbhum</title>"));
+});
 
 test("atlas chamber pin round-trip and India time slot boundary", () => {
   const { latitude, longitude } = firstAdvocate;
