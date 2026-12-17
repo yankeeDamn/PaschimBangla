@@ -87,3 +87,6 @@ Official statewide unit index: https://www.wbpolice.gov.in/wbp/Common/WBP_Viewun
 
 ## E.1d.3 first verified batch
 19 entries from https://kalimpongpolice.wb.gov.in/PoliceStations and https://ddinajpurpolice.wb.gov.in/PoliceStations, accessed 17 December 2026. Kalimpong's eight police stations corroborated by its HistoryofKalimpongPolice page; four checkposts/outposts excluded. Gorubathan number withheld because it also appears as SDPO office contact on ps-detail/3. Dakshin Dinajpur landlines corroborated by ImportantTelephoneNumbers (11 October 2024). Other requested districts and commissionerates pending source verification.
+
+## E.1d.3 northern batch
+26 station entries from https://darjeelingpolice.wb.gov.in/PoliceStations (13), https://raiganjpolice.wb.gov.in/PoliceStations (7), https://islampurpolice.wb.gov.in/PoliceStations (6), retrieved 17 December 2026. Raiganj Women contact withheld because shared with Raiganj PS. Sadar uses listed landline. No officer or address-level jurisdiction inferred. Medinipur and commissionerates pending.

@@ -3,6 +3,136 @@ export const statePoliceIndex = "https://www.wbpolice.gov.in/wbp/Common/WBP_View
 export const expansionUnits = [
 
   {
+    "slug": "darjeeling",
+    "name": "Darjeeling Police District",
+    "url": "https://darjeelingpolice.wb.gov.in/PoliceStations",
+    "date": "20 May 2024",
+    "stations": [
+      [
+        "Sadar",
+        "03542254422"
+      ],
+      [
+        "Jorebunglow",
+        "03542274343"
+      ],
+      [
+        "Sukhiapokhari",
+        "03542264270"
+      ],
+      [
+        "Pulbazar",
+        "03542260226"
+      ],
+      [
+        "Naxalbari",
+        "03532488615"
+      ],
+      [
+        "Mirik",
+        "03542243226"
+      ],
+      [
+        "Phansidewa",
+        "03532587361"
+      ],
+      [
+        "Kurseong",
+        "03542330222"
+      ],
+      [
+        "Rangli Rongliot",
+        "9147889061"
+      ],
+      [
+        "Kharibari",
+        "03532554100"
+      ],
+      [
+        "Cyber",
+        "03542255897"
+      ],
+      [
+        "Lodhoma",
+        "9147889063"
+      ],
+      [
+        "Women",
+        "9147889070"
+      ]
+    ]
+  },
+  {
+    "slug": "uttar-dinajpur",
+    "name": "Raiganj Police District",
+    "url": "https://raiganjpolice.wb.gov.in/PoliceStations",
+    "date": "4 July 2024",
+    "stations": [
+      [
+        "Raiganj",
+        "03523-252337"
+      ],
+      [
+        "Kaliyaganj",
+        "03523-258060"
+      ],
+      [
+        "Hemtabad",
+        "03523-221260"
+      ],
+      [
+        "Itahar",
+        "03523-277144"
+      ],
+      [
+        "Karandighi",
+        "03523-252256"
+      ],
+      [
+        "Cyber Crime",
+        "9147889120"
+      ],
+      [
+        "Raiganj Women",
+        ""
+      ]
+    ]
+  },
+  {
+    "slug": "uttar-dinajpur",
+    "name": "Islampur Police District",
+    "url": "https://islampurpolice.wb.gov.in/PoliceStations",
+    "date": "20 May 2024",
+    "stations": [
+      [
+        "Cybercrime",
+        "9147890313"
+      ],
+      [
+        "Dalkhola",
+        "9147889145"
+      ],
+      [
+        "Islampur",
+        "9147889140"
+      ],
+      [
+        "Chakulia",
+        "9147889143"
+      ],
+      [
+        "Chopra",
+        "9147889141"
+      ],
+      [
+        "Goalpokher",
+        "9147889142"
+      ]
+    ]
+  }
+,
+
+  {
     "slug": "kalimpong",
     "name": "Kalimpong Police District",
     "url": "https://kalimpongpolice.wb.gov.in/PoliceStations",
