@@ -17,14 +17,22 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { roles, statuses, type GuideSnapshot, type GuideStep, type Helpline } from "../lib/model";
+import {
+  roles,
+  statuses,
+  type GuideSnapshot,
+  type GuideStep,
+  type Helpline,
+} from "../lib/model";
 
 import { lawyerStatuses, consultationStatuses } from "../lib/legal-model";
 
 export const roleEnum = pgEnum("user_role", roles);
 export const statusEnum = pgEnum("tracker_status", statuses);
 const updated = () =>
-  timestamp("updated_at", { withTimezone: true, mode: "string" }).defaultNow().notNull();
+  timestamp("updated_at", { withTimezone: true, mode: "string" })
+    .defaultNow()
+    .notNull();
 
 export const users = pgTable(
   "users",
@@ -34,7 +42,9 @@ export const users = pgTable(
     email: text().notNull().unique(),
     password_hash: text().notNull(),
     role: roleEnum().notNull().default("CUSTOMER"),
-    created_at: timestamp({ withTimezone: true, mode: "string" }).defaultNow().notNull(),
+    created_at: timestamp({ withTimezone: true, mode: "string" })
+      .defaultNow()
+      .notNull(),
   },
   (t) => [check("users_normal_email", sql.raw("email = lower(trim(email))"))],
 );
@@ -177,7 +187,9 @@ export const trackers = pgTable(
     district_id: integer()
       .notNull()
       .references(() => districts.id, { onDelete: "restrict" }),
-    police_station_id: integer().references(() => stations.id, { onDelete: "set null" }),
+    police_station_id: integer().references(() => stations.id, {
+      onDelete: "set null",
+    }),
     category: text().notNull(),
     reference_number: text().notNull(),
     title: text().notNull(),
@@ -200,7 +212,10 @@ export const trackers = pgTable(
 );
 
 export const lawyerStatus = pgEnum("lawyer_status", lawyerStatuses);
-export const consultationStatus = pgEnum("consultation_status", consultationStatuses);
+export const consultationStatus = pgEnum(
+  "consultation_status",
+  consultationStatuses,
+);
 export const lawyers = pgTable(
   "lawyers",
   {
@@ -215,7 +230,10 @@ export const lawyers = pgTable(
     practiceAreas: text("practice_areas").array().notNull(),
     district: text()
       .notNull()
-      .references(() => districts.name, { onDelete: "restrict", onUpdate: "cascade" }),
+      .references(() => districts.name, {
+        onDelete: "restrict",
+        onUpdate: "cascade",
+      }),
     subDivision: text("sub_division"),
     chamberAddress: text("chamber_address"),
     latitude: doublePrecision().notNull(),
@@ -246,7 +264,9 @@ export const legalConsultations = pgTable(
     lawyerId: uuid("lawyer_id")
       .notNull()
       .references(() => lawyers.id, { onDelete: "restrict" }),
-    trackerId: uuid("tracker_id").references(() => trackers.id, { onDelete: "set null" }),
+    trackerId: uuid("tracker_id").references(() => trackers.id, {
+      onDelete: "set null",
+    }),
     caseCategory: text("case_category").notNull(),
     preferredDate: date("preferred_date").notNull(),
     preferredSlot: text("preferred_slot").notNull(),
@@ -278,12 +298,21 @@ export const districtRelations = relations(districts, ({ many }) => ({
   mlas: many(mlas),
   trackers: many(trackers),
 }));
-export const jurisdictionRelations = relations(jurisdictions, ({ one, many }) => ({
-  district: one(districts, { fields: [jurisdictions.district_id], references: [districts.id] }),
-  stations: many(stations),
-}));
+export const jurisdictionRelations = relations(
+  jurisdictions,
+  ({ one, many }) => ({
+    district: one(districts, {
+      fields: [jurisdictions.district_id],
+      references: [districts.id],
+    }),
+    stations: many(stations),
+  }),
+);
 export const stationRelations = relations(stations, ({ one, many }) => ({
-  district: one(districts, { fields: [stations.district_id], references: [districts.id] }),
+  district: one(districts, {
+    fields: [stations.district_id],
+    references: [districts.id],
+  }),
   jurisdiction: one(jurisdictions, {
     fields: [stations.jurisdiction_id],
     references: [jurisdictions.id],
@@ -291,12 +320,21 @@ export const stationRelations = relations(stations, ({ one, many }) => ({
   trackers: many(trackers),
 }));
 export const mlaRelations = relations(mlas, ({ one }) => ({
-  district: one(districts, { fields: [mlas.district_id], references: [districts.id] }),
+  district: one(districts, {
+    fields: [mlas.district_id],
+    references: [districts.id],
+  }),
 }));
 export const trackerRelations = relations(trackers, ({ one }) => ({
   user: one(users, { fields: [trackers.user_id], references: [users.id] }),
-  district: one(districts, { fields: [trackers.district_id], references: [districts.id] }),
-  station: one(stations, { fields: [trackers.police_station_id], references: [stations.id] }),
+  district: one(districts, {
+    fields: [trackers.district_id],
+    references: [districts.id],
+  }),
+  station: one(stations, {
+    fields: [trackers.police_station_id],
+    references: [stations.id],
+  }),
 }));
 
 export const purchases = pgTable(
@@ -311,7 +349,9 @@ export const purchases = pgTable(
     state: text({ enum: ["PENDING", "PAID", "REFUND_PENDING", "REFUNDED"] })
       .notNull()
       .default("PENDING"),
-    trackerId: uuid("tracker_id").references(() => trackers.id, { onDelete: "set null" }),
+    trackerId: uuid("tracker_id").references(() => trackers.id, {
+      onDelete: "set null",
+    }),
     documentKind: text("document_kind"),
     draft: text(),
     language: text(),
@@ -376,5 +416,32 @@ export const chamberCases = pgTable(
       foreignColumns: [chamberClients.id, chamberClients.owner],
     }),
     index("chamber_owner_hearing").on(t.owner, t.hearing),
+  ],
+);
+
+export const noticeReviews = pgTable(
+  "notice_reviews",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    advocate: uuid()
+      .notNull()
+      .references(() => lawyers.id),
+    draft: text().notNull(),
+    state: text({ enum: ["SUBMITTED", "APPROVED", "RETURNED"] })
+      .notNull()
+      .default("SUBMITTED"),
+    feedback: text(),
+    created: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("notice_owner").on(t.owner),
+    index("notice_advocate").on(t.advocate),
+    check(
+      "notice_state",
+      sql`${t.state} in ('SUBMITTED','APPROVED','RETURNED')`,
+    ),
   ],
 );

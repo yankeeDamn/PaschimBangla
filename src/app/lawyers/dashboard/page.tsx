@@ -14,6 +14,7 @@ export default async function Dashboard() {
   return (
     <LegalWorkspace user={user} title={profile.fullName}>
       <a className="btn" href="/chamber">Open private chamber</a>
+      <a href="/notices">Review private legal notice drafts</a>
       <LawyerDashboard initialAvailability={profile.isAvailableNow} />
     <SandboxCheckout product="CHAMBER_PRO"/>
     </LegalWorkspace>
