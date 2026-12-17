@@ -13,6 +13,7 @@ export default async function Dashboard() {
   if (profile?.status !== "VERIFIED") redirect("/lawyers/register");
   return (
     <LegalWorkspace user={user} title={profile.fullName}>
+      <a className="btn" href="/chamber">Open private chamber</a>
       <LawyerDashboard initialAvailability={profile.isAvailableNow} />
     <SandboxCheckout product="CHAMBER_PRO"/>
     </LegalWorkspace>
