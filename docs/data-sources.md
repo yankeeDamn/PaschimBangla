@@ -72,3 +72,6 @@ Public service guidance references [BSK FAQ](https://bsk.wb.gov.in/faq), [servic
 
 ## E.1 first expansion
 Official statewide unit index: https://www.wbpolice.gov.in/wbp/Common/WBP_Viewunitlist.aspx?IsOthers=False . All 23 atlas districts have official portal links; links do not establish address-level jurisdiction. Five unit station snapshots (98 records) in four civil districts, accessed 17 Dec 2026; source dates in data file are 2024. Purba Bardhaman uses duty numbers where listed, otherwise published station/OC number. No inferred PINs, coordinates or officer names. Jangipur station source inaccessible; portal link only. Existing seed rows preserved. Run seed in approved staging after migration prerequisites; no live database change in this PR.
+
+## E.1b
+49 additional station entries: Malda 16, Hooghly Rural 18, Asansol-Durgapur 15. Sources are in statewide-police.ts. Four Malda numbers withheld because the official list assigns the same numbers to different stations. Existing four Asansol-Durgapur seed stations excluded from this batch. No current officer names inferred. Jangipur and Howrah remain pending. Source snapshots retrieved 17 December 2026.
