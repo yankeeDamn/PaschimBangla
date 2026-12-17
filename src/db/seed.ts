@@ -11,6 +11,7 @@ import {
   stations,
   users,
 } from "./schema";
+import { expansionUnits } from "../data/statewide-police";
 import { firstAdvocate } from "../data/first-advocate";
 import { districtSeed } from "../data/districts";
 import { guideSeed, officeContacts, policeSeed, stateSeed, stationSeed } from "../data/starter";
@@ -85,6 +86,15 @@ async function seed() {
         .insert(stations)
         .values({ ...station, district_id, jurisdiction_id: unit.id })
         .onConflictDoNothing();
+    }
+    for (const unit of expansionUnits) {
+      const district_id = lookup(unit.slug);
+      await tx.insert(jurisdictions).values({district_id,jurisdiction_name:unit.name,head_designation:"Superintendent of Police (SP)"}).onConflictDoNothing();
+      const jurisdiction = (await tx.select().from(jurisdictions)).find(j=>j.district_id===district_id && j.jurisdiction_name===unit.name);
+      if (!jurisdiction) throw new Error("Missing expansion jurisdiction");
+      for (const [station_name,phone] of unit.stations) {
+        await tx.insert(stations).values({district_id,jurisdiction_id:jurisdiction.id,station_name,landline:phone.startsWith("0")?phone:null,mobile:phone.startsWith("0")?null:phone}).onConflictDoNothing();
+      }
     }
     await tx
       .insert(mlas)
