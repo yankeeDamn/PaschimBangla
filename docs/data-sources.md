@@ -84,3 +84,6 @@ Official statewide unit index: https://www.wbpolice.gov.in/wbp/Common/WBP_Viewun
 
 ## E.1d.2 first batch
 47 station records: Alipurduar 10, Jhargram 11, Purulia 26. Official station listings https://alipurduarpolice.wb.gov.in/PoliceStations, https://jhargrampolice.wb.gov.in/PoliceStations, https://puruliapolice.wb.gov.in/PoliceStations retrieved via web search 17 December 2026. Purulia uses published landlines; other units use published station numbers. Purulia listing has no visible update date; separate phone directory dated 12 June 2024 corroborates landlines. No current officer names or address boundaries inferred. Remaining units pending.
+
+## E.1d.3 first verified batch
+19 entries from https://kalimpongpolice.wb.gov.in/PoliceStations and https://ddinajpurpolice.wb.gov.in/PoliceStations, accessed 17 December 2026. Kalimpong's eight police stations corroborated by its HistoryofKalimpongPolice page; four checkposts/outposts excluded. Gorubathan number withheld because it also appears as SDPO office contact on ps-detail/3. Dakshin Dinajpur landlines corroborated by ImportantTelephoneNumbers (11 October 2024). Other requested districts and commissionerates pending source verification.
