@@ -1,7 +1,6 @@
 import { requireApi } from "@/lib/access";
 import { endpoint, HttpError, json, readBody } from "@/lib/http";
 import {
-  bookConsultation,
   changeConsultation,
   listConsultations,
 } from "@/lib/consultation-service";
@@ -15,10 +14,11 @@ export function GET(req: Request) {
     json(await listConsultations((await requireApi("CUSTOMER")).id, view(req))),
   );
 }
-export function POST(req: Request) {
-  return endpoint(async () =>
-    json(await bookConsultation((await requireApi("CUSTOMER")).id, await readBody(req)), 201),
-  );
+export function POST() {
+  return endpoint(async () => {
+    await requireApi("CUSTOMER");
+    throw new HttpError(403, "New bookings are paused pending independent Bar Council compliance review.");
+  });
 }
 export function PATCH(req: Request) {
   return endpoint(async () =>
