@@ -107,6 +107,7 @@ export function Admin({ initial, user }: { initial: Directory; user: CurrentUser
       <div className="admin-layout">
         <aside className="admin-nav">
           <span className="eyebrow">Control centre</span>
+          <a className="text-link" href="/admin/finance">Payments, subscriptions and audit logs</a>
           <a className="text-link" href="/admin/source-review">Source review queue</a>
           <nav aria-label="Administration">
             {[...resources, "import" as const, "lawyers" as const].map((r) => {
