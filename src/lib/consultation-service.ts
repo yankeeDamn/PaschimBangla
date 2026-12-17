@@ -11,6 +11,8 @@ import {
 } from "./legal-model";
 import { verifiedOwner } from "./lawyer-service";
 
+function publicBookingAllowed(): boolean { return false; }
+
 const booking = z.strictObject({
   lawyerId: z.uuid(),
   trackerId: z.uuid().nullable().optional(),
@@ -20,6 +22,8 @@ const booking = z.strictObject({
   caseSummary: z.string().trim().max(2000).nullable().optional(),
 });
 export async function bookConsultation(citizenId: string, input: unknown) {
+  // Defense in depth: no caller may create a public booking before compliance review.
+  if (!publicBookingAllowed()) throw new HttpError(403, "New consultations are paused pending independent professional review.");
   const values = booking.parse(input);
   if (!futureSlot(values.preferredDate, values.preferredSlot))
     throw new HttpError(422, "Choose a future slot in India Standard Time.");

@@ -26,8 +26,8 @@ export function LawyerCards({
   }, [matched]);
   return (
     <div className="drawer-content lawyer-list">
-      <p className="form-hint">Listings are free and informational. New bookings are paused pending independent professional review.</p>
-      {!rows.length && <Empty>No verified advocates are listed in {district} yet.</Empty>}
+      <p className="form-hint">Advocate discovery and new bookings are paused pending independent professional review. For legal aid, visit the official NALSA website.</p>
+      {!rows.length && <Empty>Public advocate discovery is currently paused in {district}. <a href="https://nalsa.gov.in/" target="_blank" rel="noopener noreferrer">Official legal aid (NALSA)</a></Empty>}
       {rows.map((row) => (
         <article
           className={"lawyer-card" + (row.id === matched ? " matched" : "")}
