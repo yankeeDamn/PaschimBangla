@@ -35,6 +35,7 @@ import { TrackerBadge, TrackerPanel } from "./tracker-panel";
 import { LocalDirectory, pilotAreas } from "./local-directory";
 import { searchBirbhumLocalities } from "@/data/birbhum-localities";
 import { matchesPoliceStation } from "@/data/birbhum-police";
+import { officerDirectory, searchDistrictOfficers, searchPostalPlaces } from "@/data/postal-directory";
 import { searchDeepLocalities, localityPath } from "@/data/birbhum-deep-localities";
 
 const tabs = [
@@ -50,6 +51,8 @@ type Result = {
   tab: number;
   record?: number;
   lawyerId?: string;
+  postalSource?: string;
+  officeEmail?: string;
 };
 export function Workspace({
   data,
@@ -91,6 +94,7 @@ export function Workspace({
   const [lawyers, setLawyers] = useState(initialLawyers);
   const [lawyerTab, setLawyerTab] = useState(openLawyers),
     [showAdvocates, setShowAdvocates] = useState(true);
+  const [directoryMatch, setDirectoryMatch] = useState<Result>();
   const [matched, setMatched] = useState<string>(),
     [booking, setBooking] = useState<DirectoryLawyer | null>(null);
   const [consultations, setConsultations] = useState(false),
@@ -216,6 +220,17 @@ export function Workspace({
             record: m.id,
           });
     }
+    for (const officer of searchDistrictOfficers(q)) {
+      const district = data.districts.find((d) => d.name === officer.district);
+      if (district) found.push({
+        district: district.id, title: officer.person, detail: officer.office + " · " + district.name,
+        tab: 0, officeEmail: officer.email,
+      });
+    }
+    for (const place of searchPostalPlaces(q)) {
+      const district = data.districts.find((d) => d.name === place.district);
+      if (district) found.push({ district: district.id, title: place.name, detail: place.pin + " · " + district.name, tab: 0, postalSource: place.source });
+    }
     return found;
   }, [data, lawyers, query]);
   function select(id: number, nextTab = 0, target?: number, tracker?: string) {
@@ -223,6 +238,7 @@ export function Workspace({
     if (!d) return;
     setStationFilter(undefined);
     setLawyerTab(false);
+    setDirectoryMatch(undefined);
     setMatched(undefined);
     setNotice("");
     setMatchTab(nextTab);
@@ -246,6 +262,7 @@ export function Workspace({
   function choose(r: Result) {
     if (r.lawyerId) openLawyer(r.district, r.lawyerId);
     else select(r.district, r.tab, r.record);
+    if (r.postalSource || r.officeEmail) setDirectoryMatch(r);
     searchRef.current?.blur();
   }
   async function copy(number: string) {
@@ -419,7 +436,7 @@ export function Workspace({
                       role="option"
                       aria-selected={highlight === i}
                       id={"result-" + i}
-                      key={r.lawyerId ?? r.tab + "-" + r.district + "-" + r.record}
+                      key={r.lawyerId ?? [r.tab, r.district, r.record, r.title, r.detail].join("|")}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => choose(r)}
                     >
@@ -561,6 +578,9 @@ export function Workspace({
                   {district.division} Division · {data.state?.state_name || "West Bengal"}
                 </small>
               </div>
+              {directoryMatch?.officeEmail && <p>{directoryMatch.title} · {directoryMatch.detail}<br/><a href={"mailto:" + directoryMatch.officeEmail}>{directoryMatch.officeEmail}</a><br/><small>Directory snapshot · 17 Dec 2026. Confirm the current posting in the official directory below.</small></p>}
+              {directoryMatch?.postalSource && <p>{directoryMatch.title} · {directoryMatch.detail} · <a href={directoryMatch.postalSource} target="_blank" rel="noreferrer">Official PIN directory ↗</a></p>}
+              {officerDirectory[district.name] && <a className="text-link" href={officerDirectory[district.name]} target="_blank" rel="noreferrer">District officers and official contacts ↗</a>}
               <div className="legal-segments" role="group" aria-label="Selected district views">
                 <button
                   aria-pressed={!lawyerTab}
