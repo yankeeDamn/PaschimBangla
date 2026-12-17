@@ -100,7 +100,7 @@ export async function checkout(owner: string, input: unknown) {
   if (
     row.product !== v.product ||
     row.state !== "PENDING" ||
-    (v.product === "DOCUMENT_PACK" && (v.trackerId !== row.trackerId || v.draft !== row.draft))
+    (v.product === "DOCUMENT_PACK" && (v.trackerId !== row.trackerId || v.draft !== row.draft || v.documentKind !== row.documentKind || v.language !== row.language))
   )
     throw new HttpError(409, "Use a new order for a changed purchase.");
   const order = await gateway(
