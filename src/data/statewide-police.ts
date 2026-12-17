@@ -3,6 +3,100 @@ export const statePoliceIndex = "https://www.wbpolice.gov.in/wbp/Common/WBP_View
 export const expansionUnits = [
 
   {
+    "slug": "north-24-parganas",
+    "name": "Basirhat Police District",
+    "url": "https://basirhatpolice.wb.gov.in/PoliceStations",
+    "date": "17 September 2026",
+    "stations": [
+      [
+        "Matia",
+        "03217-245345"
+      ],
+      [
+        "Basirhat",
+        "03217-268334"
+      ],
+      [
+        "Baduria",
+        "03217-238454"
+      ],
+      [
+        "Hingalganj",
+        "03217-251242"
+      ],
+      [
+        "Haroa",
+        "03217-248226"
+      ],
+      [
+        "Swarupnagar",
+        "03217-253419"
+      ],
+      [
+        "Minakhan",
+        "03217-224100"
+      ],
+      [
+        "Hasnabad",
+        "03217-234480"
+      ],
+      [
+        "Cyber Crime",
+        "03217-295126"
+      ],
+      [
+        "Sandeshkhali",
+        "03217-251244"
+      ],
+      [
+        "Nazat",
+        "03217-252101"
+      ],
+      [
+        "Hemnagar Coastal",
+        "03217-234264"
+      ]
+    ]
+  },
+  {
+    "slug": "north-24-parganas",
+    "name": "Bongaon Police District",
+    "url": "https://bongaonpolice.wb.gov.in/PoliceStations",
+    "date": "22 January 2025",
+    "stations": [
+      [
+        "Bongaon",
+        "8145661601"
+      ],
+      [
+        "Bagdah",
+        "03215-264234"
+      ],
+      [
+        "Gaighata",
+        "03215-252223"
+      ],
+      [
+        "Gopalnagar",
+        "03215-260232"
+      ],
+      [
+        "Petrapole",
+        "03215-245008"
+      ],
+      [
+        "Bongaon Women",
+        "03215-255159"
+      ],
+      [
+        "Cyber Crime",
+        "03215-255006"
+      ]
+    ]
+  }
+,
+
+  {
     "slug": "purba-medinipur",
     "name": "Purba Medinipur Police District",
     "url": "https://purbamedinipur.gov.in/police/",
