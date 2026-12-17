@@ -21,6 +21,7 @@ export default async function Page() {
     <main className="help-page form-stack">
       <Link href="/dashboard">District atlas</Link>
       <h1>Purchase history</h1>
+      <Link href="/notices">Private legal notice review</Link>
       {!rows.length && <p>No sandbox purchases yet.</p>}
       {rows.map((r) => (
         <article className="office-card" key={r.id}>
