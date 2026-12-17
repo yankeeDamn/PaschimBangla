@@ -1,3 +1,4 @@
+import { expansionUnits, policePortals, statePoliceIndex } from "@/data/statewide-police";
 import { useState } from "react";
 import { policeContact, matchesPoliceStation, policeDirectorySource, policeSourceDate, policeSourceAccessed } from "@/data/birbhum-police";
 import { PublicSafety } from "./public-safety";
@@ -88,7 +89,8 @@ export function Police({
         <h3>Police jurisdictions</h3>
       </div>
       {d.slug === "birbhum" && <PublicSafety />}
-      {units.length === 0 && <Empty>No jurisdiction has been added for {d.name}.</Empty>}
+      <div className="office-card"><h4>Official police resources · সরকারি পুলিশ তথ্য</h4><p>For immediate danger call 112. For financial cyber fraud call 1930. Confirm the correct station with the official police directory.</p><Telephone phone="112"/><Telephone phone="1930"/>{policePortals.filter(p=>p.slug===d.slug).map(p=><p key={p.url}><OfficialLink href={p.url}>{p.name}</OfficialLink></p>)}<OfficialLink href={statePoliceIndex}>West Bengal Police unit index</OfficialLink></div>
+      {units.length === 0 && <Empty>Local station records are awaiting verification or database import. Use the official links above.</Empty>}
       <label className="inline-search">
         <Search size={16} />
         <input
@@ -111,6 +113,7 @@ export function Police({
             <div className="office-card police-card">
               <span className="mini-tag">{u.head_designation}</span>
               <h4>{u.jurisdiction_name}</h4>
+              {expansionUnits.filter(p=>p.slug===d.slug && p.name===u.jurisdiction_name).map(p=><p key={p.url}><OfficialLink href={p.url}>Official station directory</OfficialLink> · Source updated {p.date}; accessed 17 Dec 2026. Confirm current contacts.</p>)}
               <p>{u.officer_name || "Officer name awaiting confirmation"}</p>
               {u.control_room_phone && (
                 <div className="contact-row">

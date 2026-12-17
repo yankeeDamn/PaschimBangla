@@ -1,0 +1,618 @@
+// Official directory snapshots, accessed 17 December 2026. Contacts are not live verified.
+export const statePoliceIndex = "https://www.wbpolice.gov.in/wbp/Common/WBP_Viewunitlist.aspx?IsOthers=False";
+export const expansionUnits = [
+  {
+    "slug": "purba-bardhaman",
+    "name": "Purba Bardhaman District Police",
+    "url": "https://purbabardhamanpolice.wb.gov.in/PoliceStations",
+    "date": "28 October 2024",
+    "stations": [
+      [
+        "Bhatar",
+        "9046254940"
+      ],
+      [
+        "Dewandighi",
+        "9046254969"
+      ],
+      [
+        "Galsi",
+        "9046254931"
+      ],
+      [
+        "Memari",
+        "9046254955"
+      ],
+      [
+        "Jamalpur",
+        "9046254960"
+      ],
+      [
+        "Raina",
+        "9046254950"
+      ],
+      [
+        "Madhabdihi",
+        "9046254961"
+      ],
+      [
+        "Khandaghosh",
+        "9046254959"
+      ],
+      [
+        "Saktigarh",
+        "9046254943"
+      ],
+      [
+        "Ausgram",
+        "9046254966"
+      ],
+      [
+        "Kalna",
+        "9046254944"
+      ],
+      [
+        "Nadanghat",
+        "9046254942"
+      ],
+      [
+        "Purbasthali",
+        "9046254941"
+      ],
+      [
+        "Monteswar",
+        "9046254954"
+      ],
+      [
+        "Katwa",
+        "9046254945"
+      ],
+      [
+        "Ketugram",
+        "9046254946"
+      ],
+      [
+        "Burdwan",
+        "9046254970"
+      ],
+      [
+        "Cyber Crime",
+        "9046254949"
+      ],
+      [
+        "Women",
+        "9046254948"
+      ],
+      [
+        "Mongalkote",
+        "9147888562"
+      ]
+    ]
+  },
+  {
+    "slug": "bankura",
+    "name": "Bankura Police District",
+    "url": "https://bankurapolice.wb.gov.in/PoliceStations",
+    "date": "20 June 2024",
+    "stations": [
+      [
+        "Bankura",
+        "8001280280"
+      ],
+      [
+        "Chhatna",
+        "8001301301"
+      ],
+      [
+        "Beliatore",
+        "8001218218"
+      ],
+      [
+        "Onda",
+        "8001307307"
+      ],
+      [
+        "Gangajalghati",
+        "8001171171"
+      ],
+      [
+        "Barjora",
+        "8001306306"
+      ],
+      [
+        "Women Bankura",
+        "03242-255077"
+      ],
+      [
+        "Mejia",
+        "8001305305"
+      ],
+      [
+        "Saltora",
+        "8001302302"
+      ],
+      [
+        "Bishnupur",
+        "8001309309"
+      ],
+      [
+        "Sonamukhi",
+        "8001283283"
+      ],
+      [
+        "Indas",
+        "9382551138"
+      ],
+      [
+        "Patrasayer",
+        "7797955755"
+      ],
+      [
+        "Kotulpur",
+        "8348189860"
+      ],
+      [
+        "Joypur",
+        "8001310310"
+      ],
+      [
+        "Raipur",
+        "8001293293"
+      ],
+      [
+        "Simlapal",
+        "8001292292"
+      ],
+      [
+        "Sarenga",
+        "8001294294"
+      ],
+      [
+        "Taldangra",
+        "8001291291"
+      ],
+      [
+        "Barikul",
+        "8001286286"
+      ],
+      [
+        "Ranibandh",
+        "8001287287"
+      ],
+      [
+        "Khatra",
+        "8001289289"
+      ],
+      [
+        "Hirbandh",
+        "8001290290"
+      ],
+      [
+        "Indpur",
+        "8001285285"
+      ],
+      [
+        "Cyber Crime Bankura",
+        "03242250625"
+      ],
+      [
+        "Women Khatra",
+        "9147888945"
+      ]
+    ]
+  },
+  {
+    "slug": "nadia",
+    "name": "Krishnanagar Police District",
+    "url": "https://krishnanagarpolice.wb.gov.in/PoliceStations",
+    "date": "8 August 2024",
+    "stations": [
+      [
+        "Kotwali",
+        "9147888281"
+      ],
+      [
+        "Chapra",
+        "9147888300"
+      ],
+      [
+        "Krishnaganj",
+        "9147888301"
+      ],
+      [
+        "Cybercrime",
+        "9147888276"
+      ],
+      [
+        "Bhimpur",
+        "9147888306"
+      ],
+      [
+        "Krishnanagar Women",
+        "9147888307"
+      ],
+      [
+        "Nabadwip",
+        "9147888295"
+      ],
+      [
+        "Nakashipara",
+        "9147888299"
+      ],
+      [
+        "Dhubulia",
+        "9147888297"
+      ],
+      [
+        "Kaliganj",
+        "9147888298"
+      ],
+      [
+        "Tehatta",
+        "9147888296"
+      ],
+      [
+        "Karimpur",
+        "9147888302"
+      ],
+      [
+        "Thanarpara",
+        "9147888303"
+      ],
+      [
+        "Murutia",
+        "9147888304"
+      ],
+      [
+        "Hogalberia",
+        "9147888305"
+      ],
+      [
+        "Palashipara",
+        "9147888278"
+      ]
+    ]
+  },
+  {
+    "slug": "nadia",
+    "name": "Ranaghat Police District",
+    "url": "https://ranaghatpolice.wb.gov.in/PoliceStations",
+    "date": "24 June 2024",
+    "stations": [
+      [
+        "Chakdah",
+        "9147888335"
+      ],
+      [
+        "Kalyani",
+        "9147888336"
+      ],
+      [
+        "Haringhata",
+        "9147888337"
+      ],
+      [
+        "Ranaghat",
+        "9147888334"
+      ],
+      [
+        "Dhantala",
+        "9147888338"
+      ],
+      [
+        "Gangnapur",
+        "9147888341"
+      ],
+      [
+        "Santipur",
+        "9147888340"
+      ],
+      [
+        "Hanskhali",
+        "9147888339"
+      ],
+      [
+        "Taherpur",
+        "9147888342"
+      ],
+      [
+        "Cyber Crime",
+        "9147888356"
+      ],
+      [
+        "Ranaghat Women",
+        "9147888343"
+      ]
+    ]
+  },
+  {
+    "slug": "murshidabad",
+    "name": "Murshidabad Police District",
+    "url": "https://murshidabadpolice.wb.gov.in/PoliceStations",
+    "date": "20 May 2024",
+    "stations": [
+      [
+        "Berhampore",
+        "9147888415"
+      ],
+      [
+        "Beldanga",
+        "9147888416"
+      ],
+      [
+        "Hariharpara",
+        "9147888417"
+      ],
+      [
+        "Cyber Crime",
+        "03482-274174"
+      ],
+      [
+        "Daulatabad",
+        "9147888422"
+      ],
+      [
+        "Berhampore Women",
+        "9147888426"
+      ],
+      [
+        "Nowda",
+        "9147888424"
+      ],
+      [
+        "Rejinagar",
+        "9147888423"
+      ],
+      [
+        "Saktipur",
+        "9147888425"
+      ],
+      [
+        "Kandi",
+        "9147888419"
+      ],
+      [
+        "Khargram",
+        "9147888433"
+      ],
+      [
+        "Burwan",
+        "9147888432"
+      ],
+      [
+        "Bharatpur",
+        "9147888434"
+      ],
+      [
+        "Salar",
+        "9147888435"
+      ],
+      [
+        "Murshidabad",
+        "9147888418"
+      ],
+      [
+        "Nabagram",
+        "9147888427"
+      ],
+      [
+        "Bhagwangola",
+        "9147888429"
+      ],
+      [
+        "Lalgola",
+        "9147888431"
+      ],
+      [
+        "Jiaganj",
+        "9147888428"
+      ],
+      [
+        "Ranitala",
+        "9147888430"
+      ],
+      [
+        "Domkal",
+        "9147888420"
+      ],
+      [
+        "Islampur",
+        "9147888438"
+      ],
+      [
+        "Jalangi",
+        "9147888439"
+      ],
+      [
+        "Sagarpara",
+        "9147888437"
+      ],
+      [
+        "Raninagar",
+        "9147888436"
+      ]
+    ]
+  }
+];
+export const policePortals = [
+  {
+    "slug": "alipurduar",
+    "name": "Alipurduar",
+    "url": "https://alipurduarpolice.wb.gov.in/"
+  },
+  {
+    "slug": "cooch-behar",
+    "name": "Cooch Behar",
+    "url": "https://coochbeharpolice.wb.gov.in/"
+  },
+  {
+    "slug": "dakshin-dinajpur",
+    "name": "Dakshin Dinajpur",
+    "url": "https://ddinajpurpolice.wb.gov.in/"
+  },
+  {
+    "slug": "darjeeling",
+    "name": "Darjeeling",
+    "url": "https://darjeelingpolice.wb.gov.in/"
+  },
+  {
+    "slug": "hooghly",
+    "name": "Hooghly Rural",
+    "url": "https://hooghlyruralpolice.wb.gov.in/"
+  },
+  {
+    "slug": "hooghly",
+    "name": "Chandannagar Commissionerate",
+    "url": "https://chandannagarpolice.wb.gov.in/"
+  },
+  {
+    "slug": "howrah",
+    "name": "Howrah Rural",
+    "url": "https://howrahruralpolice.wb.gov.in/"
+  },
+  {
+    "slug": "howrah",
+    "name": "Howrah Commissionerate",
+    "url": "https://howrahpolice.wb.gov.in/"
+  },
+  {
+    "slug": "jalpaiguri",
+    "name": "Jalpaiguri",
+    "url": "https://jalpaiguripolice.wb.gov.in/"
+  },
+  {
+    "slug": "jhargram",
+    "name": "Jhargram",
+    "url": "https://jhargrampolice.wb.gov.in/"
+  },
+  {
+    "slug": "kalimpong",
+    "name": "Kalimpong",
+    "url": "https://kalimpongpolice.wb.gov.in/"
+  },
+  {
+    "slug": "malda",
+    "name": "Malda",
+    "url": "https://maldapolice.wb.gov.in/"
+  },
+  {
+    "slug": "murshidabad",
+    "name": "Jangipur",
+    "url": "https://jangipurpolice.wb.gov.in/"
+  },
+  {
+    "slug": "north-24-parganas",
+    "name": "Barasat",
+    "url": "https://barasatpolice.wb.gov.in/"
+  },
+  {
+    "slug": "north-24-parganas",
+    "name": "Basirhat",
+    "url": "https://basirhatpolice.wb.gov.in/"
+  },
+  {
+    "slug": "north-24-parganas",
+    "name": "Bangaon",
+    "url": "https://bongaonpolice.wb.gov.in/"
+  },
+  {
+    "slug": "north-24-parganas",
+    "name": "Barrackpore Commissionerate",
+    "url": "https://barrackporepolice.wb.gov.in/"
+  },
+  {
+    "slug": "paschim-medinipur",
+    "name": "Paschim Medinipur",
+    "url": "https://paschimmdppolice.wb.gov.in/"
+  },
+  {
+    "slug": "purulia",
+    "name": "Purulia",
+    "url": "https://puruliapolice.wb.gov.in/"
+  },
+  {
+    "slug": "south-24-parganas",
+    "name": "Baruipur",
+    "url": "https://baruipurpolice.wb.gov.in/"
+  },
+  {
+    "slug": "south-24-parganas",
+    "name": "Diamond Harbour",
+    "url": "https://diamondharbourpolice.wb.gov.in/"
+  },
+  {
+    "slug": "south-24-parganas",
+    "name": "Sundarban",
+    "url": "https://sundarbanpolice.wb.gov.in/"
+  },
+  {
+    "slug": "uttar-dinajpur",
+    "name": "Raiganj",
+    "url": "https://raiganjpolice.wb.gov.in/"
+  },
+  {
+    "slug": "uttar-dinajpur",
+    "name": "Islampur",
+    "url": "https://islampurpolice.wb.gov.in/"
+  },
+  {
+    "slug": "birbhum",
+    "name": "Birbhum",
+    "url": "https://birbhumpolice.wb.gov.in/"
+  },
+  {
+    "slug": "paschim-bardhaman",
+    "name": "Asansol-Durgapur Commissionerate",
+    "url": "https://asansoldurgapurpolice.wb.gov.in/"
+  },
+  {
+    "slug": "purba-medinipur",
+    "name": "Purba Medinipur",
+    "url": "https://www.purbamedinipurpolice.gov.in/"
+  },
+  {
+    "slug": "kolkata",
+    "name": "Kolkata Police",
+    "url": "https://www.kolkatapolice.gov.in/"
+  },
+  {
+    "slug": "north-24-parganas",
+    "name": "Bidhannagar Commissionerate",
+    "url": "https://bidhannagarcitypolice.gov.in/"
+  },
+  {
+    "slug": "darjeeling",
+    "name": "Siliguri Commissionerate (cross-district)",
+    "url": "https://siliguripc.wbpolice.gov.in/"
+  },
+  {
+    "slug": "jalpaiguri",
+    "name": "Siliguri Commissionerate (cross-district)",
+    "url": "https://siliguripc.wbpolice.gov.in/"
+  },
+  {
+    "slug": "purba-bardhaman",
+    "name": "Purba Bardhaman District Police",
+    "url": "https://purbabardhamanpolice.wb.gov.in/PoliceStations"
+  },
+  {
+    "slug": "bankura",
+    "name": "Bankura Police District",
+    "url": "https://bankurapolice.wb.gov.in/PoliceStations"
+  },
+  {
+    "slug": "nadia",
+    "name": "Krishnanagar Police District",
+    "url": "https://krishnanagarpolice.wb.gov.in/PoliceStations"
+  },
+  {
+    "slug": "nadia",
+    "name": "Ranaghat Police District",
+    "url": "https://ranaghatpolice.wb.gov.in/PoliceStations"
+  },
+  {
+    "slug": "murshidabad",
+    "name": "Murshidabad Police District",
+    "url": "https://murshidabadpolice.wb.gov.in/PoliceStations"
+  }
+];
