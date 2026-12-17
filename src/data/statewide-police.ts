@@ -1,6 +1,228 @@
 // Official directory snapshots, accessed 17 December 2026. Contacts are not live verified.
 export const statePoliceIndex = "https://www.wbpolice.gov.in/wbp/Common/WBP_Viewunitlist.aspx?IsOthers=False";
 export const expansionUnits = [
+
+  {
+    "slug": "malda",
+    "name": "Malda Police District",
+    "url": "https://maldapolice.wb.gov.in/PoliceStations",
+    "date": "November 2025",
+    "stations": [
+      [
+        "Malda",
+        "9147888964"
+      ],
+      [
+        "Baishnabnagar",
+        "9147888965"
+      ],
+      [
+        "Mothabari",
+        "9147888975"
+      ],
+      [
+        "Habibpur",
+        "9147888992"
+      ],
+      [
+        "Bamongola",
+        "9147888970"
+      ],
+      [
+        "Ratua",
+        "9147888971"
+      ],
+      [
+        "Pukhuria",
+        "9147888972"
+      ],
+      [
+        "Harishchandrapur",
+        ""
+      ],
+      [
+        "Englishbazar",
+        "9147888962"
+      ],
+      [
+        "Chanchal",
+        ""
+      ],
+      [
+        "Bhutni",
+        "9147888973"
+      ],
+      [
+        "Gazole",
+        ""
+      ],
+      [
+        "Kaliachak",
+        "9147888963"
+      ],
+      [
+        "Manikchak",
+        ""
+      ],
+      [
+        "Englishbazar Women",
+        "9147889001"
+      ],
+      [
+        "Cyber Crime",
+        "9147888997"
+      ]
+    ]
+  },
+  {
+    "slug": "hooghly",
+    "name": "Hooghly Rural Police District",
+    "url": "https://hooghlyruralpolice.wb.gov.in/PoliceStations",
+    "date": "Not stated on station listing",
+    "stations": [
+      [
+        "Arambagh",
+        "03211-255047"
+      ],
+      [
+        "Arambagh Women",
+        "9147888472"
+      ],
+      [
+        "Khanakul",
+        "03211-266225"
+      ],
+      [
+        "Goghat",
+        "03211-222335"
+      ],
+      [
+        "Pursurah",
+        "03212-255064"
+      ],
+      [
+        "Polba",
+        "03213-225729"
+      ],
+      [
+        "Dadpur",
+        "03213-252201"
+      ],
+      [
+        "Dhaniakhali",
+        "03213-255225"
+      ],
+      [
+        "Gurap",
+        "03213-232482"
+      ],
+      [
+        "Pandua",
+        "03213-266064"
+      ],
+      [
+        "Mogra",
+        "033-2684-6778"
+      ],
+      [
+        "Balagarh",
+        "03213-260290"
+      ],
+      [
+        "Chanditala",
+        "03212-260230"
+      ],
+      [
+        "Jangipara",
+        "03212-259220"
+      ],
+      [
+        "Singur",
+        "033-2630-1001"
+      ],
+      [
+        "Haripal",
+        "03212-242268"
+      ],
+      [
+        "Tarakeswar",
+        "03212-276252"
+      ],
+      [
+        "Cyber Crime",
+        "033-2630-3050"
+      ]
+    ]
+  },
+  {
+    "slug": "paschim-bardhaman",
+    "name": "Asansol-Durgapur Police Commissionerate",
+    "url": "https://asansoldurgapurpolice.wb.gov.in/ImportantTelephoneNumbers",
+    "date": "Not stated on telephone listing",
+    "stations": [
+      [
+        "Salanpur",
+        "9147889392"
+      ],
+      [
+        "Kanksa",
+        "9147889428"
+      ],
+      [
+        "Chittaranjan",
+        "9147889391"
+      ],
+      [
+        "Hirapur",
+        "9147889402"
+      ],
+      [
+        "Asansol North",
+        "9147889399"
+      ],
+      [
+        "Jamuria",
+        "9147889401"
+      ],
+      [
+        "Barabani",
+        "9147889403"
+      ],
+      [
+        "Budbud",
+        "9147889429"
+      ],
+      [
+        "Coke Oven",
+        "9147889405"
+      ],
+      [
+        "New Township",
+        "9147889406"
+      ],
+      [
+        "Andal",
+        "9147889407"
+      ],
+      [
+        "Pandabeswar",
+        "9147889409"
+      ],
+      [
+        "Faridpur",
+        "9147889408"
+      ],
+      [
+        "Durgapur Women",
+        "9147889396"
+      ],
+      [
+        "Asansol Women",
+        "9147889395"
+      ]
+    ]
+  }
+,
   {
     "slug": "purba-bardhaman",
     "name": "Purba Bardhaman District Police",

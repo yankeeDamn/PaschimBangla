@@ -89,11 +89,11 @@ async function seed() {
     }
     for (const unit of expansionUnits) {
       const district_id = lookup(unit.slug);
-      await tx.insert(jurisdictions).values({district_id,jurisdiction_name:unit.name,head_designation:"Superintendent of Police (SP)"}).onConflictDoNothing();
+      await tx.insert(jurisdictions).values({district_id,jurisdiction_name:unit.name,head_designation:unit.slug==="paschim-bardhaman" ? "Commissioner of Police (CP)" : "Superintendent of Police (SP)"}).onConflictDoNothing();
       const jurisdiction = (await tx.select().from(jurisdictions)).find(j=>j.district_id===district_id && j.jurisdiction_name===unit.name);
       if (!jurisdiction) throw new Error("Missing expansion jurisdiction");
       for (const [station_name,phone] of unit.stations) {
-        await tx.insert(stations).values({district_id,jurisdiction_id:jurisdiction.id,station_name,landline:phone.startsWith("0")?phone:null,mobile:phone.startsWith("0")?null:phone}).onConflictDoNothing();
+        await tx.insert(stations).values({district_id,jurisdiction_id:jurisdiction.id,station_name,landline:phone.startsWith("0")?phone:null,mobile:phone && !phone.startsWith("0")?phone:null}).onConflictDoNothing();
       }
     }
     await tx
