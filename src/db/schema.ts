@@ -335,3 +335,46 @@ export const platformAudit = pgTable("platform_audit", {
   event: text().notNull(),
   created: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
+
+export const chamberClients = pgTable(
+  "chamber_clients",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    name: text().notNull(),
+    phone: text(),
+    intake: jsonb().$type<Record<string, string>>().notNull().default({}),
+  },
+  (t) => [unique("chamber_client_owner").on(t.id, t.owner)],
+);
+export const chamberIntakes = pgTable("chamber_intakes", {
+  owner: uuid()
+    .primaryKey()
+    .references(() => users.id),
+  fields: text().array().notNull(),
+});
+export const chamberCases = pgTable(
+  "chamber_cases",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    client: uuid().notNull(),
+    title: text().notNull(),
+    status: text({ enum: ["OPEN", "CLOSED"] })
+      .notNull()
+      .default("OPEN"),
+    hearing: date(),
+    notes: text().notNull().default(""),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.client, t.owner],
+      foreignColumns: [chamberClients.id, chamberClients.owner],
+    }),
+    index("chamber_owner_hearing").on(t.owner, t.hearing),
+  ],
+);
