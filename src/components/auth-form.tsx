@@ -9,15 +9,27 @@ import { mapShapes } from "@/lib/map-geometry";
 export function AuthForm({
   register = false,
   district,
+  next,
 }: {
   register?: boolean;
   district?: string;
+  next?: string;
 }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [show, setShow] = useState(false);
   const dest = districtSeed.find((d) => d.slug === district);
-  const suffix = dest ? "?district=" + encodeURIComponent(dest.slug) : "";
+  const legalNext =
+    next === "/lawyers/register" ||
+    next === "/lawyers/dashboard" ||
+    next === "/dashboard?view=lawyers"
+      ? next
+      : undefined;
+  const suffix = legalNext
+    ? "?next=" + encodeURIComponent(legalNext)
+    : dest
+      ? "?district=" + encodeURIComponent(dest.slug)
+      : "";
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
@@ -29,7 +41,9 @@ export function AuthForm({
         "POST",
         fields,
       );
-      location.assign(data.redirect + (data.redirect === "/dashboard" ? suffix : ""));
+      location.assign(
+        data.redirect === "/dashboard" ? (legalNext ?? data.redirect + suffix) : data.redirect,
+      );
     } catch (e) {
       setError(message(e));
       setBusy(false);

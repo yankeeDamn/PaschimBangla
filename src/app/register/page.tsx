@@ -3,7 +3,8 @@ export const metadata = { title: "Create an account" };
 export default async function Register({
   searchParams,
 }: {
-  searchParams: Promise<{ district?: string }>;
+  searchParams: Promise<{ district?: string; next?: string }>;
 }) {
-  return <AuthForm register district={(await searchParams).district} />;
+  const params = await searchParams;
+  return <AuthForm register district={params.district} next={params.next} />;
 }

@@ -41,6 +41,7 @@ export default function Help() {
       </section>
       <section className="admin-box form-stack">
         <h2>Legal help · আইনি সহায়তা</h2>
+        <Link href="/lawyers/register">Register as Advocate</Link>
         <p>
           Call the legal-aid helpline and describe the issue. Ask about
           eligibility, documents and your nearest legal services office.

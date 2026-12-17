@@ -3,6 +3,7 @@ import "@fontsource-variable/newsreader/wght.css";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import type { Metadata } from "next";
 import "./globals.css";
+import "./legal.css";
 export const metadata: Metadata = {
   title: { default: "BanglaTrack · West Bengal civic atlas", template: "%s · BanglaTrack" },
   description:

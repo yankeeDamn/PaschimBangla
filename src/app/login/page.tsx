@@ -3,7 +3,8 @@ export const metadata = { title: "Sign in" };
 export default async function Login({
   searchParams,
 }: {
-  searchParams: Promise<{ district?: string }>;
+  searchParams: Promise<{ district?: string; next?: string }>;
 }) {
-  return <AuthForm district={(await searchParams).district} />;
+  const params = await searchParams;
+  return <AuthForm district={params.district} next={params.next} />;
 }

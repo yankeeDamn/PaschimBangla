@@ -28,6 +28,14 @@ A repeat seed fills missing starter records and preserves existing values and pa
 4. Open **My trackers** to see records from all districts. Open a record, mark it **Resolved**, and see its active pin count fall. Follow-ups become due on the selected date in Asia/Kolkata.
 5. Use the official links to file with the relevant authority. Tracker status and notes are entered by the citizen. Reminders appear inside BanglaTrack.
 
+## Verified lawyers and consultations
+
+In the signed-in district atlas, toggle **Advocates** or search by name, court or practice area. Choose **Verified Lawyers → Book Consultation**. An attached tracker shares its title and reference number with the advocate. **My trackers → Consultations** shows requests, confirmations, completions and cancellations. It refreshes every 15 seconds while visible and on returning to the window.
+
+Advocates submit their Bar Council enrolment and pin their chamber at `/lawyers/register`. A Super Admin reviews the application in **Lawyer Approvals**. Once verified, advocates manage availability and consultations at `/lawyers/dashboard`.
+
+Drizzle migration `0002_lawyer_directory` adds the tables. The normal seed creates the supplied Rampurhat listing for Advocate Suraj Lala, leaving unspecified enrolment, contact details and fee blank. When he applies, verify his identity and select **Link existing listing** to attach his account to the listing and its existing requests. Repeat seeds preserve subsequent edits.
+
 ## Maintain the directory
 
 Use the Super Admin navigation for the state record, districts, police jurisdictions, police stations, assembly seats and guides. Each station belongs to a jurisdiction in the same district. District deletion cascades through directory entries. PostgreSQL protects districts with citizen cases. Removing a station detaches its pin while preserving the case and district. Saved cases retain a snapshot of their guide, including step numbers and instructions.

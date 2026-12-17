@@ -1,5 +1,6 @@
 import { relations, sql } from "drizzle-orm";
 import {
+  boolean,
   check,
   date,
   doublePrecision,
@@ -13,9 +14,12 @@ import {
   text,
   timestamp,
   unique,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
 import { roles, statuses, type GuideSnapshot, type GuideStep, type Helpline } from "../lib/model";
+
+import { lawyerStatuses, consultationStatuses } from "../lib/legal-model";
 
 export const roleEnum = pgEnum("user_role", roles);
 export const statusEnum = pgEnum("tracker_status", statuses);
@@ -192,6 +196,72 @@ export const trackers = pgTable(
       foreignColumns: [stations.district_id, stations.id],
     }),
     index("tracker_owner_district").on(t.user_id, t.district_id),
+  ],
+);
+
+export const lawyerStatus = pgEnum("lawyer_status", lawyerStatuses);
+export const consultationStatus = pgEnum("consultation_status", consultationStatuses);
+export const lawyers = pgTable(
+  "lawyers",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .unique()
+      .references(() => users.id, { onDelete: "restrict" }),
+    fullName: text("full_name").notNull(),
+    barCouncilId: text("bar_council_id").unique(),
+    barAssociation: text("bar_association").notNull(),
+    courtJurisdiction: text("court_jurisdiction").notNull(),
+    practiceAreas: text("practice_areas").array().notNull(),
+    district: text()
+      .notNull()
+      .references(() => districts.name, { onDelete: "restrict", onUpdate: "cascade" }),
+    subDivision: text("sub_division"),
+    chamberAddress: text("chamber_address"),
+    latitude: doublePrecision().notNull(),
+    longitude: doublePrecision().notNull(),
+    portfolioUrl: text("portfolio_url"),
+    consultationFeeInr: integer("consultation_fee_inr"),
+    phoneWhatsapp: text("phone_whatsapp"),
+    isAvailableNow: boolean("is_available_now").notNull().default(false),
+    status: lawyerStatus().notNull().default("PENDING"),
+  },
+  (t) => [
+    index("lawyers_status_district").on(t.status, t.district),
+    check(
+      "lawyer_location",
+      sql`${t.latitude} between -90 and 90 and ${t.longitude} between -180 and 180`,
+    ),
+    check("lawyer_fee", sql`${t.consultationFeeInr} >= 0`),
+    check("lawyer_practices", sql`cardinality(${t.practiceAreas}) > 0`),
+  ],
+);
+export const legalConsultations = pgTable(
+  "legal_consultations",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    citizenId: uuid("citizen_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    lawyerId: uuid("lawyer_id")
+      .notNull()
+      .references(() => lawyers.id, { onDelete: "restrict" }),
+    trackerId: uuid("tracker_id").references(() => trackers.id, { onDelete: "set null" }),
+    caseCategory: text("case_category").notNull(),
+    preferredDate: date("preferred_date").notNull(),
+    preferredSlot: text("preferred_slot").notNull(),
+    caseSummary: text("case_summary"),
+    status: consultationStatus().notNull().default("REQUESTED"),
+  },
+  (t) => [
+    index("consultations_citizen_date").on(t.citizenId, t.preferredDate),
+    index("consultations_lawyer_date").on(t.lawyerId, t.preferredDate),
+    uniqueIndex("consultations_active_request")
+      .on(t.citizenId, t.lawyerId, t.preferredDate, t.preferredSlot)
+      .where(sql`${t.status} in ('REQUESTED','CONFIRMED')`),
+    uniqueIndex("consultations_confirmed_slot")
+      .on(t.lawyerId, t.preferredDate, t.preferredSlot)
+      .where(sql`${t.status} = 'CONFIRMED'`),
   ],
 );
 

@@ -11,6 +11,7 @@ import {
   Pencil,
   Plus,
   Search,
+  Scale,
   Shield,
   Trash2,
   UsersRound,
@@ -21,6 +22,7 @@ import { request, message } from "@/lib/client";
 import { Account } from "./account";
 import { Brand, Empty } from "./common";
 import { AdminEditor, recordLabel, titles, type FormFields } from "./admin-editor";
+import { LawyerApprovals } from "./lawyer-approvals";
 import { ImportPanel } from "./import-panel";
 const icons = {
   state: Landmark,
@@ -30,10 +32,12 @@ const icons = {
   mlas: UsersRound,
   guides: BookOpenCheck,
   import: FileUp,
+  lawyers: Scale,
 };
+const sectionTitles = { ...titles, import: "Bulk import", lawyers: "Lawyer Approvals" };
 export function Admin({ initial, user }: { initial: Directory; user: CurrentUser }) {
   const [data, setData] = useState(initial),
-    [kind, setKind] = useState<Resource | "import">("districts");
+    [kind, setKind] = useState<Resource | "import" | "lawyers">("districts");
   const [districtId, setDistrictId] = useState(
     initial.districts.find((d) => d.slug === "birbhum")?.id ?? initial.districts[0]?.id ?? 0,
   );
@@ -59,9 +63,15 @@ export function Admin({ initial, user }: { initial: Directory; user: CurrentUser
   }
   const scope = ["jurisdictions", "stations", "mlas"].includes(kind);
   const rows: FormFields[] =
-    kind === "import" ? [] : kind === "state" ? (data.state ? [data.state] : []) : data[kind];
+    kind === "import" || kind === "lawyers"
+      ? []
+      : kind === "state"
+        ? data.state
+          ? [data.state]
+          : []
+        : data[kind];
   const filtered =
-    kind === "import"
+    kind === "import" || kind === "lawyers"
       ? []
       : rows.filter(
           (r) =>
@@ -69,7 +79,7 @@ export function Admin({ initial, user }: { initial: Directory; user: CurrentUser
             String(r[recordLabel[kind]]).toLowerCase().includes(filter.toLowerCase()),
         );
   async function remove() {
-    if (!del || kind === "import") return;
+    if (!del || kind === "import" || kind === "lawyers") return;
     setBusy(true);
     setError("");
     try {
@@ -99,12 +109,12 @@ export function Admin({ initial, user }: { initial: Directory; user: CurrentUser
           <span className="eyebrow">Control centre</span>
           <a className="text-link" href="/admin/source-review">Source review queue</a>
           <nav aria-label="Administration">
-            {[...resources, "import" as const].map((r) => {
+            {[...resources, "import" as const, "lawyers" as const].map((r) => {
               const Icon = icons[r];
               return (
                 <button className={kind === r ? "active" : ""} key={r} onClick={() => change(r)}>
                   <Icon size={17} />
-                  {r === "import" ? "Bulk import" : titles[r]}
+                  {sectionTitles[r]}
                   <ChevronRight size={14} />
                 </button>
               );
@@ -118,12 +128,14 @@ export function Admin({ initial, user }: { initial: Directory; user: CurrentUser
                 <span className="small-line" /> Directory management
               </span>
               <h1>
-                {kind === "import" ? "Bulk import" : titles[kind]}
+                {sectionTitles[kind]}
                 <span>.</span>
               </h1>
             </div>
           </div>
-          {kind === "import" ? (
+          {kind === "lawyers" ? (
+            <LawyerApprovals />
+          ) : kind === "import" ? (
             <ImportPanel data={data} onDone={reload} />
           ) : (
             <>

@@ -3,7 +3,21 @@ import { districtSeed } from "@/data/districts";
 type Point = [number, number];
 type Ring = number[][];
 export const project = ([lon, lat]: number[]): Point => [(lon - 85.15) * 90, (27.65 - lat) * 100];
-function inside(x: number, y: number, ring: Point[]) {
+export function unproject(x: number, y: number) {
+  return { longitude: x / 90 + 85.15, latitude: 27.65 - y / 100 };
+}
+export function districtContains(key: string, longitude: number, latitude: number) {
+  const feature = geo.features.find((f) => f.properties.district === key);
+  if (!feature) return false;
+  const { type, coordinates } = feature.geometry;
+  const polygons = (type === "Polygon" ? [coordinates] : coordinates) as Ring[][];
+  return polygons.some(
+    ([outer, ...holes]) =>
+      inside(longitude, latitude, outer) &&
+      !holes.some((hole) => inside(longitude, latitude, hole)),
+  );
+}
+function inside(x: number, y: number, ring: Ring) {
   let yes = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [a, b] = ring[i],
