@@ -78,3 +78,6 @@ Official statewide unit index: https://www.wbpolice.gov.in/wbp/Common/WBP_Viewun
 
 ## E.1c
 39 additional entries from official station directories: Howrah Rural 13, Jalpaiguri 10, Cooch Behar 16. Source URLs and update dates in statewide-police.ts; retrieved 17 December 2026. Cooch Behar uses one listed office contact per station; shared landline avoided for Mekhliganj and Kuchlibari. Current postings and contact operation not independently confirmed. Jangipur and both 24 Parganas remain pending. Existing additive seed unchanged.
+
+## E.1d
+34 additional station records: Barasat 11, Baruipur 16, Jangipur 7. Official station lists at https://barasatpolice.wb.gov.in/PoliceStations, https://baruipurpolice.wb.gov.in/PoliceStations and https://jangipurpolice.wb.gov.in/PoliceStations; source website update dates 2024, retrieved 17 December 2026. One listed office number per station; no current officer or address-level jurisdiction claims. Remaining police units still need station-level import.
