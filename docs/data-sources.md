@@ -90,3 +90,6 @@ Official statewide unit index: https://www.wbpolice.gov.in/wbp/Common/WBP_Viewun
 
 ## E.1d.3 northern batch
 26 station entries from https://darjeelingpolice.wb.gov.in/PoliceStations (13), https://raiganjpolice.wb.gov.in/PoliceStations (7), https://islampurpolice.wb.gov.in/PoliceStations (6), retrieved 17 December 2026. Raiganj Women contact withheld because shared with Raiganj PS. Sadar uses listed landline. No officer or address-level jurisdiction inferred. Medinipur and commissionerates pending.
+
+## E.1d.3 Medinipur batch
+52 station records from https://purbamedinipur.gov.in/police/ (29) and https://paschimmdppolice.wb.gov.in/PoliceStations (23), accessed 17 December 2026. Contai and Talpatighat landlines use the published subdivision STD and office numbers at https://www.purbamedinipurpolice.gov.in/important-telephone-numbers/. Six Purba contacts left blank (Haldia Women, Nayachar Coastal, Cyber Crime, Durgachak, Junput Coastal, Mandarmoni Coastal; no guessed contacts). Durgachak differs from state directory; coastal numbers differ from police telephone listing. Station names shortened for consistency. Current operation not verified. Commissionerates and other outstanding units remain pending.

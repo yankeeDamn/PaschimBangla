@@ -3,6 +3,232 @@ export const statePoliceIndex = "https://www.wbpolice.gov.in/wbp/Common/WBP_View
 export const expansionUnits = [
 
   {
+    "slug": "purba-medinipur",
+    "name": "Purba Medinipur Police District",
+    "url": "https://purbamedinipur.gov.in/police/",
+    "date": "Not stated on station listing",
+    "stations": [
+      [
+        "Tamluk",
+        "03228-270135"
+      ],
+      [
+        "Panskura",
+        "03228-252226"
+      ],
+      [
+        "Kolaghat",
+        "03228-250488"
+      ],
+      [
+        "Nandakumar",
+        "03228-275243"
+      ],
+      [
+        "Chandipur",
+        "03228-272237"
+      ],
+      [
+        "Moyna",
+        "03228-260244"
+      ],
+      [
+        "Haldia",
+        "03224-251112"
+      ],
+      [
+        "Haldia Women",
+        ""
+      ],
+      [
+        "Mahisadal",
+        "03224-240237"
+      ],
+      [
+        "Sutahata",
+        "03224-281344"
+      ],
+      [
+        "Durgachak",
+        ""
+      ],
+      [
+        "Nandigram",
+        "03224-232551"
+      ],
+      [
+        "Bhabanipur",
+        "03224-251113"
+      ],
+      [
+        "Nayachar Coastal",
+        ""
+      ],
+      [
+        "Contai",
+        "03220-255026"
+      ],
+      [
+        "Junput Coastal",
+        ""
+      ],
+      [
+        "Ramnagar",
+        "03220-264249"
+      ],
+      [
+        "Mandarmoni Coastal",
+        ""
+      ],
+      [
+        "Digha",
+        "03220-266222"
+      ],
+      [
+        "Digha Mohana",
+        "03220-266123"
+      ],
+      [
+        "Bhupatinagar",
+        "03220-270239"
+      ],
+      [
+        "Khejuri",
+        "03220-282002"
+      ],
+      [
+        "Talpatighat Coastal",
+        "03220-217014"
+      ],
+      [
+        "Marishda",
+        "03220-250426"
+      ],
+      [
+        "Egra",
+        "03220-244221"
+      ],
+      [
+        "Pataspur",
+        "03220-242335"
+      ],
+      [
+        "Bhagwanpur",
+        "03220-272243"
+      ],
+      [
+        "Cyber Crime",
+        ""
+      ],
+      [
+        "Contai Women",
+        "03220-257100"
+      ]
+    ]
+  },
+  {
+    "slug": "paschim-medinipur",
+    "name": "Paschim Medinipur Police District",
+    "url": "https://paschimmdppolice.wb.gov.in/PoliceStations",
+    "date": "Not stated on station listing",
+    "stations": [
+      [
+        "Dantan",
+        "03229-253236"
+      ],
+      [
+        "Kharagpur Town",
+        "03222-255967"
+      ],
+      [
+        "Kotwali",
+        "03222-275716"
+      ],
+      [
+        "Salboni",
+        "03227-285228"
+      ],
+      [
+        "Goaltore",
+        "03227-288235"
+      ],
+      [
+        "Medinipur Women",
+        "03222-267917"
+      ],
+      [
+        "Garhbeta",
+        "03227-265028"
+      ],
+      [
+        "Chandrakona",
+        "03225-266250"
+      ],
+      [
+        "Ghatal",
+        "03225-255021"
+      ],
+      [
+        "Daspur",
+        "03225-254239"
+      ],
+      [
+        "Keshpur",
+        "03227-250233"
+      ],
+      [
+        "Anandapur",
+        "03227-252100"
+      ],
+      [
+        "Kharagpur Local",
+        "03222-227841"
+      ],
+      [
+        "Narayangarh",
+        "03229-258238"
+      ],
+      [
+        "Belda",
+        "03229-255240"
+      ],
+      [
+        "Pingla",
+        "03222-238546"
+      ],
+      [
+        "Sabang",
+        "03222-249201"
+      ],
+      [
+        "Debra",
+        "03222-244246"
+      ],
+      [
+        "Gurguripal",
+        "9147888589"
+      ],
+      [
+        "Mohanpur",
+        "03220-232233"
+      ],
+      [
+        "Cyber",
+        "9147890335"
+      ],
+      [
+        "Kharagpur Women",
+        "9147888639"
+      ],
+      [
+        "Keshiary",
+        "03229-252218"
+      ]
+    ]
+  }
+,
+
+  {
     "slug": "darjeeling",
     "name": "Darjeeling Police District",
     "url": "https://darjeelingpolice.wb.gov.in/PoliceStations",
