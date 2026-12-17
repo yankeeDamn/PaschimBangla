@@ -3,6 +3,100 @@ export const statePoliceIndex = "https://www.wbpolice.gov.in/wbp/Common/WBP_View
 export const expansionUnits = [
 
   {
+    "slug": "kalimpong",
+    "name": "Kalimpong Police District",
+    "url": "https://kalimpongpolice.wb.gov.in/PoliceStations",
+    "date": "20 May 2024",
+    "stations": [
+      [
+        "Kalimpong",
+        "03552-255268"
+      ],
+      [
+        "Gorubathan",
+        ""
+      ],
+      [
+        "Jaldhaka",
+        "03552-291271"
+      ],
+      [
+        "Pedong",
+        "9147889093"
+      ],
+      [
+        "Lava",
+        "9147889094"
+      ],
+      [
+        "Reang",
+        "9147889098"
+      ],
+      [
+        "Cyber Crime",
+        "9147889100"
+      ],
+      [
+        "Kalimpong Women",
+        "03552-255084"
+      ]
+    ]
+  },
+  {
+    "slug": "dakshin-dinajpur",
+    "name": "Dakshin Dinajpur Police District",
+    "url": "https://ddinajpurpolice.wb.gov.in/PoliceStations",
+    "date": "Not stated on station listing",
+    "stations": [
+      [
+        "Balurghat",
+        "03522-255651"
+      ],
+      [
+        "Hili",
+        "03522-250234"
+      ],
+      [
+        "Patiram",
+        "03522-253010"
+      ],
+      [
+        "Tapan",
+        "03521-252229"
+      ],
+      [
+        "Kumarganj",
+        "03522-254203"
+      ],
+      [
+        "Gangarampur",
+        "03521-255044"
+      ],
+      [
+        "Banshihari",
+        "03524-259213"
+      ],
+      [
+        "Harirampur",
+        "03524-265146"
+      ],
+      [
+        "Kushmandi",
+        "03524-263452"
+      ],
+      [
+        "Women",
+        "03522-271933"
+      ],
+      [
+        "Cyber",
+        "03522-255065"
+      ]
+    ]
+  }
+,
+
+  {
     "slug": "alipurduar",
     "name": "Alipurduar Police District",
     "url": "https://alipurduarpolice.wb.gov.in/PoliceStations",
