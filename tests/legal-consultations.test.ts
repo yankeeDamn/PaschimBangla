@@ -44,7 +44,7 @@ test("atlas chamber pin round-trip and India time slot boundary", () => {
   assert.equal(futureSlot("2030-01-01", "09:00", Date.parse("2030-01-01T03:30:00Z")), false);
 });
 test(
-  "verified listings, manual account linking, tracker privacy and competing confirmations",
+  "restricted discovery and booking, manual account linking, historical tracker privacy and competing confirmations",
   { skip: !process.env.TEST_DATABASE_URL },
   async () => {
     process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
@@ -80,11 +80,9 @@ test(
         })
         .returning();
       const { id: seedId, status, ...details } = firstAdvocate;
-      const directory = await verifiedLawyers();
-      const seed = directory.find((r) => r.id === seedId);
-      assert.ok(
-        seed && !("barCouncilId" in seed) && !("userId" in seed) && !("phoneWhatsapp" in seed),
-      );
+      assert.deepEqual(await verifiedLawyers(), []);
+      const [seed] = await database.select().from(lawyers).where(eq(lawyers.id, seedId));
+      assert.ok(seed, "Existing advocate record must be preserved");
       const [listing] = await database
         .insert(lawyers)
         .values({ ...details, fullName: "Advocate " + tag, status })
@@ -113,18 +111,15 @@ test(
         preferredSlot: "11:00",
         caseSummary: "Review the notice.",
       };
-      await assert.rejects(bookConsultation(other.id, input), http(404));
-      await assert.rejects(
-        bookConsultation(citizen.id, { ...input, lawyerId: pending.id }),
-        http(404),
-      );
-      await assert.rejects(
-        bookConsultation(citizen.id, { ...input, preferredDate: "2020-01-01" }),
-        http(422),
-      );
-      const one = await bookConsultation(citizen.id, input),
-        two = await bookConsultation(other.id, { ...input, trackerId: null });
-      await assert.rejects(bookConsultation(citizen.id, input), http(409));
+      await assert.rejects(bookConsultation(other.id, input), http(403));
+      await assert.rejects(bookConsultation(citizen.id, input), http(403));
+      await assert.rejects(bookConsultation(citizen.id, { ...input, lawyerId: pending.id }), http(403));
+      assert.deepEqual(await listConsultations(citizen.id, "citizen"), []);
+      // Seed historical requests directly in the isolated test database; no production bypass.
+      const [one, two] = await database.insert(legalConsultations).values([
+        { ...input, citizenId: citizen.id },
+        { ...input, citizenId: other.id, trackerId: null },
+      ]).returning();
       await assert.rejects(
         approveLawyer({ applicationId: pending.id, listingId: seedId }),
         http(409),
@@ -192,7 +187,7 @@ test(
       assert.equal((await listConsultations(citizen.id, "citizen"))[0].tracker, null);
       await database.update(lawyers).set({ status: "SUSPENDED" }).where(eq(lawyers.id, listing.id));
       await assert.rejects(listConsultations(advocate.id, "lawyer"), http(403));
-      await assert.rejects(bookConsultation(citizen.id, { ...input, trackerId: null }), http(404));
+      await assert.rejects(bookConsultation(citizen.id, { ...input, trackerId: null }), http(403));
     } finally {
       if (listingIds.length) {
         await database

@@ -6,7 +6,7 @@ import { Account } from "./account";
 export function LegalHelpBar({ verified = false }: { verified?: boolean }) {
   return (
     <nav className="legal-help-bar" aria-label="Emergency and legal help">
-      <Link className="help-heading" href="/lawyers/register">
+      <Link className="help-heading" href="/help">
         <Scale size={15} /> Emergency &amp; legal help · জরুরি ও আইনি সহায়তা
       </Link>
       <Link href="/help">

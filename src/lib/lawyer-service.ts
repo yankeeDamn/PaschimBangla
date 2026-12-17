@@ -60,12 +60,11 @@ const publicFields = {
   consultationFeeInr: lawyers.consultationFeeInr,
   isAvailableNow: lawyers.isAvailableNow,
 };
-export function verifiedLawyers() {
-  return db()
-    .select(publicFields)
-    .from(lawyers)
-    .where(eq(lawyers.status, "VERIFIED"))
-    .orderBy(asc(lawyers.fullName), asc(lawyers.id));
+export async function verifiedLawyers() {
+  // Public discovery is deliberately disabled until independent professional-conduct review.
+  // Keep the typed query shape for existing atlas consumers without reading or exposing profiles.
+  const query = db().select(publicFields).from(lawyers);
+  return [] as Awaited<typeof query>;
 }
 export type DirectoryLawyer = Awaited<ReturnType<typeof verifiedLawyers>>[number];
 export function lawyerDistricts() {
