@@ -1,3 +1,4 @@
+import { SandboxCheckout } from "@/components/sandbox-checkout";
 import { redirect } from "next/navigation";
 import { currentUser, homeFor } from "@/lib/access";
 import { ownLawyer } from "@/lib/lawyer-service";
@@ -13,6 +14,7 @@ export default async function Dashboard() {
   return (
     <LegalWorkspace user={user} title={profile.fullName}>
       <LawyerDashboard initialAvailability={profile.isAvailableNow} />
+    <SandboxCheckout product="CHAMBER_PRO"/>
     </LegalWorkspace>
   );
 }
