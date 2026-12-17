@@ -54,6 +54,7 @@ export function SandboxCheckout({
       </button>
       {error && <p role="alert">{error}</p>}
       <a href="/purchases">Purchase history</a>
+      <a href="/privacy">Privacy · গোপনীয়তা</a>
     </section>
   );
 }
