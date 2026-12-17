@@ -9,7 +9,7 @@ export function GET() {
 }
 export function PATCH(req: Request) {
   return endpoint(async () => {
-    await requireApi("SUPER_ADMIN");
-    return json(await approveLawyer(await readBody(req)));
+    const actor=await requireApi("SUPER_ADMIN");
+    return json(await approveLawyer(await readBody(req),actor.id));
   });
 }

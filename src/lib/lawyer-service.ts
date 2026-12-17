@@ -1,3 +1,4 @@
+import { platformAudit } from "@/db/schema";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { db, type Tx } from "@/db";
@@ -144,7 +145,7 @@ export async function lawyerApprovals() {
   return { pending, unclaimed };
 }
 export type Approvals = Awaited<ReturnType<typeof lawyerApprovals>>;
-export async function approveLawyer(input: unknown) {
+export async function approveLawyer(input: unknown, actor?: string) {
   const { applicationId, listingId } = z
     .strictObject({ applicationId: z.uuid(), listingId: z.uuid().nullable() })
     .parse(input);
@@ -157,6 +158,7 @@ export async function approveLawyer(input: unknown) {
     if (!app?.userId) throw new HttpError(409, "This application is no longer pending.");
     if (!listingId) {
       await tx.update(lawyers).set({ status: "VERIFIED" }).where(eq(lawyers.id, app.id));
+      await tx.insert(platformAudit).values({actor,subject:app.id,event:"ADVOCATE_VERIFIED"});
       return { id: app.id };
     }
     const [listing] = await tx
@@ -189,6 +191,7 @@ export async function approveLawyer(input: unknown) {
         consultationFeeInr: app.consultationFeeInr ?? listing.consultationFeeInr,
       })
       .where(eq(lawyers.id, listing.id));
+    await tx.insert(platformAudit).values({actor,subject:listing.id,event:"ADVOCATE_LISTING_LINKED"});
     return { id: listing.id };
   });
 }
