@@ -1,0 +1,254 @@
+[
+  {
+    "district": "Bankura",
+    "office": "District Magistrate & Collector",
+    "person": "Shri Aneesh Dasgupta, IAS",
+    "email": "dm-bank@nic.in"
+  },
+  {
+    "district": "Bankura",
+    "office": "Additional District Magistrate - Zilla Parishad, & Addl. Exe. Officer, Bankura",
+    "person": "Shri Soumen Maity, WBCS (Exe.)",
+    "email": "aeozp-bnk@nic.in"
+  },
+  {
+    "district": "Birbhum",
+    "office": "District Magistrate",
+    "person": "Shri Dhaval Jain, I.A.S",
+    "email": "dm-bir@nic.in"
+  },
+  {
+    "district": "Birbhum",
+    "office": "Additional District Magistrate (LR ) and DL & LRO",
+    "person": "Shri Shubham Aggarwal, I.A.S",
+    "email": "dllro-bir@birbhum.gov.in"
+  },
+  {
+    "district": "Birbhum",
+    "office": "Additional District Magistrate (General)",
+    "person": "Shri Kaushik Chattopadhyay, WBCS (Exe)",
+    "email": "admg-bir@nic.in"
+  },
+  {
+    "district": "Birbhum",
+    "office": "Additional District Magistrate (ZP)",
+    "person": "Shri Prasenjit Ghosh, WBCS (Exe)",
+    "email": "aeozp-bir@nic.in"
+  },
+  {
+    "district": "Birbhum",
+    "office": "Additional District Magistrate (Development)",
+    "person": "Dr. Bulbul Bakchi, WBCS (Exe)",
+    "email": "admd-bir@nic.in"
+  },
+  {
+    "district": "Cooch Behar",
+    "office": "District Magistrate & Collector",
+    "person": "SHRI. JITIN YADAV, IAS",
+    "email": "dm-cbr@nic.in"
+  },
+  {
+    "district": "Cooch Behar",
+    "office": "Additional District Magistrate (Development)",
+    "person": "SHRI PRITAM LIMBOO, WBCS (EXE.)",
+    "email": "admdev-wb.cbr@coochbehar.gov.in"
+  },
+  {
+    "district": "Cooch Behar",
+    "office": "Additional District Magistrate (General)",
+    "person": "SHRI INDRA KUMAR NASKAR, WBCS (EXE.)",
+    "email": "admgen-wb.cbr@coochbehar.gov.in"
+  },
+  {
+    "district": "Darjeeling",
+    "office": "District Magistrate",
+    "person": "Shri Harishanker Panicker, IAS",
+    "email": "dm-darj@nic.in"
+  },
+  {
+    "district": "Hooghly",
+    "office": "District Magistrate & Collector",
+    "person": "Shri Khursheed Ali Qadri, IAS",
+    "email": "dm-hoog@nic.in"
+  },
+  {
+    "district": "Hooghly",
+    "office": "Additional District Magistrate (Dev.)",
+    "person": "Shri. Prabhat Chatterjee, WBCS(Exe)",
+    "email": "adm-development@hooghly.nic.in"
+  },
+  {
+    "district": "Jalpaiguri",
+    "office": "District Magistrate",
+    "person": "Smt. Aditi Chaudhary, IAS",
+    "email": "dm-jlp@nic.in"
+  },
+  {
+    "district": "Jalpaiguri",
+    "office": "Additional District Magistrate (LR)",
+    "person": "Dr. Haaris Rasheed, IAS",
+    "email": "adm.lr-wb@jalpaiguri.gov.in"
+  },
+  {
+    "district": "Jalpaiguri",
+    "office": "Additional District Magistrate (Development)",
+    "person": "Shri Himadri Sarkar, WBCS (Exe)",
+    "email": "adm.dev-wb@jalpaiguri.gov.in"
+  },
+  {
+    "district": "Jalpaiguri",
+    "office": "Additional District Magistrate (General)",
+    "person": "Shri Buddhadev Pan, WBCS(Exe)",
+    "email": "adm.gen-wb@jalpaiguri.gov.in"
+  },
+  {
+    "district": "Malda",
+    "office": "District Magistrate & Collector, Malda",
+    "person": "SHRI RAJANVIR SINGH KAPUR, IAS",
+    "email": "dm-malda@nic.in"
+  },
+  {
+    "district": "Nadia",
+    "office": "District Magistrate",
+    "person": "Dr. Srikanth Palli, IAS",
+    "email": "dm-ndi@nic.in"
+  },
+  {
+    "district": "Nadia",
+    "office": "Additional District Magistrate (Gen.)",
+    "person": "Sri Bharat Singh, IAS",
+    "email": "admg-ndi@nic.in"
+  },
+  {
+    "district": "Nadia",
+    "office": "Additional District Magistrate (Dev.)",
+    "person": "Sri Debojit Bose, WBCS (Exe.)",
+    "email": "admd-ndi@nic.in"
+  },
+  {
+    "district": "North 24 Parganas",
+    "office": "District Magistrate",
+    "person": "SMT. SHILPA GOURISARIA, IAS",
+    "email": "dm-bar-wb@nic.in"
+  },
+  {
+    "district": "North 24 Parganas",
+    "office": "Additional District Magistrate Treasury",
+    "person": "SHRI KALYAN KUMAR DAS, WBCS(Exe.)",
+    "email": "admt-nprg@nic.in"
+  },
+  {
+    "district": "North 24 Parganas",
+    "office": "Additional District Magistrate ZP",
+    "person": "SHRI SUJOY KUMAR SIKDER, WBCS(Exe.)",
+    "email": "aeozp-nprg@nic.in"
+  },
+  {
+    "district": "North 24 Parganas",
+    "office": "Additional District Magistrate LR",
+    "person": "SHRI SUJAN DUTTA, WBCS(Exe.)",
+    "email": "admlr-nprg@nic.in"
+  },
+  {
+    "district": "North 24 Parganas",
+    "office": "Additional District Magistrate Development",
+    "person": "SHRI ANJAN GHOSH, WBCS(Exe.)",
+    "email": "admd-nprg@nic.in"
+  },
+  {
+    "district": "Paschim Bardhaman",
+    "office": "Additional District Magistrate(General), Paschim Bardhaman",
+    "person": "Shri Mithun Biswas, IAS",
+    "email": "admg.psbdn-wb@gov.in"
+  },
+  {
+    "district": "Purba Bardhaman",
+    "office": "District Magistrate & Collector",
+    "person": "Smt. SWETA AGARWAL, IAS",
+    "email": "dm-burd@nic.in"
+  },
+  {
+    "district": "Purba Bardhaman",
+    "office": "Additional District Magistrate(General)",
+    "person": "Anup Kumar Dutta, WBCS (Exe.)",
+    "email": "admprbdn.gnl-wb@gov.in"
+  },
+  {
+    "district": "Purba Bardhaman",
+    "office": "Additional District Magistrate (Education & ZP)",
+    "person": "Prateek Singh, IAS",
+    "email": "admprbdn.edu-wb@gov.in"
+  },
+  {
+    "district": "Purba Medinipur",
+    "office": "District Magistrate & Collector",
+    "person": "Shri Niranjan Kumar, IAS",
+    "email": "dmpurb-wb@nic.in"
+  },
+  {
+    "district": "Purba Medinipur",
+    "office": "Additional District Magistrate (General)",
+    "person": "Smt.Taneeya Parveen, WBCS (Exe.)",
+    "email": "admg-purb-wb@nic.in"
+  },
+  {
+    "district": "Purba Medinipur",
+    "office": "Additional District Magistrate (LR)",
+    "person": "Smt. Archana Pandharinath Wankhede, IAS",
+    "email": "admlr-purb-wb@nic.in"
+  },
+  {
+    "district": "Purba Medinipur",
+    "office": "Additional District Magistrate (Development)",
+    "person": "Shri Samarjeet Chakraborty, WBCS (Exe)",
+    "email": "admd-purb-wb@nic.in"
+  },
+  {
+    "district": "Purba Medinipur",
+    "office": "Sub Divisional Officer, Egra",
+    "person": "Shri Karmveer Keshav, IAS",
+    "email": "sdoegra-purb-wb@nic.in"
+  },
+  {
+    "district": "Purba Medinipur",
+    "office": "Sub Divisional Officer, Contai",
+    "person": "Shri Rohit Tyagi, IAS",
+    "email": "sdocontai-purb-wb@nic.in"
+  },
+  {
+    "district": "Purba Medinipur",
+    "office": "Sub Divisional Officer, Haldia",
+    "person": "Ms. Surbhi Singla, IAS",
+    "email": "sdohaldia-purb-wb@nic.in"
+  },
+  {
+    "district": "Purba Medinipur",
+    "office": "Sub Divisional Officer, Tamluk",
+    "person": "Shri Manas Kumar Panda, WBCS(Exe.)",
+    "email": "sdotamluk-purb-wb@nic.in"
+  },
+  {
+    "district": "Purulia",
+    "office": "District Magistrate",
+    "person": "Shri Sudhir Kontham, I.A.S",
+    "email": "dm-pur-wb@nic.in"
+  },
+  {
+    "district": "Purulia",
+    "office": "Additional District Magistrate (ZP)",
+    "person": "Shri Samik Kumar Ghosh, WBCS (Exe)",
+    "email": "aeozp-prl@nic.in"
+  },
+  {
+    "district": "South 24 Parganas",
+    "office": "District Magistrate and District Collector",
+    "person": "Sri Abhishek Kumar Tiwary, IAS",
+    "email": "dm-ali@nic.in"
+  },
+  {
+    "district": "Uttar Dinajpur",
+    "office": "District Magistrate & Collector",
+    "person": "Shri. Shevale Abhijit Tukaram, IAS",
+    "email": "dm-rgj-wb@nic.in"
+  }
+]

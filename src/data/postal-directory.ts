@@ -1,3 +1,4 @@
+import officers from "./district-officer-contacts.json";
 import snapshots from "./postal-places.json";
 
 export const officerDirectory: Record<string, string> = {
@@ -36,5 +37,14 @@ export function searchPostalPlaces(input: string) {
   return postalPlaces.filter(({ district, name, pin }) => {
     const label = (name + " " + district).toLowerCase();
     return words.every((word) => /^\d+$/.test(word) ? word === pin : label.includes(word));
+  });
+}
+
+export function searchDistrictOfficers(input: string) {
+  const words = input.trim().toLowerCase().split(/\s+/);
+  if (words[0].length < 2) return [];
+  return officers.filter(({ person, office, district }) => {
+    const text = [person, office, district].join(" ").toLowerCase();
+    return words.every((word) => text.includes(word));
   });
 }
