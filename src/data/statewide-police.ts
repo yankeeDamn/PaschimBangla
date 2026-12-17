@@ -3,6 +3,168 @@ export const statePoliceIndex = "https://www.wbpolice.gov.in/wbp/Common/WBP_View
 export const expansionUnits = [
 
   {
+    "slug": "north-24-parganas",
+    "name": "Barasat Police District",
+    "url": "https://barasatpolice.wb.gov.in/PoliceStations",
+    "date": "24 June 2024",
+    "stations": [
+      [
+        "Barasat",
+        "9147888146"
+      ],
+      [
+        "Madhyamgram",
+        "9147888150"
+      ],
+      [
+        "Duttapukur",
+        "9147888149"
+      ],
+      [
+        "Deganga",
+        "9147888152"
+      ],
+      [
+        "Habra",
+        "9147888148"
+      ],
+      [
+        "Ashoknagar",
+        "9147888153"
+      ],
+      [
+        "Amdanga",
+        "9147888154"
+      ],
+      [
+        "Barasat Women",
+        "9147888147"
+      ],
+      [
+        "Gobardanga",
+        "9147888168"
+      ],
+      [
+        "Barasat Cyber Crime",
+        "9147888175"
+      ],
+      [
+        "Shasan",
+        "9147888151"
+      ]
+    ]
+  },
+  {
+    "slug": "south-24-parganas",
+    "name": "Baruipur Police District",
+    "url": "https://baruipurpolice.wb.gov.in/PoliceStations",
+    "date": "9 May 2024",
+    "stations": [
+      [
+        "Baruipur Women",
+        "033-24330048"
+      ],
+      [
+        "Joynagar",
+        "03218-220203"
+      ],
+      [
+        "Kultali",
+        "03218-248034"
+      ],
+      [
+        "Bakultala",
+        "03218-226444"
+      ],
+      [
+        "Maipith Coastal",
+        "9147888053"
+      ],
+      [
+        "Narendrapur",
+        "033-24350211"
+      ],
+      [
+        "Sonarpur",
+        "033-24344775"
+      ],
+      [
+        "Canning",
+        "03218-255221"
+      ],
+      [
+        "Basanti",
+        "03218232400"
+      ],
+      [
+        "Canning Women",
+        "03218-255755"
+      ],
+      [
+        "Jibantala",
+        "03218-255403"
+      ],
+      [
+        "Gosaba",
+        "03218278761"
+      ],
+      [
+        "Sundarban Coastal",
+        "9147888028"
+      ],
+      [
+        "Jharkhali Coastal",
+        "03218-232586"
+      ],
+      [
+        "Cyber Crime",
+        "033-2433-0108"
+      ],
+      [
+        "Baruipur",
+        "033-24335020"
+      ]
+    ]
+  },
+  {
+    "slug": "murshidabad",
+    "name": "Jangipur Police District",
+    "url": "https://jangipurpolice.wb.gov.in/PoliceStations",
+    "date": "20 May 2024",
+    "stations": [
+      [
+        "Sagardighi",
+        "9147888363"
+      ],
+      [
+        "Farakka",
+        "9147888370"
+      ],
+      [
+        "Samserganj",
+        "9147888365"
+      ],
+      [
+        "Suti",
+        "9147888369"
+      ],
+      [
+        "Raghunathganj",
+        "9147888372"
+      ],
+      [
+        "Jangipur Women",
+        "9147888362"
+      ],
+      [
+        "Cyber Crime",
+        "9147888359"
+      ]
+    ]
+  }
+,
+
+  {
     "slug": "howrah",
     "name": "Howrah Rural Police District",
     "url": "https://howrahruralpolice.wb.gov.in/PoliceStations",
