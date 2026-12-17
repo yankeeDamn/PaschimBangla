@@ -74,6 +74,7 @@ export default function Help() {
         <p>BanglaTrack is not an official complaint filing service; it stores personal follow-up records only.</p>
       </section>
       <p>Official resources checked 14 Dec 2026.</p>
+      <Link href="/privacy">Privacy · গোপনীয়তা</Link>
     </main>
   );
 }

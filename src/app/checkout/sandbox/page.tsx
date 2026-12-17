@@ -16,6 +16,7 @@ export default function Page() {
       setError("Return to your purchase to start checkout.");
       return;
     }
+    sessionStorage.removeItem("banglatrack-checkout");
     try {
       const result = await api({ mode: "sandbox" }).checkout({
         paymentSessionId: session,

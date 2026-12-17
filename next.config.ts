@@ -11,6 +11,14 @@ const config: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
         ],
       },
+      ...["/dashboard", "/trackers", "/drafts", "/chamber", "/notices", "/purchases", "/checkout", "/lawyers/dashboard", "/admin", "/api/billing", "/api/chamber"].map((path) => ({
+        source: path + "/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        ],
+      })),
     ];
   },
 };
