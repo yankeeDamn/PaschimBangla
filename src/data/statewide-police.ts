@@ -3,6 +3,188 @@ export const statePoliceIndex = "https://www.wbpolice.gov.in/wbp/Common/WBP_View
 export const expansionUnits = [
 
   {
+    "slug": "howrah",
+    "name": "Howrah Rural Police District",
+    "url": "https://howrahruralpolice.wb.gov.in/PoliceStations",
+    "date": "Not stated on station listing",
+    "stations": [
+      [
+        "Amta",
+        "9147888247"
+      ],
+      [
+        "Bagnan",
+        "9147888248"
+      ],
+      [
+        "Bauria",
+        "9147888249"
+      ],
+      [
+        "Cyber Crime",
+        "9147888274"
+      ],
+      [
+        "Jagatballavpur",
+        "9147888250"
+      ],
+      [
+        "Joypur",
+        "9147888251"
+      ],
+      [
+        "Panchla",
+        "9147888263"
+      ],
+      [
+        "Penro",
+        "9147888269"
+      ],
+      [
+        "Rajapur",
+        "9147888264"
+      ],
+      [
+        "Shyampur",
+        "9147888253"
+      ],
+      [
+        "Udaynarayanpur",
+        "9147888255"
+      ],
+      [
+        "Uluberia",
+        "9147888254"
+      ],
+      [
+        "Uluberia Women",
+        "9147888256"
+      ]
+    ]
+  },
+  {
+    "slug": "jalpaiguri",
+    "name": "Jalpaiguri Police District",
+    "url": "https://jalpaiguripolice.wb.gov.in/PoliceStations",
+    "date": "2 December 2025",
+    "stations": [
+      [
+        "Kotwali",
+        "7810900173"
+      ],
+      [
+        "Rajganj",
+        "7810900175"
+      ],
+      [
+        "Maynaguri",
+        "7810900177"
+      ],
+      [
+        "Dhupguri",
+        "7810900178"
+      ],
+      [
+        "Banarhat",
+        "7810900179"
+      ],
+      [
+        "Nagrakata",
+        "7810900182"
+      ],
+      [
+        "Malbazar",
+        "7810900185"
+      ],
+      [
+        "Matelli",
+        "7810900183"
+      ],
+      [
+        "Women",
+        "7810900187"
+      ],
+      [
+        "Cyber",
+        "7810900188"
+      ]
+    ]
+  },
+  {
+    "slug": "cooch-behar",
+    "name": "Cooch Behar Police District",
+    "url": "https://coochbeharpolice.wb.gov.in/PoliceStations",
+    "date": "1 July 2024",
+    "stations": [
+      [
+        "Kotwali",
+        "03582-228100"
+      ],
+      [
+        "Pundibari",
+        "03582-270034"
+      ],
+      [
+        "Boxirhat",
+        "03582-263630"
+      ],
+      [
+        "Tufanganj",
+        "03582-244230"
+      ],
+      [
+        "Dinhata",
+        "03581-255004"
+      ],
+      [
+        "Sahebganj",
+        "03581-224481"
+      ],
+      [
+        "Sitai",
+        "03583-245230"
+      ],
+      [
+        "Sitalkuchi",
+        "03583-263240"
+      ],
+      [
+        "Mathabhanga",
+        "03583-255233"
+      ],
+      [
+        "Ghoksadanga",
+        "03583-262233"
+      ],
+      [
+        "Mekhliganj",
+        "9147889240"
+      ],
+      [
+        "Haldibari",
+        "03561-263239"
+      ],
+      [
+        "Kuchlibari",
+        "9147889224"
+      ],
+      [
+        "Sadar Women",
+        "03582-222166"
+      ],
+      [
+        "Dinhata Women",
+        "03581-255072"
+      ],
+      [
+        "Cyber Crime",
+        "03582-222093"
+      ]
+    ]
+  }
+,
+
+  {
     "slug": "malda",
     "name": "Malda Police District",
     "url": "https://maldapolice.wb.gov.in/PoliceStations",

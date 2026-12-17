@@ -75,3 +75,6 @@ Official statewide unit index: https://www.wbpolice.gov.in/wbp/Common/WBP_Viewun
 
 ## E.1b
 49 additional station entries: Malda 16, Hooghly Rural 18, Asansol-Durgapur 15. Sources are in statewide-police.ts. Four Malda numbers withheld because the official list assigns the same numbers to different stations. Existing four Asansol-Durgapur seed stations excluded from this batch. No current officer names inferred. Jangipur and Howrah remain pending. Source snapshots retrieved 17 December 2026.
+
+## E.1c
+39 additional entries from official station directories: Howrah Rural 13, Jalpaiguri 10, Cooch Behar 16. Source URLs and update dates in statewide-police.ts; retrieved 17 December 2026. Cooch Behar uses one listed office contact per station; shared landline avoided for Mekhliganj and Kuchlibari. Current postings and contact operation not independently confirmed. Jangipur and both 24 Parganas remain pending. Existing additive seed unchanged.
