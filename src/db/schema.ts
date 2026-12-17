@@ -298,3 +298,40 @@ export const trackerRelations = relations(trackers, ({ one }) => ({
   district: one(districts, { fields: [trackers.district_id], references: [districts.id] }),
   station: one(stations, { fields: [trackers.police_station_id], references: [stations.id] }),
 }));
+
+export const purchases = pgTable(
+  "platform_purchases",
+  {
+    id: uuid().primaryKey(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    product: text({ enum: ["DOCUMENT_PACK", "CHAMBER_PRO"] }).notNull(),
+    amount: integer().notNull(),
+    state: text({ enum: ["PENDING", "PAID", "REFUND_PENDING", "REFUNDED"] })
+      .notNull()
+      .default("PENDING"),
+    trackerId: uuid("tracker_id").references(() => trackers.id, { onDelete: "set null" }),
+    documentKind: text("document_kind"),
+    draft: text(),
+    language: text(),
+    created: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    paid: timestamp({ withTimezone: true }),
+    starts: timestamp({ withTimezone: true }),
+    expires: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    index("purchase_owner").on(t.owner),
+    check(
+      "platform_price",
+      sql`(${t.product}='DOCUMENT_PACK' AND ${t.amount}=99) OR (${t.product}='CHAMBER_PRO' AND ${t.amount}=799)`,
+    ),
+  ],
+);
+export const platformAudit = pgTable("platform_audit", {
+  id: serial().primaryKey(),
+  actor: uuid().references(() => users.id),
+  subject: text().notNull(),
+  event: text().notNull(),
+  created: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});

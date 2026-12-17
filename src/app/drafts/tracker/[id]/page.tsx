@@ -12,5 +12,5 @@ export default async function Page({params}:{params:Promise<{id:string}>}) {
   if (!id.success) notFound();
   const [row] = await db().select({title:trackers.title,reference:trackers.reference_number,filed:trackers.filed_date,district:districts.name}).from(trackers).innerJoin(districts,eq(trackers.district_id,districts.id)).where(and(eq(trackers.id,id.data),eq(trackers.user_id,user.id))).limit(1);
   if (!row) notFound();
-  return <TrackerDraftPreview initial={{authority:"",subject:row.title,records:"",applicant:user.name,address:"",date:indiaToday()}} context={row} />;
+  return <TrackerDraftPreview trackerId={id.data} initial={{authority:"",subject:row.title,records:"",applicant:user.name,address:"",date:indiaToday()}} context={row} />;
 }

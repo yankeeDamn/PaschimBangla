@@ -463,6 +463,7 @@ export function Workspace({
               <div className="drawer-title">
                 <span className="eyebrow">Personal records</span>
                 <h2>My trackers</h2>
+                <a className="text-link" href="/purchases">Purchase history</a>
                 <small>{items.length} across West Bengal</small>
               </div>
               <div className="legal-segments" role="group" aria-label="Personal record types">
