@@ -13,6 +13,7 @@ import {
   MapPin,
   Phone,
   Search,
+  Scale,
   Shield,
   UsersRound,
   X,
@@ -20,6 +21,11 @@ import {
 import type { CurrentUser } from "@/lib/model";
 import { indiaToday, isDue } from "@/lib/model";
 import type { Directory, Tracker } from "@/lib/directory";
+import { request } from "@/lib/client";
+import type { DirectoryLawyer } from "@/lib/lawyer-service";
+import { LegalHelpBar } from "./legal-navigation";
+import { BookingDialog, LawyerCards } from "./lawyer-cards";
+import { ConsultationList } from "./consultation-list";
 import { Account } from "./account";
 import { Brand, Empty } from "./common";
 import { DistrictMap, type MapCount, type MapFocus, type StationPin } from "./map";
@@ -37,17 +43,30 @@ const tabs = [
   { name: "MLAs", icon: UsersRound },
   { name: "What to do & tracker", icon: BookOpenCheck },
 ];
-type Result = { district: number; title: string; detail: string; tab: number; record?: number };
+type Result = {
+  district: number;
+  title: string;
+  detail: string;
+  tab: number;
+  record?: number;
+  lawyerId?: string;
+};
 export function Workspace({
   data,
   initialItems,
   user,
   initialSlug,
+  initialLawyers,
+  openLawyers,
+  verified,
 }: {
   data: Directory;
   initialItems: Tracker[];
   user: CurrentUser;
   initialSlug?: string;
+  initialLawyers: DirectoryLawyer[];
+  openLawyers: boolean;
+  verified: boolean;
 }) {
   const first =
     data.districts.find((d) => d.slug === initialSlug) ??
@@ -60,18 +79,51 @@ export function Workspace({
   const [matchTab, setMatchTab] = useState(0),
     [stationFilter, setStationFilter] = useState<number>();
   const [focus, setFocus] = useState<MapFocus | undefined>(
-    initialSlug && first ? { key: first.geojson_key, serial: 0 } : undefined,
+    (initialSlug || openLawyers) && first ? { key: first.geojson_key, serial: 0 } : undefined,
   );
   const [items, setItems] = useState(initialItems),
     [all, setAll] = useState(false),
-    [expanded, setExpanded] = useState(Boolean(initialSlug));
+    [expanded, setExpanded] = useState(Boolean(initialSlug) || openLawyers);
   const [query, setQuery] = useState(""),
     [searching, setSearching] = useState(false),
     [copied, setCopied] = useState(""),
     [highlight, setHighlight] = useState(0);
+  const [lawyers, setLawyers] = useState(initialLawyers);
+  const [lawyerTab, setLawyerTab] = useState(openLawyers),
+    [showAdvocates, setShowAdvocates] = useState(true);
+  const [matched, setMatched] = useState<string>(),
+    [booking, setBooking] = useState<DirectoryLawyer | null>(null);
+  const [consultations, setConsultations] = useState(false),
+    [notice, setNotice] = useState("");
+  useEffect(() => {
+    let active = true,
+      loading = false;
+    async function refresh() {
+      if (loading || document.visibilityState !== "visible") return;
+      loading = true;
+      try {
+        const rows = await request<DirectoryLawyer[]>("/api/lawyers");
+        if (active) setLawyers(rows);
+      } catch {
+        /* Keep the last directory during a temporary network failure. */
+      } finally {
+        loading = false;
+      }
+    }
+    const timer = setInterval(refresh, 60000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
   const searchRef = useRef<HTMLInputElement>(null);
   const drawer = useRef<HTMLDivElement>(null);
   const district = data.districts.find((d) => d.id === selected);
+  const districtLawyers = lawyers.filter((l) => l.district === district?.name);
   const [today, setToday] = useState(() => indiaToday());
   useEffect(() => {
     const clock = setInterval(() => setToday(indiaToday()), 60000);
@@ -111,6 +163,25 @@ export function Workspace({
     const q = query.trim().toLowerCase();
     if (!q) return [];
     const found: Result[] = [];
+    for (const lawyer of lawyers) {
+      const terms = [
+        lawyer.fullName,
+        lawyer.courtJurisdiction,
+        lawyer.barAssociation,
+        ...lawyer.practiceAreas,
+      ]
+        .join(" ")
+        .toLowerCase();
+      const d = data.districts.find((d) => d.name === lawyer.district);
+      if (d && q.split(/\s+/).every((word) => terms.includes(word)))
+        found.push({
+          district: d.id,
+          title: lawyer.fullName,
+          detail: lawyer.courtJurisdiction + " · " + d.name,
+          tab: 0,
+          lawyerId: lawyer.id,
+        });
+    }
     for (const d of data.districts) {
       if ((d.name + " " + d.geojson_key).toLowerCase().includes(q))
         found.push({ district: d.id, title: d.name, detail: "District · " + d.division, tab: 0 });
@@ -146,11 +217,14 @@ export function Workspace({
           });
     }
     return found;
-  }, [data, query]);
+  }, [data, lawyers, query]);
   function select(id: number, nextTab = 0, target?: number, tracker?: string) {
     const d = data.districts.find((d) => d.id === id);
     if (!d) return;
     setStationFilter(undefined);
+    setLawyerTab(false);
+    setMatched(undefined);
+    setNotice("");
     setMatchTab(nextTab);
     setSelected(id);
     setTab(nextTab);
@@ -163,8 +237,15 @@ export function Workspace({
     setQuery("");
     drawer.current?.scrollTo(0, 0);
   }
+  function openLawyer(districtId: number, lawyerId: string) {
+    select(districtId);
+    setLawyerTab(true);
+    setShowAdvocates(true);
+    setMatched(lawyerId);
+  }
   function choose(r: Result) {
-    select(r.district, r.tab, r.record);
+    if (r.lawyerId) openLawyer(r.district, r.lawyerId);
+    else select(r.district, r.tab, r.record);
     searchRef.current?.blur();
   }
   async function copy(number: string) {
@@ -175,13 +256,15 @@ export function Workspace({
       setCopied("copy-failed");
     }
   }
-  function showAll() {
+  function showAll(showConsultations = false) {
+    setConsultations(showConsultations);
+    setNotice("");
     setAll(true);
     setExpanded(true);
     drawer.current?.scrollTo(0, 0);
   }
   return (
-    <main className="application">
+    <main className="application district-atlas">
       <header className="site-header">
         <div className="header-inner">
           <Brand />
@@ -189,15 +272,17 @@ export function Workspace({
             <button className={!all ? "active" : ""} onClick={() => setAll(false)}>
               <MapIcon size={16} /> District atlas
             </button>
-            <button className={all ? "active" : ""} onClick={showAll}>
+            <button className={all ? "active" : ""} onClick={() => showAll()}>
               <ClipboardList size={16} /> My trackers <span>{items.length}</span>
             </button>
           </nav>
           <Account user={user} />
         </div>
       </header>
-      <a className="help-link" href="/help">Emergency &amp; legal help · জরুরি ও আইনি সহায়তা</a>
-      <a className="help-link" href="/services">Government offices &amp; public services · সরকারি পরিষেবা</a>
+      <LegalHelpBar verified={verified} />
+      <a className="help-link" href="/services">
+        Government offices &amp; public services · সরকারি পরিষেবা
+      </a>
       <div className="workspace-top">
         <div>
           <span className="eyebrow">
@@ -207,7 +292,7 @@ export function Workspace({
             District atlas<span>.</span>
           </h1>
         </div>
-        <button className="reminder" onClick={showAll}>
+        <button className="reminder" onClick={() => showAll()}>
           <Bell size={16} />
           {due} follow-up{due === 1 ? "" : "s"} due
         </button>
@@ -250,6 +335,11 @@ export function Workspace({
             focus={focus}
             counts={counts}
             stationPins={stationPins}
+            advocates={showAdvocates ? lawyers : []}
+            onAdvocate={(pin) => {
+              const target = data.districts.find((d) => d.name === pin.district);
+              if (target) openLawyer(target.id, pin.id);
+            }}
             onCount={(key) => {
               const d = data.districts.find((v) => v.geojson_key === key);
               if (d) select(d.id, 3);
@@ -274,7 +364,7 @@ export function Workspace({
               <input
                 ref={searchRef}
                 role="combobox"
-                aria-label="Search district, locality, police station, PIN code or representative"
+                aria-label="Search district, locality, police station, PIN code, representative, advocate, court or practice area"
                 aria-expanded={searching && Boolean(query.trim())}
                 aria-controls="atlas-results"
                 aria-activedescendant={
@@ -282,7 +372,7 @@ export function Workspace({
                 }
                 value={query}
                 onFocus={() => setSearching(true)}
-                placeholder="Search place, PIN or representative"
+                placeholder="Place, PIN, representative or advocate"
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setSearching(true);
@@ -329,7 +419,7 @@ export function Workspace({
                       role="option"
                       aria-selected={highlight === i}
                       id={"result-" + i}
-                      key={r.tab + "-" + r.district + "-" + r.record}
+                      key={r.lawyerId ?? r.tab + "-" + r.district + "-" + r.record}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => choose(r)}
                     >
@@ -350,6 +440,13 @@ export function Workspace({
             <Layers3 size={14} />
             <span>Districts</span>
             <i /> Selected <i className="g" /> Open <i className="a" /> Due
+            <button
+              className="advocate-toggle"
+              aria-pressed={showAdvocates}
+              onClick={() => setShowAdvocates(!showAdvocates)}
+            >
+              <Scale size={14} /> Advocates
+            </button>
           </div>
         </div>
         <section className="district-drawer" aria-label="District details">
@@ -368,43 +465,72 @@ export function Workspace({
                 <h2>My trackers</h2>
                 <small>{items.length} across West Bengal</small>
               </div>
+              <div className="legal-segments" role="group" aria-label="Personal record types">
+                <button
+                  aria-pressed={!consultations}
+                  onClick={() => {
+                    setConsultations(false);
+                    setNotice("");
+                  }}
+                >
+                  Case trackers
+                </button>
+                <button aria-pressed={consultations} onClick={() => setConsultations(true)}>
+                  Consultations
+                </button>
+              </div>
               <div className="drawer-scroll" ref={drawer}>
-                <div className="drawer-content">
-                  {!items.length && (
-                    <Empty>
-                      Your first tracker starts in a district’s “What to do & tracker” tab.
-                    </Empty>
-                  )}
-                  {[...items]
-                    .sort(
-                      (a, b) =>
-                        Number(isDue(b, today)) - Number(isDue(a, today)) ||
-                        (a.next_followup_date ?? "9999").localeCompare(
-                          b.next_followup_date ?? "9999",
-                        ),
-                    )
-                    .map((t) => (
-                      <div key={t.id}>
-                      <button
-                        className="all-tracker"
-                        onClick={() =>
-                          select(t.district_id, 3, t.police_station_id ?? undefined, t.id)
-                        }
-                      >
-                        <span className="row-between">
-                          <strong>{t.title}</strong>
-                          <TrackerBadge item={t} />
-                        </span>
-                        <small>
-                          {data.districts.find((d) => d.id === t.district_id)?.name} ·{" "}
-                          {t.reference_number}
-                        </small>
-                        {t.next_followup_date && <small>Follow up {t.next_followup_date}</small>}
-                      </button>
-                      <a className="text-link" href={"/drafts/tracker/" + t.id}>Prepare RTI / escalation draft</a>
-                      </div>
-                    ))}
-                </div>
+                {consultations ? (
+                  <div className="drawer-content">
+                    {notice && (
+                      <p className="success" role="status">
+                        {notice}
+                      </p>
+                    )}
+                    <ConsultationList view="citizen" />
+                  </div>
+                ) : (
+                  <div className="drawer-content">
+                    {!items.length && (
+                      <Empty>
+                        Your first tracker starts in a district’s “What to do & tracker” tab.
+                      </Empty>
+                    )}
+                    {[...items]
+                      .sort(
+                        (a, b) =>
+                          Number(isDue(b, today)) - Number(isDue(a, today)) ||
+                          (a.next_followup_date ?? "9999").localeCompare(
+                            b.next_followup_date ?? "9999",
+                          ),
+                      )
+                      .map((t) => (
+                        <div key={t.id}>
+                          <button
+                            className="all-tracker"
+                            onClick={() =>
+                              select(t.district_id, 3, t.police_station_id ?? undefined, t.id)
+                            }
+                          >
+                            <span className="row-between">
+                              <strong>{t.title}</strong>
+                              <TrackerBadge item={t} />
+                            </span>
+                            <small>
+                              {data.districts.find((d) => d.id === t.district_id)?.name} ·{" "}
+                              {t.reference_number}
+                            </small>
+                            {t.next_followup_date && (
+                              <small>Follow up {t.next_followup_date}</small>
+                            )}
+                          </button>
+                          <a className="text-link" href={"/drafts/tracker/" + t.id}>
+                            Prepare RTI / escalation draft
+                          </a>
+                        </div>
+                      ))}
+                  </div>
+                )}
               </div>
             </>
           ) : district ? (
@@ -434,26 +560,60 @@ export function Workspace({
                   {district.division} Division · {data.state?.state_name || "West Bengal"}
                 </small>
               </div>
-              <div className="tabs" role="tablist" aria-label="District sections">
-                {tabs.map((t, i) => (
-                  <button
-                    key={i}
-                    role="tab"
-                    aria-selected={tab === i}
-                    onClick={() => {
-                      setTab(i);
-                      setExpanded(true);
-                      drawer.current?.scrollTo(0, 0);
-                    }}
-                    className={tab === i ? "active" : ""}
-                  >
-                    <t.icon size={16} />
-                    {t.name}
-                  </button>
-                ))}
+              <div className="legal-segments" role="group" aria-label="Selected district views">
+                <button
+                  aria-pressed={!lawyerTab}
+                  onClick={() => {
+                    setLawyerTab(false);
+                    setExpanded(true);
+                  }}
+                >
+                  District Overview
+                </button>
+                <button
+                  aria-pressed={lawyerTab}
+                  onClick={() => {
+                    setLawyerTab(true);
+                    setExpanded(true);
+                  }}
+                >
+                  Verified Lawyers ({districtLawyers.length})
+                </button>
               </div>
-              <div className="drawer-scroll" ref={drawer} role="tabpanel">
-                {tab === 0 ? (
+              {!lawyerTab && (
+                <div className="tabs" role="tablist" aria-label="District sections">
+                  {tabs.map((t, i) => (
+                    <button
+                      key={i}
+                      role="tab"
+                      aria-selected={tab === i}
+                      onClick={() => {
+                        setTab(i);
+                        setExpanded(true);
+                        drawer.current?.scrollTo(0, 0);
+                      }}
+                      className={tab === i ? "active" : ""}
+                    >
+                      <t.icon size={16} />
+                      {t.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div
+                className="drawer-scroll"
+                ref={drawer}
+                role={lawyerTab ? "region" : "tabpanel"}
+                aria-label={lawyerTab ? "Verified lawyers" : undefined}
+              >
+                {lawyerTab ? (
+                  <LawyerCards
+                    rows={districtLawyers}
+                    district={district.name}
+                    matched={matched}
+                    onBook={setBooking}
+                  />
+                ) : tab === 0 ? (
                   <>
                     {district.slug === "birbhum" && <LocalDirectory key={district.id+"-"+matchTab+"-"+record} data={data} districtId={district.id} initialArea={matchTab === 0 ? record : undefined} />}
                     <Overview data={data} district={district} />
@@ -503,6 +663,18 @@ export function Workspace({
           )}
         </section>
       </section>
+      {booking && (
+        <BookingDialog
+          lawyer={booking}
+          trackers={items}
+          onClose={() => setBooking(null)}
+          onBooked={() => {
+            setBooking(null);
+            showAll(true);
+            setNotice("Consultation requested. Your advocate will review the time.");
+          }}
+        />
+      )}
     </main>
   );
 }

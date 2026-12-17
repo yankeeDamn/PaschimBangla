@@ -12,6 +12,7 @@ import {
   Shield,
   Compass,
 } from "lucide-react";
+import { LegalHelpBar } from "./legal-navigation";
 import { Brand } from "./common";
 import { DistrictMap } from "./map";
 import { districtSeed } from "@/data/districts";
@@ -33,9 +34,13 @@ export function Landing() {
           </Link>
         </div>
       </header>
-      <a className="help-link" href="/help">Emergency &amp; legal help · জরুরি ও আইনি সহায়তা</a>
-      <a className="help-link" href="/services">Government offices &amp; public services · সরকারি পরিষেবা</a>
-      <a className="help-link" href="/drafts">Free RTI draft · তথ্যের অধিকার আবেদন</a>
+      <LegalHelpBar />
+      <a className="help-link" href="/services">
+        Government offices &amp; public services · সরকারি পরিষেবা
+      </a>
+      <a className="help-link" href="/drafts">
+        Free RTI draft · তথ্যের অধিকার আবেদন
+      </a>
       <div className="cover-layout">
         <div className="cover-copy">
           <div className="eyebrow">

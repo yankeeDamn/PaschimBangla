@@ -15,6 +15,13 @@
       "when": 1797137316882,
       "tag": "0001_station_map_points",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797482277226,
+      "tag": "0002_lawyer_directory",
+      "breakpoints": true
     }
   ]
 }

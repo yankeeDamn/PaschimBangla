@@ -1,7 +1,17 @@
 import "dotenv/config";
 import { inArray } from "drizzle-orm";
 import { db, getPool } from "./index";
-import { districts, guides, jurisdictions, mlas, stateGovernance, stations, users } from "./schema";
+import {
+  districts,
+  guides,
+  jurisdictions,
+  lawyers,
+  mlas,
+  stateGovernance,
+  stations,
+  users,
+} from "./schema";
+import { firstAdvocate } from "../data/first-advocate";
 import { districtSeed } from "../data/districts";
 import { guideSeed, officeContacts, policeSeed, stateSeed, stationSeed } from "../data/starter";
 import assembly from "../data/assembly.json";
@@ -52,6 +62,7 @@ async function seed() {
       .insert(districts)
       .values(districtSeed.map((d) => ({ ...d, ...officeContacts[d.slug] })))
       .onConflictDoNothing();
+    await tx.insert(lawyers).values(firstAdvocate).onConflictDoNothing({ target: lawyers.id });
     const districtsBySlug = new Map((await tx.select().from(districts)).map((d) => [d.slug, d.id]));
     const lookup = (slug: string) => {
       const id = districtsBySlug.get(slug);

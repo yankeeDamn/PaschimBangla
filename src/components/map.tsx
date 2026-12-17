@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { LocateFixed, Minus, Plus } from "lucide-react";
-import { mapShapes, project } from "@/lib/map-geometry";
+import { LocateFixed, Minus, Plus, Scale } from "lucide-react";
+import { mapShapes, project, unproject } from "@/lib/map-geometry";
 import neighbors from "@/data/neighbors.json";
 
 type Camera = { x: number; y: number; k: number };
@@ -38,6 +38,8 @@ export type StationPin = {
   open: number;
   due: number;
 };
+type ChamberPoint = { latitude: number; longitude: number };
+export type AdvocatePin = ChamberPoint & { id: string; fullName: string; district: string };
 export function DistrictMap({
   selected,
   focus,
@@ -48,6 +50,10 @@ export function DistrictMap({
   stationPins = [],
   onStation,
   onCount,
+  advocates = [],
+  onAdvocate,
+  pickedPoint,
+  onPickPoint,
 }: {
   selected?: string;
   focus?: MapFocus;
@@ -58,11 +64,26 @@ export function DistrictMap({
   stationPins?: StationPin[];
   onStation?: (p: StationPin) => void;
   onCount?: (key: string) => void;
+  advocates?: AdvocatePin[];
+  onAdvocate?: (pin: AdvocatePin) => void;
+  pickedPoint?: ChamberPoint;
+  onPickPoint?: (key: string, point: ChamberPoint) => void;
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number; camera: Camera; moved: boolean } | null>(null);
   const [camera, setCamera] = useState<Camera>(wide);
   const [hover, setHover] = useState("");
+  const [screenScale, setScreenScale] = useState(1);
+  const hasChambers = advocates.length > 0 || Boolean(pickedPoint);
+  useEffect(() => {
+    const element = svg.current;
+    if (!element || !hasChambers) return;
+    const measure = () => setScreenScale(element.getScreenCTM()?.a || 1);
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(element);
+    return () => resize.disconnect();
+  }, [hasChambers]);
   useEffect(() => {
     const f = focus && mapShapes.find((v) => v.key === focus.key);
     if (!f) return;
@@ -157,8 +178,16 @@ export function DistrictMap({
                 onPointerEnter={() => setHover(shape.name)}
                 onFocus={() => setHover(shape.name)}
                 onBlur={() => setHover("")}
-                onClick={() => {
-                  if (enabled && !drag.current?.moved) onSelect(shape.key);
+                onClick={(e) => {
+                  if (!enabled || drag.current?.moved) return;
+                  if (!onPickPoint) return onSelect(shape.key);
+                  const matrix = e.currentTarget.getScreenCTM();
+                  if (matrix) {
+                    const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+                      matrix.inverse(),
+                    );
+                    onPickPoint(shape.key, unproject(point.x, point.y));
+                  }
                 }}
                 onKeyDown={(e) => {
                   if (enabled && (e.key === "Enter" || e.key === " ")) {
@@ -270,6 +299,39 @@ export function DistrictMap({
                 </g>
               );
             })}
+          {advocates.map((pin) => (
+            <g
+              key={pin.id}
+              className="map-marker chamber-pin"
+              role="button"
+              tabIndex={0}
+              aria-label={pin.fullName + " chamber"}
+              transform={`translate(${project([pin.longitude, pin.latitude]).join(" ")}) scale(${1 / (camera.k * screenScale)})`}
+              onClick={() => {
+                if (!drag.current?.moved) onAdvocate?.(pin);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onAdvocate?.(pin);
+                }
+              }}
+            >
+              <title>
+                {pin.fullName} · {pin.district}
+              </title>
+              <circle cy="-12" r="22" fill="transparent" />
+              <ChamberMarker />
+            </g>
+          ))}
+          {pickedPoint && (
+            <g
+              pointerEvents="none"
+              transform={`translate(${project([pickedPoint.longitude, pickedPoint.latitude]).join(" ")}) scale(${1 / (camera.k * screenScale)})`}
+            >
+              <ChamberMarker />
+            </g>
+          )}
         </g>
       </svg>
       <div className="north" aria-label="North">
@@ -316,5 +378,27 @@ export function DistrictMap({
         )}
       </span>
     </div>
+  );
+}
+
+function ChamberMarker() {
+  return (
+    <>
+      <path
+        d="M0 0C-2 -4 -11 -12 -11 -19a11 11 0 1 1 22 0C11 -12 2 -4 0 0Z"
+        fill="#1B4332"
+        stroke="#e6c477"
+        strokeWidth="2"
+      />
+      <Scale
+        x="-7"
+        y="-26"
+        width="14"
+        height="14"
+        color="#ffe4a0"
+        strokeWidth="2"
+        aria-hidden="true"
+      />
+    </>
   );
 }
