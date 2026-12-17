@@ -81,3 +81,6 @@ Official statewide unit index: https://www.wbpolice.gov.in/wbp/Common/WBP_Viewun
 
 ## E.1d
 34 additional station records: Barasat 11, Baruipur 16, Jangipur 7. Official station lists at https://barasatpolice.wb.gov.in/PoliceStations, https://baruipurpolice.wb.gov.in/PoliceStations and https://jangipurpolice.wb.gov.in/PoliceStations; source website update dates 2024, retrieved 17 December 2026. One listed office number per station; no current officer or address-level jurisdiction claims. Remaining police units still need station-level import.
+
+## E.1d.2 first batch
+47 station records: Alipurduar 10, Jhargram 11, Purulia 26. Official station listings https://alipurduarpolice.wb.gov.in/PoliceStations, https://jhargrampolice.wb.gov.in/PoliceStations, https://puruliapolice.wb.gov.in/PoliceStations retrieved via web search 17 December 2026. Purulia uses published landlines; other units use published station numbers. Purulia listing has no visible update date; separate phone directory dated 12 June 2024 corroborates landlines. No current officer names or address boundaries inferred. Remaining units pending.
