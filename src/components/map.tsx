@@ -284,9 +284,7 @@ export function DistrictMap({
                     }
                   }}
                 >
-                  <title>
-                    {pin.name} · {pin.open + pin.due} active · approximate station location
-                  </title>
+                  <title>{`${pin.name} · ${pin.open + pin.due} active · approximate station location`}</title>
                   <path
                     d="M0 0C-2 -3 -9 -9 -9 -15a9 9 0 1 1 18 0C9 -9 2 -3 0 0Z"
                     fill={pin.due ? "#a74a26" : "#165741"}
@@ -317,9 +315,7 @@ export function DistrictMap({
                 }
               }}
             >
-              <title>
-                {pin.fullName} · {pin.district}
-              </title>
+              <title>{`${pin.fullName} · ${pin.district}`}</title>
               <circle cy="-12" r="22" fill="transparent" />
               <ChamberMarker />
             </g>
