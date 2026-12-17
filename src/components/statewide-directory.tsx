@@ -1,0 +1,30 @@
+"use client";
+import { useState } from "react";
+import { districtSeed } from "@/data/districts";
+import { expansionUnits, policePortals } from "@/data/statewide-police";
+
+export function StatewideDirectory() {
+  const [slug, setSlug] = useState("birbhum");
+  const [search, setSearch] = useState("");
+  const district = districtSeed.find(row => row.slug === slug)!;
+  const q = search.trim().toLowerCase();
+  const units = expansionUnits.filter(unit => unit.slug === slug);
+  return <section className="admin-box form-stack">
+    <h2>Statewide official directories</h2>
+    <label>District<select value={slug} onChange={e=>{setSlug(e.target.value);setSearch("");}}>
+      {districtSeed.map(d=><option key={d.slug} value={d.slug}>{d.name}</option>)}</select></label>
+    <a href={district.official_portal_url}>{district.name} district administration</a>
+    <a href="https://wb.gov.in/government-district-magistrates.aspx">District Magistrates · official contacts</a>
+    <a href="https://sansad.in/ls/members">Find your Lok Sabha representative by constituency</a>
+    <a href="https://www.indiapost.gov.in/locate-postoffice">Look up a PIN or post office with India Post</a>
+    {policePortals.filter(p=>p.slug===slug).map(p=><a key={p.url} href={p.url}>{p.name} · official directory</a>)}
+    <label>Find a listed police station<input value={search} onChange={e=>setSearch(e.target.value)} /></label>
+    {units.map(unit=>{
+      const stations=unit.stations.filter(([name])=>name.toLowerCase().includes(q));
+      return stations.length>0 && <details key={unit.name} open={q?true:undefined}><summary>{unit.name} ({stations.length})</summary>
+        {stations.map(([name,phone])=><p key={name}>{name}{phone && " · "+phone}</p>)}
+        <a href={unit.url}>Official source · {unit.date}</a></details>;
+    })}
+    {!units.some(u=>u.stations.some(([name])=>name.toLowerCase().includes(q))) && <p>No matching station in the local records. Use the official district directory above.</p>}
+  </section>;
+}
