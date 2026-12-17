@@ -611,7 +611,6 @@ export function Workspace({
                     rows={districtLawyers}
                     district={district.name}
                     matched={matched}
-                    onBook={setBooking}
                   />
                 ) : tab === 0 ? (
                   <>

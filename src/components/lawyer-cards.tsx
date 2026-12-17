@@ -11,12 +11,10 @@ export function LawyerCards({
   rows,
   district,
   matched,
-  onBook,
 }: {
   rows: DirectoryLawyer[];
   district: string;
   matched?: string;
-  onBook: (row: DirectoryLawyer) => void;
 }) {
   const active = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -28,6 +26,7 @@ export function LawyerCards({
   }, [matched]);
   return (
     <div className="drawer-content lawyer-list">
+      <p className="form-hint">Listings are free and informational. New bookings are paused pending independent professional review.</p>
       {!rows.length && <Empty>No verified advocates are listed in {district} yet.</Empty>}
       {rows.map((row) => (
         <article
@@ -72,9 +71,7 @@ export function LawyerCards({
                 Profile <ArrowUpRight size={15} />
               </a>
             )}
-            <button className="btn primary" onClick={() => onBook(row)}>
-              <CalendarDays size={15} /> Book Consultation
-            </button>
+
           </div>
         </article>
       ))}
