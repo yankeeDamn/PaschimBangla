@@ -3,6 +3,220 @@ export const statePoliceIndex = "https://www.wbpolice.gov.in/wbp/Common/WBP_View
 export const expansionUnits = [
 
   {
+    "slug": "alipurduar",
+    "name": "Alipurduar Police District",
+    "url": "https://alipurduarpolice.wb.gov.in/PoliceStations",
+    "date": "12 December 2025",
+    "stations": [
+      [
+        "Alipurduar",
+        "9147889196"
+      ],
+      [
+        "Alipurduar Women",
+        "9147889215"
+      ],
+      [
+        "Kalchini",
+        "9147889200"
+      ],
+      [
+        "Kumargram",
+        "9147889198"
+      ],
+      [
+        "Samuktala",
+        "9147889199"
+      ],
+      [
+        "Birpara",
+        "9147889202"
+      ],
+      [
+        "Falakata",
+        "9147889197"
+      ],
+      [
+        "Jaigaon",
+        "9147889203"
+      ],
+      [
+        "Madarihat",
+        "9147889201"
+      ],
+      [
+        "Alipurduar Cyber Crime",
+        "9147890311"
+      ]
+    ]
+  },
+  {
+    "slug": "jhargram",
+    "name": "Jhargram Police District",
+    "url": "https://jhargrampolice.wb.gov.in/PoliceStations",
+    "date": "20 December 2025",
+    "stations": [
+      [
+        "Jhargram",
+        "9147888723"
+      ],
+      [
+        "Gopiballavpur",
+        "9147888721"
+      ],
+      [
+        "Jamboni",
+        "9147888722"
+      ],
+      [
+        "Nayagram",
+        "9147888724"
+      ],
+      [
+        "Binpur",
+        "9147888725"
+      ],
+      [
+        "Belpahari",
+        "9147888726"
+      ],
+      [
+        "Lalgarh",
+        "9147888739"
+      ],
+      [
+        "Sankrail",
+        "9147888727"
+      ],
+      [
+        "Beliabera",
+        "9147888728"
+      ],
+      [
+        "Jhargram Women",
+        "9147888729"
+      ],
+      [
+        "Cyber Crime",
+        "9147888741"
+      ]
+    ]
+  },
+  {
+    "slug": "purulia",
+    "name": "Purulia Police District",
+    "url": "https://puruliapolice.wb.gov.in/PoliceStations",
+    "date": "Not stated on station listing",
+    "stations": [
+      [
+        "Adra",
+        "03251-245014"
+      ],
+      [
+        "Arsha",
+        "03254-251422"
+      ],
+      [
+        "Baghmundi",
+        "03252-250052"
+      ],
+      [
+        "Balarampur",
+        "03252-244047"
+      ],
+      [
+        "Bandwan",
+        "03253-257005"
+      ],
+      [
+        "Barabazar",
+        "03253-258026"
+      ],
+      [
+        "Boro",
+        "03253-252303"
+      ],
+      [
+        "Hura",
+        "03252-240260"
+      ],
+      [
+        "Jhalda",
+        "03254-255073"
+      ],
+      [
+        "Joypur",
+        "03254-252252"
+      ],
+      [
+        "Kashipur",
+        "03251-246439"
+      ],
+      [
+        "Kenda",
+        "03253-254356"
+      ],
+      [
+        "Kotshila",
+        "03254-260560"
+      ],
+      [
+        "Manbazar",
+        "03253-255014"
+      ],
+      [
+        "Neturia",
+        "03251-252342"
+      ],
+      [
+        "Para",
+        "03251-266031"
+      ],
+      [
+        "Puncha",
+        "03253-259665"
+      ],
+      [
+        "Purulia Mufassil",
+        "03252-225016"
+      ],
+      [
+        "Purulia Town",
+        "03252-225018"
+      ],
+      [
+        "Raghunathpur",
+        "03251-255539"
+      ],
+      [
+        "Santaldih",
+        "03251-260116"
+      ],
+      [
+        "Santuri",
+        "03251-250331"
+      ],
+      [
+        "Tamna",
+        "03252-227011"
+      ],
+      [
+        "Purulia Sadar Women",
+        "03252-223562"
+      ],
+      [
+        "Raghunathpur Women",
+        "03251-255535"
+      ],
+      [
+        "Purulia Cyber Crime",
+        "03252-222006"
+      ]
+    ]
+  }
+,
+
+  {
     "slug": "north-24-parganas",
     "name": "Barasat Police District",
     "url": "https://barasatpolice.wb.gov.in/PoliceStations",
