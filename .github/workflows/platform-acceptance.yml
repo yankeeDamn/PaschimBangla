@@ -1,5 +1,7 @@
 name: Platform browser acceptance
 on:
+  push:
+    branches: [codex/lm-acceptance-rehearsal]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -30,6 +32,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run db:migrate && npm run db:seed
+      - run: npm run db:seed && npm run typecheck && npm test
+        env:
+          TEST_DATABASE_URL: postgres://postgres:disposable@localhost:5432/acceptance
       - run: npm run build
       - name: Run Chromium against the built application and disposable database
         run: |

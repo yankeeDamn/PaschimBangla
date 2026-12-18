@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { expansionUnits } from "@/data/statewide-police";
+import kolkata from "@/data/kolkata-police.json";
 import postal from "@/data/postal-places.json";
 import officers from "@/data/district-officer-contacts.json";
 import { officerDirectory } from "@/data/postal-directory";
@@ -25,6 +26,10 @@ export const records = [
   ...expansionUnits.flatMap(unit => unit.stations.map(([name, phone]) => ({
     title: name + " · " + unit.name, detail: phone || "", source: unit.url, record: [unit.slug, name, phone],
   }))),
+  ...kolkata.map(station => ({
+    title: station.name + " · Kolkata Police", detail: [station.phone, station.email].filter(Boolean).join(" · "),
+    source: "https://kolkatapolice.gov.in/units/", record: station,
+  })),
   ...postal.flatMap(group => group.places.map(([name, pin]) => ({
     title: name + " · " + group.district, detail: pin, source: group.source, record: [name, pin, group.district],
   }))),
