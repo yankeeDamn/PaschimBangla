@@ -10,11 +10,12 @@ import {
 import { verifiedOwner } from "./lawyer-service";
 import { HttpError } from "./http";
 export async function submitNotice(owner: string, input: unknown) {
-  const { email, draft } = z
+  const { email, draft, consentVersion } = z
     .strictObject({
       email: z.email().toLowerCase(),
       draft: z.string().trim().min(1).max(30000),
       consent: z.literal("on"),
+      consentVersion: z.literal("notice-v1").optional(),
     })
     .parse(input);
   return db().transaction(async (tx) => {
@@ -42,6 +43,7 @@ export async function submitNotice(owner: string, input: unknown) {
     await tx
       .insert(platformAudit)
       .values({ actor: owner, subject: row.id, event: "NOTICE_SUBMITTED" });
+    if (consentVersion === "notice-v1") await tx.insert(platformAudit).values({ actor: owner, subject: row.id, event: "NOTICE_CONSENT_V1" });
   });
 }
 export async function decideNotice(owner: string, input: unknown) {
