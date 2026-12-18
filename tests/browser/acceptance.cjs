@@ -79,6 +79,7 @@ async function main() {
     await signIn(management,"admin@banglatrack.in",process.env.SEED_ADMIN_PASSWORD,"/admin");
     await management.goto("/admin/source-review?status=Correction+requested&q=Akui");
     await management.getByRole("button",{name:"Confirm official source"}).click();
+    await management.getByText("0 matching entries · Page 1").waitFor();
     await management.goto("/admin/source-review?status=Verified&q=Akui");
     await management.getByRole("heading",{name:/Akui/}).waitFor();
     await management.goto("/admin/finance");
