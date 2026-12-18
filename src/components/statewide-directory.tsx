@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { administrationContact } from "@/data/administration";
+import { officerDirectory } from "@/data/postal-directory";
 import { districtSeed } from "@/data/districts";
 import { expansionUnits, policePortals } from "@/data/statewide-police";
 
@@ -14,7 +16,8 @@ export function StatewideDirectory() {
     <label>District<select value={slug} onChange={e=>{setSlug(e.target.value);setSearch("");}}>
       {districtSeed.map(d=><option key={d.slug} value={d.slug}>{d.name}</option>)}</select></label>
     <a href={district.official_portal_url}>{district.name} district administration</a>
-    <a href="https://wb.gov.in/government-district-magistrates.aspx">District Magistrates · official contacts</a>
+    <p>District administration desk · {administrationContact(district.name)}</p>
+    <a href={officerDirectory[district.name]}>Check the official office directory ↗</a>
     <a href="https://sansad.in/ls/members">Find your Lok Sabha representative by constituency</a>
     <a href="https://www.indiapost.gov.in/locate-postoffice">Look up a PIN or post office with India Post</a>
     {policePortals.filter(p=>p.slug===slug).map(p=><a key={p.url} href={p.url}>{p.name} · official directory</a>)}
