@@ -113,7 +113,7 @@ export function Admin({ initial, user }: { initial: Directory; user: CurrentUser
             {[...resources, "import" as const, "lawyers" as const].map((r) => {
               const Icon = icons[r];
               return (
-                <button className={kind === r ? "active" : ""} key={r} onClick={() => change(r)}>
+                <button type="button" aria-pressed={kind === r} className={kind === r ? "active" : ""} key={r} onClick={() => change(r)}>
                   <Icon size={17} />
                   {sectionTitles[r]}
                   <ChevronRight size={14} />
@@ -123,6 +123,28 @@ export function Admin({ initial, user }: { initial: Directory; user: CurrentUser
           </nav>
         </aside>
         <section className="admin-main">
+          <section aria-label="Administration overview" style={{display:"grid",gap:12,marginBottom:20}}>
+            <h2>Platform control centre · প্রশাসনিক কেন্দ্র</h2>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,160px),1fr))",gap:10}}>
+              {([
+                ["districts","District records",data.districts.length],
+                ["stations","Police station records",data.stations.length],
+                ["mlas","Assembly records",data.mlas.length],
+                ["guides","Action guides",data.guides.length],
+              ] as const).map(([resource,label,count]) => (
+                <button key={resource} type="button" className="btn" onClick={()=>change(resource)} style={{display:"grid",textAlign:"left",padding:14,whiteSpace:"normal"}}>
+                  <strong style={{fontSize:24}}>{count}</strong><span>{label}</span>
+                </button>
+              ))}
+            </div>
+            <p>Counts reflect loaded directory records, not verification or statewide completeness.</p>
+            <div className="button-row" style={{flexWrap:"wrap",gap:8}}>
+              <button type="button" className="btn primary" onClick={()=>change("lawyers")}>Advocate approvals &amp; profile linking</button>
+              <a className="btn" href="/admin/finance">Payments &amp; audit</a>
+              <a className="btn" href="/admin/source-review">Source verification</a>
+              <button type="button" className="btn" onClick={()=>change("import")}>Bulk import</button>
+            </div>
+          </section>
           <div className="workspace-top">
             <div>
               <span className="eyebrow">
