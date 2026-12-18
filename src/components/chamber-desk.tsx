@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ChamberData } from "@/lib/chamber";
+import { indiaToday } from "@/lib/model";
 import { request, message } from "@/lib/client";
 export function ChamberDesk({ data }: { data: ChamberData }) {
   const router = useRouter(),
@@ -9,6 +10,11 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
     [matter, setMatter] = useState(""),
     [status, setStatus] = useState(""),
     [busy, setBusy] = useState(false);
+  const [diaryDate, setDiaryDate] = useState("");
+  const [diaryFilter, setDiaryFilter] = useState("upcoming");
+  const today = indiaToday();
+  const hearings = data.matters.filter(m => m.hearing && m.status === "OPEN").sort((a,b)=>(a.hearing ?? "").localeCompare(b.hearing ?? ""));
+  const visibleHearings = hearings.filter(m => (!diaryDate || m.hearing === diaryDate) && (diaryFilter === "all" || (diaryFilter === "upcoming" ? (m.hearing ?? "") >= today : (m.hearing ?? "") < today)));
   const person = data.people.find((v) => v.id === client),
     current = data.matters.find((v) => v.id === matter);
   async function submit(e: React.FormEvent<HTMLFormElement>, action: string) {
@@ -61,6 +67,15 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
         <a href="/api/chamber/logs">Download case log (CSV)</a> ·{" "}
         <a href="/purchases">Subscription history</a>
       </nav>
+      <section className="office-card form-stack">
+        <h2>Hearing diary · শুনানির দিনপঞ্জি</h2>
+        <p>{hearings.filter(m => m.hearing === today).length} today · {hearings.filter(m => (m.hearing ?? "") < today).length} past hearing dates to review</p>
+        <label>Hearing period<select value={diaryFilter} onChange={e=>setDiaryFilter(e.target.value)}><option value="upcoming">Upcoming (including today)</option><option value="past">Past dates to review</option><option value="all">All open cases</option></select></label>
+        <label>Specific date<input type="date" value={diaryDate} onChange={e=>{setDiaryDate(e.target.value);setDiaryFilter("all");}} /></label>
+        <button type="button" onClick={()=>setDiaryDate("")}>Clear date filter</button>
+        {!visibleHearings.length && <p>No hearings match this selection.</p>}
+        {visibleHearings.map(m=><p key={m.id}><time>{m.hearing}</time> · <button type="button" onClick={()=>{setMatter(m.id);document.getElementById("chamber-cases")?.scrollIntoView({block:"start"});}}>{m.title}</button></p>)}
+      </section>
       <details className="office-card">
         <summary>Customize client intake</summary>
         <form className="form-stack" onSubmit={(e) => submit(e, "form")}>
@@ -72,7 +87,8 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
         </form>
       </details>
       <section className="office-card form-stack">
-        <h2>Clients</h2>
+        <h2>Client intake · মক্কেলের তথ্য</h2>
+        <p>Collect only necessary information. Explain the purpose to the client before recording personal data. <a href="/privacy">Privacy notice</a></p>
         <label>
           Client record
           <select value={client} onChange={(e) => setClient(e.target.value)}>
@@ -116,7 +132,7 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
           </a>
         )}
       </section>
-      <section className="office-card form-stack">
+      <section id="chamber-cases" className="office-card form-stack">
         <h2>Cases</h2>
         <label>
           Case record
@@ -162,16 +178,6 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
           </label>
           <button disabled={busy}>Save case</button>
         </form>
-      </section>
-      <section className="office-card">
-        <h2>Hearing calendar</h2>
-        {data.matters
-          .filter((m) => m.hearing && m.status === "OPEN")
-          .map((m) => (
-            <p key={m.id}>
-              <time>{m.hearing}</time> · <button onClick={() => setMatter(m.id)}>{m.title}</button>
-            </p>
-          ))}
       </section>
       <p role="status">{status}</p>
     </main>
