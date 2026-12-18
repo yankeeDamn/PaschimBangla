@@ -60,14 +60,14 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
     }
   }
   return (
-    <main className="help-page form-stack">
+    <main className="help-page form-stack bt-workspace-page">
       <a href="/lawyers/dashboard">Advocate dashboard</a>
-      <h1>Private chamber</h1>
+      <h1>Private chamber</h1><div className="bt-workspace-shortcuts"><a href="#chamber-hearings">Hearing diary</a><a href="#chamber-clients">Client intake</a><a href="#chamber-cases">Cases</a></div>
       <nav>
         <a href="/api/chamber/logs">Download case log (CSV)</a> ·{" "}
         <a href="/purchases">Subscription history</a>
       </nav>
-      <section className="office-card form-stack">
+      <section id="chamber-hearings" className="office-card form-stack">
         <h2>Hearing diary · শুনানির দিনপঞ্জি</h2>
         <p>{hearings.filter(m => m.hearing === today).length} today · {hearings.filter(m => (m.hearing ?? "") < today).length} past hearing dates to review</p>
         <label>Hearing period<select value={diaryFilter} onChange={e=>setDiaryFilter(e.target.value)}><option value="upcoming">Upcoming (including today)</option><option value="past">Past dates to review</option><option value="all">All open cases</option></select></label>
@@ -86,7 +86,7 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
           <button disabled={busy}>Save form</button>
         </form>
       </details>
-      <section className="office-card form-stack">
+      <section id="chamber-clients" className="office-card form-stack">
         <h2>Client intake · মক্কেলের তথ্য</h2>
         <p>Collect only necessary information. Explain the purpose to the client before recording personal data. <a href="/privacy">Privacy notice</a></p>
         <label>
