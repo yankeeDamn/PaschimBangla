@@ -87,6 +87,9 @@ export function Workspace({
   const [items, setItems] = useState(initialItems),
     [all, setAll] = useState(false),
     [expanded, setExpanded] = useState(Boolean(initialSlug) || openLawyers);
+  const [atlasView, setAtlasView] = useState<"map" | "list">("map");
+  const [layer, setLayer] = useState<"trackers" | "police" | "districts">("trackers");
+  const [category, setCategory] = useState("all");
   const [query, setQuery] = useState(""),
     [searching, setSearching] = useState(false),
     [copied, setCopied] = useState(""),
@@ -231,8 +234,14 @@ export function Workspace({
       const district = data.districts.find((d) => d.name === place.district);
       if (district) found.push({ district: district.id, title: place.name, detail: place.pin + " · " + district.name, tab: 0, postalSource: place.source });
     }
-    return found;
-  }, [data, lawyers, query]);
+    return found.filter(r => !r.lawyerId && (category === "all" || String(r.tab) === category));
+  }, [data, lawyers, query, category]);
+  const policePins = useMemo(() => data.stations.flatMap(s =>
+    s.district_id === selected && s.latitude !== null && s.longitude !== null &&
+    Number.isFinite(s.latitude) && Number.isFinite(s.longitude)
+      ? [{id:s.id,name:s.station_name,district:s.district_id,latitude:s.latitude,longitude:s.longitude,open:0,due:0}]
+      : []
+  ), [data.stations, selected]);
   function select(id: number, nextTab = 0, target?: number, tracker?: string) {
     const d = data.districts.find((d) => d.id === id);
     if (!d) return;
@@ -344,14 +353,27 @@ export function Workspace({
               : ""}
         </span>
       </section>
+      <section aria-label="Atlas controls" style={{display:"flex",flexWrap:"wrap",gap:12,padding:"12px 20px",alignItems:"center"}}>
+        <div role="group" aria-label="Atlas view">
+          <button className="btn" aria-pressed={atlasView==="map"} onClick={()=>setAtlasView("map")}>Map</button>
+          <button className="btn" aria-pressed={atlasView==="list"} onClick={()=>setAtlasView("list")}>District list</button>
+        </div>
+        <label>Map layer <select value={layer} onChange={e=>{const next=e.target.value as typeof layer;setLayer(next);if(next==="police" && district)setFocus(f=>({key:district.geojson_key,serial:(f?.serial??0)+1}));}}>
+          <option value="trackers">My trackers</option><option value="police">Police stations</option><option value="districts">District boundaries</option>
+        </select></label>
+        <label>Search category <select value={category} onChange={e=>{setCategory(e.target.value);setHighlight(0);}}>
+          <option value="all">All civic records</option><option value="0">Districts, places &amp; offices</option><option value="1">Police stations</option><option value="2">Assembly representatives</option>
+        </select></label>
+        {layer==="police" && <small>{policePins.length} mapped stations in selected district. Coordinates are approximate; missing locations are not plotted.</small>}
+      </section>
       <section className={"workspace-split" + (expanded ? " expanded" : "")}>
         <div className="map-pane">
-          <DistrictMap
+          {atlasView === "map" ? <DistrictMap
             selected={district?.geojson_key}
             available={data.districts.map((d) => d.geojson_key)}
             focus={focus}
-            counts={counts}
-            stationPins={stationPins}
+            counts={layer === "trackers" ? counts : {}}
+            stationPins={layer === "police" ? policePins : layer === "trackers" ? stationPins : []}
             advocates={showAdvocates ? lawyers : []}
             onAdvocate={(pin) => {
               const target = data.districts.find((d) => d.name === pin.district);
@@ -362,14 +384,14 @@ export function Workspace({
               if (d) select(d.id, 3);
             }}
             onStation={(pin) => {
-              select(pin.district, 3, pin.id);
-              setStationFilter(pin.id);
+              select(pin.district, layer === "police" ? 1 : 3, pin.id);
+              if(layer === "trackers") setStationFilter(pin.id);
             }}
             onSelect={(key) => {
               const d = data.districts.find((v) => v.geojson_key === key);
               if (d) select(d.id);
             }}
-          />
+          /> : <div className="office-card" style={{padding:"90px 16px 60px",maxHeight:520,overflowY:"auto"}}><h2>Districts · জেলা</h2>{data.districts.map(d=><button key={d.id} className="btn" style={{display:"flex",width:"100%",marginBottom:6}} aria-pressed={selected===d.id} onClick={()=>select(d.id)}>{d.name} · {d.division}</button>)}</div>}
           <div
             className="map-search"
             onBlur={(e) => {
@@ -381,7 +403,7 @@ export function Workspace({
               <input
                 ref={searchRef}
                 role="combobox"
-                aria-label="Search district, locality, police station, PIN code, representative, advocate, court or practice area"
+                aria-label="Search district, locality, police station, PIN code or representative"
                 aria-expanded={searching && Boolean(query.trim())}
                 aria-controls="atlas-results"
                 aria-activedescendant={
@@ -389,7 +411,7 @@ export function Workspace({
                 }
                 value={query}
                 onFocus={() => setSearching(true)}
-                placeholder="Place, PIN, representative or advocate"
+                placeholder="Place, PIN, police or representative"
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setSearching(true);
@@ -456,7 +478,7 @@ export function Workspace({
           <div className="map-legend">
             <Layers3 size={14} />
             <span>Districts</span>
-            <i /> Selected <i className="g" /> Open <i className="a" /> Due
+            <i /> Selected {layer==="trackers" && <><i className="g" /> Open <i className="a" /> Due</>}{layer==="police" && <span>Approximate police locations</span>}
             <button
               className="advocate-toggle"
               aria-pressed={showAdvocates}
