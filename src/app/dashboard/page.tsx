@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Workspace } from "@/components/workspace";
 import { requirePage } from "@/lib/access";
 import { directory, myTrackers } from "@/lib/directory";
@@ -17,6 +18,8 @@ export default async function Dashboard({
     searchParams,
   ]);
   return (
+    <>
+    <nav aria-label="Citizen document services" className="help-link"><Link href="/documents">Digital Document Centre · নাগরিক নথি পরিষেবা</Link></nav>
     <Workspace
       user={user}
       data={data}
@@ -26,5 +29,6 @@ export default async function Dashboard({
       verified={profile?.status === "VERIFIED"}
       initialSlug={params.district}
     />
+    </>
   );
 }
