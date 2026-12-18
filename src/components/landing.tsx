@@ -19,6 +19,8 @@ import { districtSeed } from "@/data/districts";
 
 export function Landing() {
   const [key, setKey] = useState("Birbhum");
+  const [query, setQuery] = useState("");
+  const matches = districtSeed.filter(d => d.name.toLowerCase().includes(query.trim().toLowerCase()));
   const district = districtSeed.find((d) => d.geojson_key === key)!;
   return (
     <main className="landing">
@@ -41,6 +43,19 @@ export function Landing() {
       <a className="help-link" href="/drafts">
         Free RTI draft · তথ্যের অধিকার আবেদন
       </a>
+      <section aria-label="Quick services" style={{maxWidth:1200,margin:"24px auto",padding:"0 20px"}}>
+        <h2>Citizen services · নাগরিক পরিষেবা</h2>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12}}>
+          {[
+            ["/services","Government directory","সরকারি পরিষেবা"],
+            ["/drafts","Free RTI & document preparation","নথি প্রস্তুতি"],
+            ["/login","My trackers & paid documents","অভিযোগ ও নথি"],
+            ["/lawyers/register","Advocate registration","আইনজীবী নিবন্ধন"],
+            ["/lawyers/dashboard","Private advocate workspace","আইনজীবীর কর্মক্ষেত্র"],
+            ["#district-map","Explore district atlas","জেলার মানচিত্র"],
+          ].map(([href,title,subtitle]) => <Link key={href} href={href} className="office-card" style={{display:"grid",gap:6,padding:18,borderRadius:14,textDecoration:"none"}}><strong>{title}</strong><span lang="bn">{subtitle}</span><ArrowRight size={16}/></Link>)}
+        </div>
+      </section>
       <div className="cover-layout">
         <div className="cover-copy">
           <div className="eyebrow">
@@ -84,6 +99,15 @@ export function Landing() {
         <section id="district-map" className="cover-plate" aria-label="West Bengal district map">
           <div className="plate-title">
             <Layers3 size={16} /> District boundaries
+          </div>
+          <div style={{padding:12,display:"grid",gap:8}}>
+            <label htmlFor="district-search">Find a district · জেলা খুঁজুন</label>
+            <input id="district-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search district name" />
+            <select aria-label="Select district" value={matches.some(d=>d.geojson_key===key)?key:""} onChange={e=>{if(e.target.value)setKey(e.target.value);}}>
+              <option value="" disabled>{matches.length?"Choose a district":"No matching districts"}</option>
+              {matches.map(d=><option key={d.geojson_key} value={d.geojson_key}>{d.name}</option>)}
+            </select>
+            <small>Tap a district on the map or choose it from the list.</small>
           </div>
           <DistrictMap compact selected={key} onSelect={setKey} />
           <div className="plate-footer">

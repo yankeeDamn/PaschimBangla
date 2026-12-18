@@ -8,7 +8,7 @@ type Camera = { x: number; y: number; k: number };
 const wide: Camera = { x: 0, y: 0, k: 1 };
 const width = 520,
   height = 650;
-const palette = ["#90bba9", "#81ae99", "#a4c3ad", "#75aa94", "#98baa1", "#8cb6a3"];
+const palette = ["#a7d5cb", "#91c8be", "#b4ded5", "#80bdb1", "#a0cfc4", "#94c5bc"];
 const major = new Set([
   "Darjeeling",
   "Cooch Behar",
@@ -174,12 +174,12 @@ export function DistrictMap({
                 aria-pressed={isSelected}
                 className={"district-shape" + (isSelected ? " selected" : "")}
                 fillRule="evenodd"
-                fill={!enabled ? "#d6dbd2" : isSelected ? "#eaa86d" : palette[i % palette.length]}
+                fill={!enabled ? "#d6dbd2" : isSelected ? "#f3b66e" : palette[i % palette.length]}
                 onPointerEnter={() => setHover(shape.name)}
                 onFocus={() => setHover(shape.name)}
                 onBlur={() => setHover("")}
                 onClick={(e) => {
-                  if (!enabled || drag.current?.moved) return;
+                  if (!enabled || (e.detail !== 0 && drag.current?.moved)) return;
                   if (!onPickPoint) return onSelect(shape.key);
                   const matrix = e.currentTarget.getScreenCTM();
                   if (matrix) {
