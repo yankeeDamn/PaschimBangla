@@ -273,7 +273,7 @@ export function DistrictMap({
                   transform={"translate(" + x + " " + y + ") scale(" + 1 / camera.k + ")"}
                   role="button"
                   tabIndex={0}
-                  aria-label={pin.name + " station trackers"}
+                  aria-label={pin.name + (pin.open + pin.due ? " station trackers" : " police station")}
                   onClick={() => {
                     if (!drag.current?.moved) onStation?.(pin);
                   }}
@@ -284,7 +284,7 @@ export function DistrictMap({
                     }
                   }}
                 >
-                  <title>{`${pin.name} · ${pin.open + pin.due} active · approximate station location`}</title>
+                  <title>{`${pin.name} · ${pin.open + pin.due ? `${pin.open + pin.due} active · ` : ""}approximate station location`}</title>
                   <path
                     d="M0 0C-2 -3 -9 -9 -9 -15a9 9 0 1 1 18 0C9 -9 2 -3 0 0Z"
                     fill={pin.due ? "#a74a26" : "#165741"}
@@ -292,7 +292,7 @@ export function DistrictMap({
                     strokeWidth="1.4"
                   />
                   <text className="count-text" x="0" y="-11">
-                    {pin.open + pin.due}
+                    {pin.open + pin.due || "P"}
                   </text>
                 </g>
               );
