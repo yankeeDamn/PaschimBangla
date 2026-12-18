@@ -1914,3 +1914,22 @@ label small {
 .help-link {display:block;width:fit-content;max-width:96%;margin:8px auto;color:#164e42;text-decoration:underline;font-weight:600}
 .help-page {max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
 .help-page a:not(.btn),[aria-label="Local representatives"] a {color:#175c49;text-decoration:underline}
+
+/* N.4.7A: scoped public visual system */
+.bt-modern{--ink:#132b42;--green:#087f79;--muted:#526779;--line:#d9e5eb;--paper:#f2f6fa;--soft:#e6f1f2;background:var(--paper);color:var(--ink)}
+.bt-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px max(5vw,20px);background:#10263d;color:white}
+.bt-header .brand{color:white}.bt-header nav{display:flex;gap:24px}.bt-header nav a{color:#d8e9ef}
+.bt-cta,.bt-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:12px;font-weight:700;min-height:44px}
+.bt-cta{background:#087f79;color:white}.bt-cta:hover{background:#05645f}.bt-secondary{border:1px solid #a8c3cf;color:inherit}
+.bt-hero{background:linear-gradient(125deg,#10263d,#16495a);color:white;padding:clamp(36px,7vw,92px) max(5vw,20px)}
+.bt-hero-inner{max-width:1200px;margin:auto}.bt-kicker{font-size:11px;letter-spacing:.13em;font-weight:750;color:#087f79}.bt-hero .bt-kicker{color:#8de6d9}
+.bt-hero h1{font:750 clamp(42px,7vw,88px)/1.02 var(--sans);letter-spacing:-.05em;margin:18px 0}.bt-hero h1 em{color:#8de6d9;font-style:normal;font-weight:750}.bt-hero p{font-size:17px;max-width:650px;color:#dcebf2;margin:8px 0}.bt-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.bt-content{max-width:1320px;margin:auto;padding:24px clamp(16px,4vw,48px)}.bt-atlas,.bt-services{margin:28px 0;scroll-margin-top:20px}
+.bt-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.bt-section-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em}
+.bt-atlas-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);border:1px solid #d9e5eb;border-radius:20px;overflow:hidden;background:white;box-shadow:0 12px 36px #10263d0c}
+.bt-map{height:clamp(460px,65vh,680px);min-width:0}.bt-modern .map-canvas{background-color:#e8f3f5;background-image:linear-gradient(#90b7c21c 1px,transparent 1px),linear-gradient(90deg,#90b7c21c 1px,transparent 1px);background-size:32px 32px}
+.bt-district{padding:24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid #d9e5eb}.bt-district input,.bt-district select{width:100%;min-height:44px;border:1px solid #b9ccd6;border-radius:10px;padding:10px;background:white}.bt-selected{padding:20px;background:#e6f4f2;border-radius:14px;color:#075e59}.bt-selected h3{font-size:25px;margin-top:8px}
+.bt-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.bt-service{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;background:white;border:1px solid #d9e5eb;border-radius:18px;box-shadow:0 6px 20px #10263d08;transition:transform .15s,border-color .15s}.bt-service:hover{transform:translateY(-3px);border-color:#087f79}.bt-service h3{font-size:18px}.bt-service p{color:#526779}.bt-service-icon{display:grid;place-items:center;width:48px;height:48px;background:#e0f2ef;color:#087f79;border-radius:14px}.bt-service>svg{margin-top:auto;color:#087f79}
+.bt-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 0;border-top:1px solid #d9e5eb}.bt-mobile-nav{display:none}
+@media(max-width:720px){.bt-header nav{display:none}.bt-header{padding:12px 16px}.bt-header .brand{font-size:20px}.bt-atlas-grid{grid-template-columns:1fr}.bt-map{height:440px}.bt-district{border-left:0;border-top:1px solid #d9e5eb;padding:16px}.bt-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bt-service{padding:14px}.bt-service h3{font-size:16px}.bt-footer{flex-wrap:wrap}.bt-modern{padding-bottom:78px}.bt-mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;background:white;border-top:1px solid #d9e5eb;padding:10px 4px calc(10px + env(safe-area-inset-bottom));color:#075e59}.bt-mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;min-width:44px}}
+@media(prefers-reduced-motion:reduce){.bt-service{transition:none}.bt-service:hover{transform:none}}
