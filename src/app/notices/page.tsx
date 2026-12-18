@@ -14,6 +14,7 @@ async function send(form: FormData) {
       email: form.get("email"),
       draft: form.get("draft"),
       consent: form.get("consent"),
+      consentVersion: form.get("consentVersion"),
     });
   } catch {
     redirect("/notices?issue=submission");
@@ -79,7 +80,14 @@ export default async function Notices({
           and draft, or refresh the review queue.
         </p>
       )}
+      <section className="office-card form-stack">
+        <h2>Editable notice starter templates · নোটিশের নমুনা</h2>
+        <p>Copy a starter into the draft field and replace every placeholder. These are not legal advice; your advocate must review the exact text.</p>
+        <details><summary>English — request for resolution</summary><pre style={{whiteSpace:"pre-wrap"}}>{"To: [Recipient]\nDate: [Date]\nSubject: [Matter]\nFacts: [Accurate facts and references]\nRequested resolution: [Request]\nFrom: [Name and address]"}</pre></details>
+        <details><summary lang="bn">বাংলা — বিষয় নিষ্পত্তির অনুরোধ</summary><pre lang="bn" style={{whiteSpace:"pre-wrap"}}>{"প্রাপক: [নাম ও ঠিকানা]\nতারিখ: [তারিখ]\nবিষয়: [বিষয়]\nঘটনার বিবরণ: [সঠিক তথ্য ও রেফারেন্স]\nপ্রার্থিত সমাধান: [অনুরোধ]\nপ্রেরক: [নাম ও ঠিকানা]"}</pre></details>
+      </section>
       <form action={send} className="form-stack">
+        <input type="hidden" name="consentVersion" value="notice-v1" />
         <label>
           Advocate’s registered email
           <input name="email" type="email" required />
@@ -90,7 +98,7 @@ export default async function Notices({
         </label>
         <label>
           <input type="checkbox" name="consent" required /> I agree to share
-          this draft with my advocate.
+          this exact draft with the verified advocate identified by the email above for private review. <span lang="bn">ব্যক্তিগত পর্যালোচনার জন্য নির্বাচিত আইনজীবীর সঙ্গে এই খসড়া ভাগ করতে সম্মত আছি।</span> <Link href="/privacy">Privacy notice · গোপনীয়তা</Link>
         </label>
         <button>Submit for review</button>
       </form>
