@@ -2592,5 +2592,313 @@
         "723212"
       ]
     ]
+  },
+  {
+    "district": "Alipurduar",
+    "source": "https://alipurduar.gov.in/public-utility-category/postal/",
+    "places": [
+      [
+        "Alipurduar Court sub Post Office",
+        "736122"
+      ],
+      [
+        "Alipurduar Jn.-sub Post Office",
+        "736123"
+      ],
+      [
+        "Alipurduar Sub Post Office",
+        "736121"
+      ],
+      [
+        "Barobisha Sub Post Office",
+        "736207"
+      ],
+      [
+        "Bholardabri Branch Post Office,",
+        "736123"
+      ],
+      [
+        "Birpara Sub Post Office",
+        "735204"
+      ],
+      [
+        "Dalsingpara Sub Post Office",
+        "735208"
+      ],
+      [
+        "Falakata Sub Post Office",
+        "735211"
+      ],
+      [
+        "Hasimara Sub Post Office",
+        "735215"
+      ],
+      [
+        "Kalchini Sub Post Office",
+        "735217"
+      ],
+      [
+        "Kamakhyaguri Sub Post Office",
+        "736202"
+      ],
+      [
+        "Madarihat Sub Post Office",
+        "735220"
+      ],
+      [
+        "New Market Jaigaon Sub Post Office",
+        "736182"
+      ],
+      [
+        "Salsalabari Sub Post office",
+        "736121"
+      ]
+    ]
+  },
+  {
+    "district": "Dakshin Dinajpur",
+    "source": "https://www.indiapost.gov.in/Financial/DOP_PDFFiles/imtListWU.pdf#page=197",
+    "places": [
+      [
+        "Balurghat Head Post Office",
+        "733101"
+      ]
+    ]
+  },
+  {
+    "district": "Hooghly",
+    "source": "https://www.indiapost.gov.in/post-office-details?pincode=712152",
+    "places": [
+      [
+        "Rameswarpur SO",
+        "712152"
+      ],
+      [
+        "Melki BO",
+        "712152"
+      ]
+    ]
+  },
+  {
+    "district": "Jalpaiguri",
+    "source": "https://jalpaiguri.gov.in/public-utility-category/postal/",
+    "places": [
+      [
+        "Jalpaiguri Govt Engg College Post Office",
+        "735102"
+      ],
+      [
+        "Jalpaiguri Head Post Office",
+        "735101"
+      ],
+      [
+        "Patkata Branch Post Office",
+        "735133"
+      ],
+      [
+        "Racecourse Para Sub Post Office",
+        "735101"
+      ],
+      [
+        "S.S. Post Office, Jalpaiguri",
+        "735101"
+      ],
+      [
+        "Saptibari Post Office",
+        "735224"
+      ],
+      [
+        "Silpasamiti Para Sub Post Office Jalpaiguri",
+        "735101"
+      ]
+    ]
+  },
+  {
+    "district": "Kalimpong",
+    "source": "https://kalimpong.gov.in/public-utility-category/postal/",
+    "places": [
+      [
+        "Kalimpong Post Office",
+        "734301"
+      ]
+    ]
+  },
+  {
+    "district": "Kolkata",
+    "source": "https://westbengalpost.gov.in/officers.php",
+    "places": [
+      [
+        "Kolkata GPO",
+        "700001"
+      ]
+    ]
+  },
+  {
+    "district": "Malda",
+    "source": "https://www.indiapost.gov.in/VAS/Pages/News/ListofPO.pdf#page=23",
+    "places": [
+      [
+        "Malda H.O",
+        "732101"
+      ]
+    ]
+  },
+  {
+    "district": "Murshidabad",
+    "source": "https://murshidabad.gov.in/public-utility-category/postal/page/3/",
+    "places": [
+      [
+        "Baruipara S.O",
+        "742165"
+      ],
+      [
+        "Barwan S.O",
+        "742132"
+      ],
+      [
+        "Beldanga S.O",
+        "742133"
+      ],
+      [
+        "Belgram B.O",
+        "742168"
+      ],
+      [
+        "Beniagram B.O",
+        "742212"
+      ],
+      [
+        "Berhampore Head Post Office",
+        "742101"
+      ],
+      [
+        "Bewa B.O",
+        "742212"
+      ],
+      [
+        "Bhabanipur B.O",
+        "742202"
+      ],
+      [
+        "Bhabta S.O",
+        "742134"
+      ],
+      [
+        "Bhagawangola S.O",
+        "742135"
+      ]
+    ]
+  },
+  {
+    "district": "North 24 Parganas",
+    "source": "https://north24parganas.gov.in/public-utility-category/postal/",
+    "places": [
+      [
+        "Bangur Avenue Post Office",
+        "700055"
+      ],
+      [
+        "Barrackpore post office",
+        "700120"
+      ],
+      [
+        "Birati Sub Post Office",
+        "700051"
+      ],
+      [
+        "Ganti Branch Post Office",
+        "700132"
+      ],
+      [
+        "Italgacha Post Office",
+        "700081"
+      ],
+      [
+        "Nandan Nagar Sub Post Office",
+        "700083"
+      ],
+      [
+        "Nilachal Sub Post Office",
+        "700134"
+      ],
+      [
+        "Nolkora Post Office",
+        "700074"
+      ],
+      [
+        "Purbachal Post Office",
+        "700097"
+      ],
+      [
+        "Rajarhat Gopalpur Sub Post Office",
+        "700136"
+      ],
+      [
+        "Rajbari Colony Sub Post Office",
+        "700079"
+      ],
+      [
+        "Shyamnagar post office",
+        "700135"
+      ],
+      [
+        "Sub Post Office Arkhali Amdanga",
+        "743221"
+      ],
+      [
+        "Sultanpur Post office",
+        "700051"
+      ],
+      [
+        "Transit Mail Office Kol AP",
+        "700052"
+      ]
+    ]
+  },
+  {
+    "district": "Paschim Bardhaman",
+    "source": "https://paschimbardhaman.gov.in/public-utility-category/postal/",
+    "places": [
+      [
+        "Asansol Head Post Office",
+        "713301"
+      ],
+      [
+        "Durgapur Head Post Office",
+        "713201"
+      ]
+    ]
+  },
+  {
+    "district": "South 24 Parganas",
+    "source": "https://s24pgs.gov.in/public-utility-category/postal/",
+    "places": [
+      [
+        "Alipore Head Post Office",
+        "700027"
+      ],
+      [
+        "Baruipor Head Post Office",
+        "700144"
+      ],
+      [
+        "Diamond Harbour, Head Post office",
+        "743331"
+      ]
+    ]
+  },
+  {
+    "district": "Uttar Dinajpur",
+    "source": "https://www.indiapost.gov.in/post-office-details?pincode=733130",
+    "places": [
+      [
+        "Bhogram BO",
+        "733130"
+      ],
+      [
+        "Lohanda BO",
+        "733130"
+      ]
+    ]
   }
 ]
