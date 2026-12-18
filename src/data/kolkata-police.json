@@ -1,0 +1,447 @@
+[
+  {
+    "name": "Bodra",
+    "phone": "",
+    "email": ""
+  },
+  {
+    "name": "Madhabpur",
+    "phone": "033-23450013",
+    "email": "madhabpur.ps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Bijoyganj Bazar",
+    "phone": "",
+    "email": "bijoyganjbazar.ps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Hatishala",
+    "phone": "",
+    "email": ""
+  },
+  {
+    "name": "Uttar Kashipur",
+    "phone": "",
+    "email": "uttarkashipur-ps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Bhangar",
+    "phone": "",
+    "email": "bhangarps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Chandaneswar",
+    "phone": "",
+    "email": "chandaneswar-ps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Polerhat",
+    "phone": "",
+    "email": "polerhatps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Muchipara",
+    "phone": "033-22278430",
+    "email": "muchiparaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Girish Park",
+    "phone": "033-22198041",
+    "email": "girishparkps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Taltala Women",
+    "phone": "033-22837575",
+    "email": "taltala-wps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Taltala",
+    "phone": "033-22277784",
+    "email": "taltalaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Posta",
+    "phone": "033-22595606",
+    "email": "postaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "New Market",
+    "phone": "033-22177397",
+    "email": "newmarketps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Jorasanko",
+    "phone": "033-22697279",
+    "email": "jorasankops@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Hare Street",
+    "phone": "033-22118760",
+    "email": "harestreetps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Burrabazar",
+    "phone": "033-22687554",
+    "email": "burrabazarps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Bowbazar",
+    "phone": "033-22114813",
+    "email": "bowbazarps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Survey Park Women",
+    "phone": "033-24166135",
+    "email": "surveypark-wps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Survey Park",
+    "phone": "033-24368052",
+    "email": "ps.surveypark@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Purba Jadavpur",
+    "phone": "033-24267345",
+    "email": "ps.pjadavpur@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Pragati Maidan",
+    "phone": "033-22850500",
+    "email": "ps.pragatimdn@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Panchasayar",
+    "phone": "033-24326001",
+    "email": "ps.panchasayar@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Kolkata Leather Complex",
+    "phone": "",
+    "email": "ps.lthercomplx@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Anandapur",
+    "phone": "033-24435000",
+    "email": "ps.anandapur@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Ultadanga",
+    "phone": "033-23566264",
+    "email": "ultadangaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Ultadanga Women",
+    "phone": "033-23562218",
+    "email": "ultadanga-wps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Tangra",
+    "phone": "033-23296769",
+    "email": "tangraps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Phoolbagan",
+    "phone": "033-23200920",
+    "email": "phoolbaganps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Narkeldanga",
+    "phone": "033-23605710",
+    "email": "narkeldangaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Manicktala",
+    "phone": "033-23605681",
+    "email": "manicktalaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Entally",
+    "phone": "033-22275892",
+    "email": "entallyps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Beliaghata",
+    "phone": "033-23536433",
+    "email": "beliaghataps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Tala",
+    "phone": "033-25464901",
+    "email": "talaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Sinthee",
+    "phone": "033-25325383",
+    "email": "sinthips@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Shyampukur",
+    "phone": "033-25557585",
+    "email": "shyampukurps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Jorabagan",
+    "phone": "033-22184094",
+    "email": "jorabaganps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Cossipore",
+    "phone": "033-25566434",
+    "email": "cossiporeps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Chitpur",
+    "phone": "033-25566141",
+    "email": "chitpurps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Burtolla",
+    "phone": "033-25557599",
+    "email": "burtollaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Amherst Street Women",
+    "phone": "033-23602222",
+    "email": "amherst-wps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Amherst Street",
+    "phone": "033-23605714",
+    "email": "amherststreetps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "West Port",
+    "phone": "033-24393617",
+    "email": "westportps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Watgunge Women",
+    "phone": "033-24892100",
+    "email": "watgunge-wps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Watgunge",
+    "phone": "033-24593298",
+    "email": "watgungeps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "South Port",
+    "phone": "033-24593226",
+    "email": "southportps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Rajabagan",
+    "phone": "033-24099175",
+    "email": "ps.rajabagan@kolkatapolice.gov.in"
+  },
+  {
+    "name": "North Port",
+    "phone": "033-22431183",
+    "email": "northportps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Nadial",
+    "phone": "033-24894079",
+    "email": "ps.nadial@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Metiabruz",
+    "phone": "033-24695317",
+    "email": "ps.metiabruz@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Garden Reach",
+    "phone": "033-24696569",
+    "email": "gardenreachps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Ekbalpur",
+    "phone": "033-24492135",
+    "email": "ekbalporeps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Tollygunge Women",
+    "phone": "033-24640003",
+    "email": "tollygunge-wps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Tollygunge",
+    "phone": "033-24642765",
+    "email": "tollygungeps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Shakespeare Sarani",
+    "phone": "033-22812541",
+    "email": "spsaranips@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Park Street",
+    "phone": "033-22268321",
+    "email": "parkstreetps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "New Alipore",
+    "phone": "033-24002943",
+    "email": "newaliporeps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Maidan",
+    "phone": "033-22232462",
+    "email": "maidanps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Kalighat",
+    "phone": "033-24540177",
+    "email": "kalighatps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Hastings",
+    "phone": "033-22230716",
+    "email": "hastingsps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Chetla",
+    "phone": "033-24486642",
+    "email": "chetlaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Charu Market",
+    "phone": "033-24249900",
+    "email": "charumarketps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Bhowanipur",
+    "phone": "033-24558092",
+    "email": "bhowaniporeps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Alipore",
+    "phone": "033-24791021",
+    "email": "aliporeps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Thakurpukur",
+    "phone": "033-24976680",
+    "email": "ps.takurpukur@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Taratala",
+    "phone": "033-24011881",
+    "email": "taratalaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Sarsuna",
+    "phone": "033-24521630",
+    "email": "ps.sarsuna@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Parnashree",
+    "phone": "033-24887172",
+    "email": "ps.parnasree@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Haridevpur",
+    "phone": "033-24022007",
+    "email": "ps.haridevpur@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Behala Women",
+    "phone": "033-23967020",
+    "email": "behala-wps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Behala",
+    "phone": "033-23967350",
+    "email": "ps.behala@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Topsia",
+    "phone": "033-22814268",
+    "email": "topsiaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Tiljala",
+    "phone": "033-23434693",
+    "email": "ps.tiljala@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Rabindra Sarobar",
+    "phone": "033-24630030",
+    "email": "rabindrasarobar@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Lake",
+    "phone": "033-24292353",
+    "email": "lakeps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Karaya Women",
+    "phone": "033-22870128",
+    "email": "karaya-wps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Karaya",
+    "phone": "033-22871715",
+    "email": "karayaps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Gariahat",
+    "phone": "033-24863702",
+    "email": "gariahatps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Beniapukur",
+    "phone": "033-22844770",
+    "email": "beniapukurps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Ballygunge",
+    "phone": "033-24543179",
+    "email": "ballygungeps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Kasba",
+    "phone": "033-24420164",
+    "email": "ps.kasba@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Regent Park",
+    "phone": "033-23813162",
+    "email": "ps.regentpark@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Patuli Women",
+    "phone": "033-24620251",
+    "email": "patuli-wps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Patuli",
+    "phone": "033-24625195",
+    "email": "ps.patuli@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Netaji Nagar",
+    "phone": "033-24218056",
+    "email": "ps.netajingr@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Jadavpur",
+    "phone": "033-24730146",
+    "email": "ps.jadavpur@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Golf Green",
+    "phone": "033-24994058",
+    "email": "golfgreen-ps@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Garfa",
+    "phone": "033-24186949",
+    "email": "ps.garfa@kolkatapolice.gov.in"
+  },
+  {
+    "name": "Bansdroni",
+    "phone": "033-24311951",
+    "email": "ps.bansdroni@kolkatapolice.gov.in"
+  }
+]
