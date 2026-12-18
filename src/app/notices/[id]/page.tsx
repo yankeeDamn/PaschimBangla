@@ -21,6 +21,7 @@ export default async function Notice({
   return (
     <main className="help-page">
       <PurchaseActions id={id} paid />
+      <p>Platform-generated document view is not legal advice. Advocate review is separate. <span lang="bn">প্ল্যাটফর্মের নথি প্রদর্শন আইনি পরামর্শ নয়। আইনজীবীর পর্যালোচনা পৃথক।</span></p>
       <article style={{ whiteSpace: "pre-wrap" }}>{notice.draft}</article>
     </main>
   );
