@@ -1,0 +1,39 @@
+name: Platform browser acceptance
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable
+          POSTGRES_DB: acceptance
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:disposable@localhost:5432/acceptance
+      DATABASE_URL_UNPOOLED: postgres://postgres:disposable@localhost:5432/acceptance
+      NEXT_TELEMETRY_DISABLED: 1
+      SEED_ADMIN_PASSWORD: Disposable-admin-for-CI
+      SEED_CUSTOMER_PASSWORD: Disposable-citizen-for-CI
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate && npm run db:seed
+      - run: npm run build
+      - name: Run Chromium against the built application and disposable database
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund playwright-core@1.56.1
+          npm start > "$RUNNER_TEMP/banglatrack.log" 2>&1 &
+          for i in {1..40}; do curl --fail --silent http://localhost:3000/login >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tests/browser/acceptance.cjs
