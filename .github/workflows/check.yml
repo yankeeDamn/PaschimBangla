@@ -38,3 +38,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Check runtime liveness and database readiness on Render's port
+        run: |
+          PORT=10000 npm start -- --hostname 0.0.0.0 > "$RUNNER_TEMP/runtime.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --retry 12 --retry-delay 1 --retry-connrefused --max-time 5 http://localhost:10000/api/health | jq -e '.status == "ok"'
+          curl --fail --max-time 5 http://localhost:10000/api/ready | jq -e '.status == "ready"'
