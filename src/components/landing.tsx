@@ -1,176 +1,35 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpenCheck,
-  ClipboardList,
-  Landmark,
-  Layers3,
-  MapPin,
-  Shield,
-  Compass,
-} from "lucide-react";
+import { ArrowRight, Landmark, ClipboardList, FileText, Scale, MapPin, Compass, Home, User, Shield } from "lucide-react";
 import { LegalHelpBar } from "./legal-navigation";
 import { Brand } from "./common";
 import { DistrictMap } from "./map";
 import { districtSeed } from "@/data/districts";
-
+const services = [
+  {href:"/services",title:"Government directory",bn:"সরকারি পরিষেবা",desc:"Find offices and public representatives",Icon:Landmark},
+  {href:"/documents",title:"Digital Document Centre",bn:"নথি প্রস্তুতি",desc:"RTI, escalation and private notice review",Icon:FileText},
+  {href:"/login",title:"Track a grievance",bn:"অভিযোগের খোঁজ",desc:"Manage your references and follow-ups",Icon:ClipboardList},
+  {href:"/lawyers/register",title:"Advocate registration",bn:"আইনজীবী নিবন্ধন",desc:"Apply for private advocate access",Icon:Scale},
+  {href:"/lawyers/dashboard",title:"Chamber Pro",bn:"আইনজীবীর কর্মক্ষেত্র",desc:"Private practice management",Icon:User},
+  {href:"/drafts",title:"Free RTI draft",bn:"তথ্যের অধিকার আবেদন",desc:"Prepare a self-help draft",Icon:Shield},
+];
 export function Landing() {
-  const [key, setKey] = useState("Birbhum");
-  const [query, setQuery] = useState("");
-  const matches = districtSeed.filter(d => d.name.toLowerCase().includes(query.trim().toLowerCase()));
-  const district = districtSeed.find((d) => d.geojson_key === key)!;
-  return (
-    <main className="landing">
-      <header className="site-header">
-        <div className="header-inner">
-          <Brand />
-          <nav className="site-nav" aria-label="Main navigation">
-            <a href="#district-map">District map</a>
-            <a href="#workspace">Workspace guide</a>
-          </nav>
-          <Link href="/login" className="btn header-signin">
-            Sign in <ArrowRight size={15} />
-          </Link>
-        </div>
-      </header>
-      <LegalHelpBar />
-      <a className="help-link" href="/services">
-        Government offices &amp; public services · সরকারি পরিষেবা
-      </a>
-      <a className="help-link" href="/drafts">
-        Free RTI draft · তথ্যের অধিকার আবেদন
-      </a>
-      <section aria-label="Quick services" style={{maxWidth:1200,margin:"24px auto",padding:"0 20px"}}>
-        <h2>Citizen services · নাগরিক পরিষেবা</h2>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12}}>
-          {[
-            ["/services","Government directory","সরকারি পরিষেবা"],
-            ["/drafts","Free RTI & document preparation","নথি প্রস্তুতি"],
-            ["/login","My trackers & paid documents","অভিযোগ ও নথি"],
-            ["/lawyers/register","Advocate registration","আইনজীবী নিবন্ধন"],
-            ["/lawyers/dashboard","Private advocate workspace","আইনজীবীর কর্মক্ষেত্র"],
-            ["#district-map","Explore district atlas","জেলার মানচিত্র"],
-          ].map(([href,title,subtitle]) => <Link key={href} href={href} className="office-card" style={{display:"grid",gap:6,padding:18,borderRadius:14,textDecoration:"none"}}><strong>{title}</strong><span lang="bn">{subtitle}</span><ArrowRight size={16}/></Link>)}
-        </div>
-      </section>
-      <div className="cover-layout">
-        <div className="cover-copy">
-          <div className="eyebrow">
-            <span className="small-line" /> West Bengal civic atlas
-          </div>
-          <h1>
-            West Bengal,
-            <br />
-            <em>
-              district by
-              <br className="desktop-break" /> district.
-            </em>
-          </h1>
-          <p>
-            Find the office, officer or elected representative for your district. Keep your civic
-            requests and follow-ups together on one map.
-          </p>
-          <div className="button-row">
-            <Link className="btn primary" href="/register">
-              Create an account <ArrowRight size={17} />
-            </Link>
-            <Link className="quiet-link" href="/login">
-              Sign in <ArrowUpRight size={15} />
-            </Link>
-          </div>
-          <div className="cover-stats">
-            <div>
-              <b>23</b>
-              <span>Districts</span>
-            </div>
-            <div>
-              <b>05</b>
-              <span>Divisions</span>
-            </div>
-            <div>
-              <Compass size={24} />
-              <span>Interactive atlas</span>
-            </div>
-          </div>
-        </div>
-        <section id="district-map" className="cover-plate" aria-label="West Bengal district map">
-          <div className="plate-title">
-            <Layers3 size={16} /> District boundaries
-          </div>
-          <div style={{padding:12,display:"grid",gap:8}}>
-            <label htmlFor="district-search">Find a district · জেলা খুঁজুন</label>
-            <input id="district-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search district name" />
-            <select aria-label="Select district" value={matches.some(d=>d.geojson_key===key)?key:""} onChange={e=>{if(e.target.value)setKey(e.target.value);}}>
-              <option value="" disabled>{matches.length?"Choose a district":"No matching districts"}</option>
-              {matches.map(d=><option key={d.geojson_key} value={d.geojson_key}>{d.name}</option>)}
-            </select>
-            <small>Tap a district on the map or choose it from the list.</small>
-          </div>
-          <DistrictMap compact selected={key} onSelect={setKey} />
-          <div className="plate-footer">
-            <div className="plate-district">
-              <span className="pin-square">
-                <MapPin size={19} />
-              </span>
-              <div>
-                <strong>{district.name}</strong>
-                <small>{district.division} Division</small>
-              </div>
-            </div>
-            <Link
-              className="icon-btn"
-              aria-label={"Open " + district.name + " in workspace"}
-              href={"/login?district=" + district.slug}
-            >
-              <ArrowUpRight size={20} />
-            </Link>
-          </div>
-        </section>
-      </div>
-      <section className="cover-features" id="workspace">
-        <h2>Inside your workspace</h2>
-        <div className="feature-grid">
-          <article>
-            <span className="feature-icon">
-              <Landmark />
-            </span>
-            <h3>District directory</h3>
-            <p>
-              Look up district offices, police stations and assembly representatives by place or
-              name.
-            </p>
-          </article>
-          <article>
-            <span className="feature-icon warm">
-              <BookOpenCheck />
-            </span>
-            <h3>Citizen action guides</h3>
-            <p>
-              Follow the steps for a GD, cyber fraud complaint or RTI request with links to official
-              services.
-            </p>
-          </article>
-          <article>
-            <span className="feature-icon">
-              <ClipboardList />
-            </span>
-            <h3>Personal case tracker</h3>
-            <p>
-              Pin a reference to its district, check off tasks and see when your next follow-up is
-              due.
-            </p>
-          </article>
-        </div>
-      </section>
-      <footer className="site-footer">
-        <Brand />
-        <span>
-          <Shield size={14} /> Independent civic directory
-        </span>
-      </footer>
-    </main>
-  );
+  const [key,setKey]=useState("Birbhum");
+  const [query,setQuery]=useState("");
+  const matches=districtSeed.filter(d=>d.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const district=districtSeed.find(d=>d.geojson_key===key)!;
+  return <main className="landing bt-modern">
+    <header className="bt-header"><Brand/><nav aria-label="Main navigation"><a href="#district-map">Atlas</a><Link href="/documents">Documents</Link><Link href="/lawyers/register">Advocates</Link></nav><Link className="bt-cta" href="/login">Sign in <ArrowRight size={16}/></Link></header>
+    <section className="bt-hero"><div className="bt-hero-inner"><span className="bt-kicker">WEST BENGAL · CIVIC & LEGAL SERVICES</span><h1>Your Bengal.<br/><em>Your rights.</em></h1><p>Find public services, prepare documents and manage civic follow-ups in one place.</p><p lang="bn">সরকারি পরিষেবা, নথি ও নাগরিক সহায়তা এক জায়গায়।</p><div className="bt-actions"><a className="bt-cta" href="#district-map">Explore the Atlas <Compass size={18}/></a><Link className="bt-secondary" href="/register">Create account</Link></div></div></section>
+    <div className="bt-content"><LegalHelpBar/>
+    <section id="district-map" className="bt-atlas" aria-label="West Bengal district atlas">
+      <div className="bt-section-head"><div><span className="bt-kicker">INTERACTIVE ATLAS</span><h2>Explore West Bengal</h2></div><span>{districtSeed.length} districts</span></div>
+      <div className="bt-atlas-grid"><div className="bt-map"><DistrictMap selected={key} onSelect={setKey}/></div>
+      <aside className="bt-district"><label htmlFor="district-search">Find a district · জেলা খুঁজুন</label><input id="district-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search district name"/><select aria-label="Select district" value={matches.some(d=>d.geojson_key===key)?key:""} onChange={e=>{if(e.target.value)setKey(e.target.value)}}><option value="" disabled>{matches.length?"Choose a district":"No matching districts"}</option>{matches.map(d=><option key={d.geojson_key} value={d.geojson_key}>{d.name}</option>)}</select><div className="bt-selected"><MapPin size={24}/><h3>{district.name}</h3><p>{district.division} Division</p></div><Link className="bt-cta" href={"/login?district="+district.slug}>Open district workspace <ArrowRight size={16}/></Link><Link className="bt-secondary" href="/services">Browse public services</Link><small>Choose a district on the map or from the list.</small></aside></div>
+    </section>
+    <section id="workspace" className="bt-services"><div className="bt-section-head"><div><span className="bt-kicker">QUICK ACCESS</span><h2>Citizen & advocate services</h2></div></div><div className="bt-service-grid">{services.map(({href,title,bn,desc,Icon})=><Link key={href} href={href} className="bt-service"><span className="bt-service-icon"><Icon size={24}/></span><h3>{title}</h3><span lang="bn">{bn}</span><p>{desc}</p><ArrowRight size={18}/></Link>)}</div></section>
+    <footer className="bt-footer"><Brand/><span>Independent civic directory · <Link href="/privacy">Privacy</Link></span></footer></div>
+    <nav className="bt-mobile-nav" aria-label="Mobile navigation"><a href="#"><Home size={20}/>Home</a><a href="#district-map"><Compass size={20}/>Atlas</a><Link href="/documents"><FileText size={20}/>Documents</Link><Link href="/login"><User size={20}/>Account</Link></nav>
+  </main>;
 }
