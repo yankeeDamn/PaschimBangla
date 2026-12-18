@@ -7,6 +7,7 @@ export default function Privacy() {
       <Link href="/">BanglaTrack</Link>
       <h1>How BanglaTrack uses your information</h1>
       <p lang="bn">বাংলাট্র্যাকে আপনার তথ্যের ব্যবহার</p>
+      <Link href="/privacy/requests">Manage privacy requests · তথ্য সংক্রান্ত অনুরোধ</Link>
       <section className="office-card">
         <h2>Trackers and document packs</h2>
         <p>Your account stores the references and notes you enter for follow-up. Buying a document pack saves a separate copy of your edited text in purchase history. Deleting a tracker does not delete a purchased copy. Include only the details needed for your draft.</p>
