@@ -31,9 +31,11 @@ async function main() {
     const {rows:[user]}=await pool.query("select id from users where email=$1",["citizen@banglatrack.in"]);
     const {rows:[tracker]}=await pool.query(
       "insert into customer_trackers(user_id,district_id,category,reference_number,title,filed_date) select $1,id,'RTI','CI-PRIVATE','পানীয় জলের নথি',current_date from districts where slug='birbhum' returning id",[user.id]);
-    await page.goto("/drafts/tracker/"+tracker.id);
+    const preview = await page.goto("/drafts/tracker/"+tracker.id);
+    assert.equal(preview.status(),200);
+    await page.getByRole("heading",{name:/Citizen document centre/}).waitFor();
     for(const kind of ["RTI","ESCALATION"]){
-      await page.getByLabel("Document",{exact:true}).selectOption(kind);
+      await page.getByRole("combobox",{name:"Document",exact:true}).selectOption(kind);
       await page.getByRole("button",{name:"Include tracker reference in draft"}).click();
       await page.waitForFunction(()=>document.querySelector("article")?.textContent.includes("CI-PRIVATE"));
       assert.match(await page.locator("article").innerText(),/[\u0980-\u09ff]/);
@@ -52,6 +54,9 @@ async function main() {
     const other=await context();
     const account=await other.request.post("/api/auth/register",{data:{name:"Acceptance Advocate",email:"reviewer@example.invalid",password:"Private-fixture-password-123"}});
     assert.equal(account.status(),201);
+    const foreignPage = await other.newPage();
+    assert.equal((await foreignPage.goto("/checkout/"+order)).status(),404);
+    assert.equal((await foreignPage.goto("/drafts/tracker/"+tracker.id)).status(),404);
     assert.equal((await other.request.patch("/api/billing",{data:{id:order}})).status(),404);
     const {rows:[lawyer]}=await pool.query("select id from users where email='reviewer@example.invalid'");
     await pool.query("insert into lawyers(user_id,full_name,bar_association,court_jurisdiction,practice_areas,district,latitude,longitude,status) values($1,'Acceptance Advocate','Fixture','Fixture',ARRAY['Fixture'],'Birbhum',24,87,'VERIFIED')",[lawyer.id]);
