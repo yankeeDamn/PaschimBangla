@@ -13,10 +13,17 @@ export default async function Dashboard() {
   if (profile?.status !== "VERIFIED") redirect("/lawyers/register");
   return (
     <LegalWorkspace user={user} title={profile.fullName}>
-      <a className="btn" href="/chamber">Open private chamber</a>
-      <a href="/notices">Review private legal notice drafts</a>
+      <section className="legal-box form-stack">
+        <h2>Private practice workspace · <span lang="bn">ব্যক্তিগত চেম্বার</span></h2>
+        <p>Verified advocate account. Public discovery and new consultation booking remain disabled.</p>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:12}}>
+          <article className="office-card form-stack"><h3>Chamber Pro</h3><p>Clients, cases and hearing records.</p><a className="btn primary" href="/chamber">Open private chamber</a></article>
+          <article className="office-card form-stack"><h3>Private notice review</h3><p>Review drafts shared privately with your account.</p><a className="btn" href="/notices">Open reviews</a></article>
+          <article className="office-card form-stack"><h3>Subscription history</h3><p>Manage existing sandbox purchases.</p><a className="btn" href="/purchases">Purchase history</a></article>
+        </div>
+      </section>
       <LawyerDashboard initialAvailability={profile.isAvailableNow} />
-    <SandboxCheckout product="CHAMBER_PRO"/>
+      <section className="legal-box form-stack"><h2>Chamber Pro · ₹799/month</h2><p>Sandbox checkout only. No live payment.</p><SandboxCheckout product="CHAMBER_PRO"/></section>
     </LegalWorkspace>
   );
 }

@@ -9,22 +9,23 @@ export default async function RegisterLawyer() {
   const profile = user?.role === "CUSTOMER" ? await ownLawyer(user.id) : null;
   return (
     <LegalWorkspace user={user} title="Register as Advocate">
-      {user?.role !== "SUPER_ADMIN" && (
-        <p className="legal-browse-link">
-          <Link
-            className="text-link"
-            href={user ? "/dashboard?view=lawyers" : "/login?next=%2Fdashboard%3Fview%3Dlawyers"}
-          >
-            Find a verified lawyer in the district atlas ↗
-          </Link>
-        </p>
-      )}
+      <section className="legal-box form-stack">
+        <h2>Private advocate workspace · <span lang="bn">আইনজীবীর কর্মক্ষেত্র</span></h2>
+        <p>Manage client records, case notes, hearings and private document review after verification. Public lawyer discovery and new consultation booking are disabled pending compliance review.</p>
+        <ol>
+          <li>Create or sign in to your BanglaTrack account.</li>
+          <li>Submit your Bar Council enrolment and chamber details.</li>
+          <li>Wait for Super Admin verification. If you have an existing listing, ask the administrator to link it after verifying your identity.</li>
+          <li>Open your private advocate dashboard when approved.</li>
+        </ol>
+        <p lang="bn">নিবন্ধন করুন, বার কাউন্সিলের তথ্য জমা দিন এবং প্রশাসকের যাচাইয়ের পরে ব্যক্তিগত কর্মক্ষেত্র ব্যবহার করুন।</p>
+      </section>
       {!user ? (
         <section className="legal-box form-stack">
           <h2>Apply with your BanglaTrack account</h2>
           <p>
             Add your Bar Council enrolment and chamber location for review. Once verified, you can
-            receive consultation requests.
+            access your private advocate workspace.
           </p>
           <div className="lawyer-actions">
             <Link className="btn primary" href="/login?next=/lawyers/register">
