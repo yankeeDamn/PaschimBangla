@@ -10,8 +10,9 @@ export default async function Services({ searchParams }: { searchParams: Promise
       <Link href="/">← BanglaTrack</Link>
       <h1>Government offices &amp; public services</h1>
       <p lang="bn">সরকারি দপ্তর ও নাগরিক পরিষেবা</p>
-      <p>Independent civic directory. Office contacts cover Birbhum; public service links cover West Bengal where applicable.</p>
+      <p>Independent civic directory. Select a district for its administration desk and published police directories.</p>
       <nav aria-label="Related services"><Link href="/dashboard">Citizen workspace</Link> · <Link href="/help">Emergency and legal help</Link></nav>
+      <Link href="/services/corrections">Report a directory correction · তথ্য সংশোধন</Link>
       <StatewideDirectory />
       <GovernmentDirectory initialLocality={parseLocalityId(params.locality)} />
     </main>
