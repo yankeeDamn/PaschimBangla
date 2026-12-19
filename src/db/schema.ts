@@ -445,3 +445,16 @@ export const noticeReviews = pgTable(
     ),
   ],
 );
+
+export const representatives = pgTable("civic_representatives", {
+ id: serial().primaryKey(),
+ localityId: integer("locality_id").notNull(),
+ role: text().notNull(),
+ seat: text().notNull(),
+ name: text().notNull(),
+ contact: text().notNull().default(""),
+ source: text().notNull(),
+ checked: date().notNull(),
+ status: text().notNull().default("DRAFT"),
+ revision: integer().notNull().default(1),
+}, t=>[unique("civic_rep_seat").on(t.localityId,t.role,t.seat),check("civic_rep_status",sql`${t.status} in ('DRAFT','VERIFIED','PUBLISHED')`)]);
