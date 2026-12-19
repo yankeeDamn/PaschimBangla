@@ -8,7 +8,8 @@ type Camera = { x: number; y: number; k: number };
 const wide: Camera = { x: 0, y: 0, k: 1 };
 const width = 520,
   height = 650;
-const palette = ["#a7d5cb", "#91c8be", "#b4ded5", "#80bdb1", "#a0cfc4", "#94c5bc"];
+const classic = ["#a7d5cb", "#91c8be", "#b4ded5", "#80bdb1", "#a0cfc4", "#94c5bc"];
+const palette = ["#80cbc4","#93c5fd","#f9c784","#c4b5fd","#a3d977","#f5a9b8","#7dd3fc","#e9b872","#b6d7a8","#d8b4fe","#fca5a5","#67d4c0"];
 const major = new Set([
   "Darjeeling",
   "Cooch Behar",
@@ -73,6 +74,14 @@ export function DistrictMap({
   const drag = useRef<{ x: number; y: number; camera: Camera; moved: boolean } | null>(null);
   const [camera, setCamera] = useState<Camera>(wide);
   const [hover, setHover] = useState("");
+  const [colourful,setColourful]=useState(true);
+  const [allLabels,setAllLabels]=useState(false);
+  function focusDistrict(key:string) {
+    const f=mapShapes.find(v=>v.key===key);
+    if(!f)return;
+    const k=Math.min(6,Math.max(1.7,Math.min(width/(f.w+78),height/(f.h+90))));
+    setCamera({k,x:width/2-(f.x+f.w/2)*k,y:height/2-(f.y+f.h/2)*k});
+  }
   const [screenScale, setScreenScale] = useState(1);
   const hasChambers = advocates.length > 0 || Boolean(pickedPoint);
   useEffect(() => {
@@ -108,7 +117,7 @@ export function DistrictMap({
       : new DOMPoint(e.clientX, e.clientY);
   }
   return (
-    <div className={"map-canvas" + (compact ? " cover-map" : "")}>
+    <div className={"map-canvas bt-colour-map" + (compact ? " cover-map" : "")}>
       <svg
         ref={svg}
         viewBox="0 0 520 650"
@@ -174,7 +183,7 @@ export function DistrictMap({
                 aria-pressed={isSelected}
                 className={"district-shape" + (isSelected ? " selected" : "")}
                 fillRule="evenodd"
-                fill={!enabled ? "#d6dbd2" : isSelected ? "#f3b66e" : palette[i % palette.length]}
+                fill={!enabled ? "#d6dbd2" : isSelected ? "#087f79" : colourful ? palette[i % palette.length] : classic[i % classic.length]}
                 onPointerEnter={() => setHover(shape.name)}
                 onFocus={() => setHover(shape.name)}
                 onBlur={() => setHover("")}
@@ -204,7 +213,7 @@ export function DistrictMap({
             const [x, y] = s.label,
               count = counts[s.key],
               sel = s.key === selected;
-            const showLabel = sel || camera.k > 2.3 || major.has(s.name);
+            const showLabel = sel || allLabels || camera.k > 2.3 || major.has(s.name);
             const active = Boolean(count && count.open + count.due);
             return (
               <g
@@ -353,7 +362,8 @@ export function DistrictMap({
           <LocateFixed size={16} />
         </button>
       </div>
-      {hover && <span className="hover-name">{hover}</span>}
+      <div className="bt-map-tools" aria-label="Map appearance"><button type="button" aria-pressed={colourful} onClick={()=>setColourful(v=>!v)}>{colourful?"Colour map":"Classic map"}</button><button type="button" aria-pressed={allLabels} onClick={()=>setAllLabels(v=>!v)}>District labels</button>{selected && <button type="button" onClick={()=>focusDistrict(selected)}>Zoom to district</button>}</div>
+      <div className="bt-map-selection" aria-live="polite"><span>Selected district</span><strong>{mapShapes.find(s=>s.key===selected)?.name ?? "Choose a district"}</strong>{hover && <small>Explore: {hover}</small>}<small>Colours distinguish districts, not political or risk status.</small></div>
       <span className="map-credit">
         Boundaries ·{" "}
         <a
