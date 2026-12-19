@@ -207,6 +207,7 @@ export function TrackerPanel({
   }
   return (
     <div className="drawer-content trackers-panel">
+<section className="office-card form-stack"><h3>Citizen guidance · নাগরিক সহায়তা</h3><p>Choose your issue and read the guidance below. Save an existing GD, FIR, RTI or other reference for follow-up. This tracker does not file a complaint with an authority.</p><a className="text-link" href="/documents">Prepare documents</a><p>Immediate danger: <a href="tel:112">112</a> · Financial cyber fraud: <a href="tel:1930">1930</a></p></section>
       {notice && (
         <p role="status" className="success">
           <Check size={14} />
@@ -405,7 +406,7 @@ export function TrackerPanel({
           )}
         </article>
       ))}
-      {!items.length && <Empty>Your saved references for {district.name} will appear here.</Empty>}
+      {!items.length && <Empty>No saved trackers for {district.name} yet. Choose an issue to create your first tracker.</Empty>}
     </div>
   );
 }
