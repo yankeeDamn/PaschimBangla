@@ -48,11 +48,11 @@ export function LocalDirectory({
       className="drawer-content form-stack"
       aria-label="Local representatives"
     >
-      <h3>Who represents my area?</h3>
+      <h3>Who represents my area? · আমার এলাকার প্রতিনিধি</h3><p>Choose a locality to see its administrative hierarchy. Named representative details are available only for the listed Rampurhat pilot areas.</p>
       <label>
         Choose your locality or pilot ward / village
         <select value={id} onChange={(e) => setId(Number(e.target.value))}>
-          <option value={0}>Select a Birbhum locality</option>
+          <option value={0}>Choose subdivision, block, municipality, ward or village</option>
           <optgroup label="Rampurhat representative pilot">
             {pilotAreas.map((a) => (
               <option key={a.id} value={a.id}>{a.title}</option>
