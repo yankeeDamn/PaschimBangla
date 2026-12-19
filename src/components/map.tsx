@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Layers, LocateFixed, Minus, Plus, Scale } from "lucide-react";
 import { mapShapes, project, unproject } from "@/lib/map-geometry";
-import styles from "./map-controls.module.css";
 import neighbors from "@/data/neighbors.json";
 
 type Camera = { x: number; y: number; k: number };
@@ -118,7 +117,7 @@ export function DistrictMap({
       : new DOMPoint(e.clientX, e.clientY);
   }
   return (
-    <div className={styles.canvas + " map-canvas bt-colour-map" + (compact ? " cover-map" : "")}>
+    <div className={"map-canvas bt-colour-map" + (compact ? " cover-map" : "")}>
       <svg
         ref={svg}
         viewBox="0 0 520 650"
@@ -363,9 +362,9 @@ export function DistrictMap({
           <LocateFixed size={16} />
         </button>
       </div>
-      <details className={styles.layers}>
+      <details className="atlas-layer-menu">
         <summary><Layers size={17} aria-hidden="true" /> Map layers</summary>
-        <div className={styles.options}>
+        <div className="atlas-layer-options">
           <button type="button" aria-pressed={colourful} onClick={() => setColourful(v => !v)}>
             District colours
           </button>
