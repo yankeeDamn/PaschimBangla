@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { LocateFixed, Minus, Plus, Scale } from "lucide-react";
+import { Layers, LocateFixed, Minus, Plus, Scale } from "lucide-react";
 import { mapShapes, project, unproject } from "@/lib/map-geometry";
+import styles from "./map-controls.module.css";
 import neighbors from "@/data/neighbors.json";
 
 type Camera = { x: number; y: number; k: number };
@@ -117,7 +118,7 @@ export function DistrictMap({
       : new DOMPoint(e.clientX, e.clientY);
   }
   return (
-    <div className={"map-canvas bt-colour-map" + (compact ? " cover-map" : "")}>
+    <div className={styles.canvas + " map-canvas bt-colour-map" + (compact ? " cover-map" : "")}>
       <svg
         ref={svg}
         viewBox="0 0 520 650"
@@ -362,8 +363,25 @@ export function DistrictMap({
           <LocateFixed size={16} />
         </button>
       </div>
-      <div className="bt-map-tools" aria-label="Map appearance"><button type="button" aria-pressed={colourful} onClick={()=>setColourful(v=>!v)}>{colourful?"Colour map":"Classic map"}</button><button type="button" aria-pressed={allLabels} onClick={()=>setAllLabels(v=>!v)}>District labels</button>{selected && <button type="button" onClick={()=>focusDistrict(selected)}>Zoom to district</button>}</div>
-      <div className="bt-map-selection" aria-live="polite"><span>Selected district</span><strong>{mapShapes.find(s=>s.key===selected)?.name ?? "Choose a district"}</strong>{hover && <small>Explore: {hover}</small>}<small>Colours distinguish districts, not political or risk status.</small></div>
+      <details className={styles.layers}>
+        <summary><Layers size={17} aria-hidden="true" /> Map layers</summary>
+        <div className={styles.options}>
+          <button type="button" aria-pressed={colourful} onClick={() => setColourful(v => !v)}>
+            District colours
+          </button>
+          <button type="button" aria-pressed={allLabels} onClick={() => setAllLabels(v => !v)}>
+            District labels
+          </button>
+          {selected && (
+            <button type="button" onClick={() => focusDistrict(selected)}>Zoom to district</button>
+          )}
+        </div>
+      </details>
+      <div className="bt-map-selection">
+        <span>Selected district</span>
+        <strong aria-live="polite">{mapShapes.find(s => s.key === selected)?.name ?? "Choose a district"}</strong>
+        {hover && <small>{hover}</small>}
+      </div>
       <span className="map-credit">
         Boundaries ·{" "}
         <a
