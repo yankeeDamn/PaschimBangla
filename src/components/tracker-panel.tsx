@@ -207,6 +207,7 @@ export function TrackerPanel({
   }
   return (
     <div className="drawer-content trackers-panel">
+      <section className="office-card form-stack"><h3>What should I do? · কী করবেন?</h3><p>Choose your issue below, read the available official guidance, then save your existing GD, FIR, RTI or other reference for follow-up. This tracker does not file a complaint with any authority.</p><div className="button-row" style={{flexWrap:"wrap"}}><button type="button" className="btn primary" onClick={()=>document.getElementById("district-issue-guide")?.scrollIntoView({block:"start"})}>Choose issue &amp; view steps</button><button type="button" className="btn" onClick={()=>{setEdit(null);setValues({...blank(district.id),police_station_id:stationId??null});setForm(true);setError("");setNotice("");setConfirm(null);document.getElementById("district-issue-guide")?.scrollIntoView({block:"start"})}}>Create tracker</button><a className="btn" href="/documents">Prepare documents</a></div><p>Immediate danger: <a href="tel:112">112</a> · Financial cyber fraud: <a href="tel:1930">1930</a></p></section>
       <div className="section-head">
         <ClipboardList size={17} />
         <h3>My district trackers</h3>
@@ -263,7 +264,7 @@ export function TrackerPanel({
           )}
         </article>
       ))}
-      {!items.length && <Empty>Your saved references for {district.name} will appear here.</Empty>}
+      {!items.length && <Empty>No saved trackers for {district.name} yet. Choose an issue and create your first tracker.</Empty>}
       {notice && (
         <p role="status" className="success">
           <Check size={14} />
@@ -275,7 +276,7 @@ export function TrackerPanel({
           {error}
         </p>
       )}
-      <div className="section-head">
+      <div id="district-issue-guide" className="section-head">
         <BookOpenCheck size={17} />
         <h3>{edit ? "Edit tracker" : "What to do"}</h3>
       </div>
