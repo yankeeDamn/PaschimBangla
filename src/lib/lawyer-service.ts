@@ -124,7 +124,7 @@ export async function setAvailability(userId: string, input: unknown) {
   return row;
 }
 export async function lawyerApprovals() {
-  const [pending, unclaimed] = await Promise.all([
+  const [pending, unclaimed, directory] = await Promise.all([
     db()
       .select({
         ...publicFields,
@@ -140,8 +140,9 @@ export async function lawyerApprovals() {
       .select({ id: lawyers.id, fullName: lawyers.fullName, district: lawyers.district })
       .from(lawyers)
       .where(and(isNull(lawyers.userId), eq(lawyers.status, "VERIFIED"))),
+    db().select({ ...publicFields, status: lawyers.status, barCouncilId: lawyers.barCouncilId, userId: lawyers.userId }).from(lawyers).orderBy(asc(lawyers.fullName)),
   ]);
-  return { pending, unclaimed };
+  return { pending, unclaimed, directory };
 }
 export type Approvals = Awaited<ReturnType<typeof lawyerApprovals>>;
 export async function approveLawyer(input: unknown, actor?: string) {
