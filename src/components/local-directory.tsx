@@ -52,7 +52,7 @@ export function LocalDirectory({
       className="drawer-content form-stack"
       aria-label="Local representatives"
     >
-      <h3>Who represents my area?</h3>
+      <h3>Who represents my area? · আমার এলাকার প্রতিনিধি</h3>
       <p>Find elected representatives for {district?.name}. Choose your known assembly constituency; locality and PIN alone do not confirm jurisdiction.</p>
       <label>Assembly constituency<select value={constituency} onChange={e => setConstituency(e.target.value)}><option value="">Choose your constituency</option>{representatives.map(m => <option key={m.id} value={m.id}>{m.constituency_name}</option>)}</select></label>
       {selectedMla && <article className="office-card"><small>MLA · {selectedMla.constituency_name}</small><h4>{selectedMla.mla_name || "Name not listed"}</h4><p>{selectedMla.contact_info}</p><a href="https://results.eci.gov.in/">Confirm election records</a></article>}
@@ -62,7 +62,7 @@ export function LocalDirectory({
       {district?.slug === "birbhum" && <><label>
         Choose your locality or pilot ward / village
         <select value={id} onChange={(e) => setId(Number(e.target.value))}>
-          <option value={0}>Select a Birbhum locality</option>
+          <option value={0}>Choose subdivision, block, municipality, ward or village</option>
           <optgroup label="Rampurhat representative pilot">
             {pilotAreas.map((a) => (
               <option key={a.id} value={a.id}>{a.title}</option>
