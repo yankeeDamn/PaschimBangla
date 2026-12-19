@@ -42,7 +42,7 @@ const tabs = [
   { name: "Overview", icon: Landmark },
   { name: "Police & Thanas", icon: Shield },
   { name: "MLAs", icon: UsersRound },
-  { name: "What to do & tracker", icon: BookOpenCheck },
+  { name: "Help & tracker", icon: BookOpenCheck },
 ];
 type Result = {
   district: number;
@@ -620,7 +620,7 @@ export function Workspace({
                     setExpanded(true);
                   }}
                 >
-                  Verified Lawyers ({districtLawyers.length})
+                  Private legal help
                 </button>
               </div>
               {!lawyerTab && (
@@ -657,6 +657,7 @@ export function Workspace({
                   />
                 ) : tab === 0 ? (
                   <>
+                    <div className="drawer-content form-stack"><section className="office-card form-stack"><h3>Find your representatives &amp; services</h3><p>Choose a locality where coverage is available, or browse the district’s recorded assembly constituencies. District boundaries and PIN codes alone do not establish your constituency.</p><div className="button-row" style={{flexWrap:"wrap"}}><button className="btn" onClick={()=>{setTab(2);drawer.current?.scrollTo(0,0)}}>MLA directory</button><button className="btn" onClick={()=>{setTab(1);drawer.current?.scrollTo(0,0)}}>Police contacts</button><button className="btn primary" onClick={()=>{setTab(3);drawer.current?.scrollTo(0,0)}}>What should I do?</button></div><a className="text-link" href="https://sansad.in/ls/members">Official Lok Sabha member directory (MPs)</a><a className="text-link" href="https://voters.eci.gov.in/">Confirm your constituency with ECI</a>{district.slug!=="birbhum"&&<p>Ward, village and panchayat representative mappings are not yet verified for this district. Consult the official district website.</p>}<a className="text-link" href="/services">Government offices and public services</a></section></div>
                     {district.slug === "birbhum" && <LocalDirectory key={district.id+"-"+matchTab+"-"+record} data={data} districtId={district.id} initialArea={matchTab === 0 ? record : undefined} />}
                     <Overview data={data} district={district} />
                   </>
