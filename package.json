@@ -13,7 +13,8 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --import tsx src/db/migrate.ts",
-    "db:seed": "node --import tsx src/db/seed.ts"
+    "db:seed": "node --import tsx src/db/seed.ts",
+    "db:import-rampurhat-drafts": "node --import tsx scripts/import-rampurhat-drafts.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

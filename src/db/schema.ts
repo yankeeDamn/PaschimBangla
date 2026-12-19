@@ -457,4 +457,10 @@ export const representatives = pgTable("civic_representatives", {
  checked: date().notNull(),
  status: text().notNull().default("DRAFT"),
  revision: integer().notNull().default(1),
-}, t=>[unique("civic_rep_seat").on(t.localityId,t.role,t.seat),check("civic_rep_status",sql`${t.status} in ('DRAFT','VERIFIED','PUBLISHED')`)]);
+ sourceTitle: text("source_title").notNull().default(""),
+ sourceDated: text("source_dated").notNull().default(""),
+ stalenessNote: text("staleness_note").notNull().default(""),
+ mappingNote: text("mapping_note").notNull().default(""),
+ importBatch: text("import_batch").notNull().default(""),
+ verifiedOn: date("verified_on"),
+}, t=>[unique("civic_rep_seat").on(t.localityId,t.role,t.seat),check("civic_rep_status",sql`${t.status} in ('DRAFT','VERIFIED','PUBLISHED')`),check("civic_rep_verified_date",sql`${t.status} = 'DRAFT' or ${t.verifiedOn} is not null`),index("civic_rep_locality_role").on(t.localityId,t.role)]);

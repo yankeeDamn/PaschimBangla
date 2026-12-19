@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Directory } from "@/lib/directory";
 import { sourceChecked } from "@/data/birbhum-localities";
 import { civicLocalities, deepSourceAccessed, localityChildren, localityPath } from "@/data/birbhum-deep-localities";
+import { isElectoralRole, isPoliceRole, missingRoles, recordsForLocality } from "@/lib/representative-coverage";
 
 export const pilotAreas = [
   {
@@ -106,7 +107,7 @@ export function LocalDirectory({
           <p>Local representative and police jurisdiction mappings are not verified for this entry. Use the district directory and confirm with the relevant office. An office PIN does not establish your jurisdiction.</p>
         </article>
       )}
-      {locality && <section className="office-card form-stack"><h4>Published records for this exact locality</h4>{data.publishedRepresentatives.filter(r=>r.localityId===locality.id).map(r=><article key={r.role+r.seat}><small>{r.role} · {r.seat}</small><h4>{r.name}</h4><p>{r.contact}</p><a href={r.source} rel="noreferrer">Official evidence · {r.checked}</a></article>)}</section>}
+      {locality && <PublishedRecords locality={locality} published={data.publishedRepresentatives}/>}
       {area && (
         <div className="form-stack" aria-live="polite">
           <article>
@@ -172,6 +173,43 @@ export function LocalDirectory({
           </article>
         </div>
       )}</>}
+    </section>
+  );
+}
+
+type Published = Directory["publishedRepresentatives"][number];
+const roleNames: Record<string, string> = { MLA: "MLA", MP: "MP", Councillor: "Ward councillor", Pradhan: "Gram panchayat pradhan", Sabhapati: "Panchayat samiti sabhapati", BDO: "Block development officer", SDO: "Sub-divisional officer", IC: "Police station in-charge" };
+function RecordCard({ record, from }: { record: Published; from?: string }) {
+  return (
+    <article>
+      <small>{roleNames[record.role] ?? record.role} · {record.seat}{from ? " · via " + from : ""}</small>
+      <h4>{record.name}</h4>
+      {record.contact && <p>{record.contact}</p>}
+      <a href={record.source} rel="noreferrer">{record.sourceTitle || "Official evidence"}</a>
+      <p>Source checked {record.checked}{record.verifiedOn ? " · Verified " + record.verifiedOn : ""}{record.sourceDated ? " · Source page dated " + record.sourceDated : ""}</p>
+      {record.mappingNote && <p role="note">{record.mappingNote}</p>}
+      {isPoliceRole(record.role) && <p role="note">Station listing only. Police jurisdiction depends on the exact address; confirm with the station.</p>}
+      {isElectoralRole(record.role) && <p role="note">Constituency membership applies only to the locality this record is published for.</p>}
+    </article>
+  );
+}
+function PublishedRecords({ locality, published }: { locality: (typeof civicLocalities)[number]; published: readonly Published[] }) {
+  const { exact, inherited } = recordsForLocality(locality, published);
+  const missing = missingRoles(locality, published);
+  return (
+    <section className="office-card form-stack" aria-label="Published representative records">
+      <h4>Published records for this exact locality</h4>
+      {exact.map((r) => <RecordCard key={r.role + r.seat} record={r} />)}
+      {!exact.length && <p>No verified record has been published for this exact locality yet.</p>}
+      {inherited.length > 0 && <>
+        <h4>Administrative offices above this area</h4>
+        {inherited.map((r) => <RecordCard key={r.localityId + r.role + r.seat} record={r} from={civicLocalities.find((x) => x.id === r.localityId)?.name} />)}
+      </>}
+      {missing.length > 0 && <div role="note">
+        <h4>Not yet published</h4>
+        <ul>{missing.map((role) => <li key={role}>{roleNames[role] ?? role}: no verified record yet</li>)}</ul>
+        <p>A missing record means it has not been verified here, not that the post is vacant. Confirm with the relevant office.</p>
+      </div>}
     </section>
   );
 }

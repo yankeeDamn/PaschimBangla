@@ -31,7 +31,7 @@ export async function directory(tx?: Tx) {
         await queries[5],
       ] as const)
     : await Promise.all(queries);
-  const publishedRepresentatives = await d.select({localityId:representatives.localityId,role:representatives.role,seat:representatives.seat,name:representatives.name,contact:representatives.contact,source:representatives.source,checked:representatives.checked}).from(representatives).where(eq(representatives.status,"PUBLISHED"));
+  const publishedRepresentatives = await d.select({localityId:representatives.localityId,role:representatives.role,seat:representatives.seat,name:representatives.name,contact:representatives.contact,source:representatives.source,checked:representatives.checked,sourceTitle:representatives.sourceTitle,sourceDated:representatives.sourceDated,verifiedOn:representatives.verifiedOn,mappingNote:representatives.mappingNote}).from(representatives).where(eq(representatives.status,"PUBLISHED"));
   return {
     publishedRepresentatives,
     state: state.at(0) ?? null,

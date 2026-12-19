@@ -96,3 +96,29 @@ Official statewide unit index: https://www.wbpolice.gov.in/wbp/Common/WBP_Viewun
 
 ## E.1d.4 Basirhat and Bongaon
 19 entries checked against https://basirhatpolice.wb.gov.in/PoliceStations (updated 17 September 2026) and https://bongaonpolice.wb.gov.in/PoliceStations (updated 22 January 2025) on 17 December 2026. Traffic and administrative offices excluded. Prefer listed landlines, avoid shared mobile for women and cyber stations. Current operation not verified. Remaining commissionerates and southern units pending.
+
+## N.4.9C.3 — Rampurhat representative mapping (drafts)
+
+Migration `0007_representative_evidence` is additive: it adds source title, source-page date, staleness note, mapping note, import batch and verification date to `civic_representatives`, plus a locality/role index. A check constraint requires a verification date on every verified or published record; it is `NOT VALID`, so records verified before this migration are not rejected. Publishing such a record stamps the date of the admin's confirmation.
+
+**Imported as drafts only (45 records, batch `n49c3-rampurhat-2026-12`).** Nothing is verified or published. Run in an approved environment after migrating: `npm run db:import-rampurhat-drafts` (dry run) then `npm run db:import-rampurhat-drafts -- --apply`. The import skips any locality/role that already has a record, so admin edits are never overwritten, and it can be re-run safely. No live database was changed by this PR.
+
+| Records | Source (retrieved 19–20 Dec 2026) |
+| --- | --- |
+| 18 councillors, wards 1–18 | [Rampurhat Municipality councillors list](https://rampurhatmunicipality.in/councilors.html) (no date on page) |
+| 17 gram panchayat pradhans (Rampurhat-I 9, Rampurhat-II 8) | Birbhum DPRDO GP profiles, IDs 108880–108897 from the [GP register](https://birbhumdprdo.in/reportps) |
+| 4 sabhapatis, 2 BDOs | DPRDO block profiles: [Rampurhat-I](https://birbhumdprdo.in/blkprofile?a_id=2253), [Rampurhat-II](https://birbhumdprdo.in/blkprofile?a_id=2254), [Mayureswar-I](https://birbhumdprdo.in/blkprofile?a_id=2255), [Murarai-II](https://birbhumdprdo.in/blkprofile?a_id=2250) |
+| SDO Rampurhat | District [Who's Who](https://birbhum.gov.in/whos-who/), carried forward from Phase D.4 (14 Dec 2026); the page could not be re-read in this phase |
+| MLA, AC 291 Rampurhat | [ECI May 2026 result](https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S25291.htm) |
+| MP, Birbhum | [Digital Sansad profile](https://sansad.in/ls/members/biography/4506) |
+| Rampurhat PS in-charge | [Birbhum Police station page](https://birbhumpolice.wb.gov.in/ps-detail/14) |
+
+**Known gaps, shown as missing in the coverage report (not guessed):**
+- The DPRDO profiles for Nalhati-I and II, Mayureswar-I and II and Murarai-I and II gram panchayats (47 of the 65 GPs in the Rampurhat subdivision) were not read in this phase. Kaluha GP lists no pradhan.
+- BDOs for six blocks and sabhapatis for four blocks. The Nalhati-II and Mayureswar-II profiles are blank; the Nalhati-I and Murarai-I profiles were not read (fetch rate limit).
+- Other police stations, SDPO and SP records.
+- **No electoral boundary is mapped to any ward, GP or village.** No official delimitation order or polling-station annexure could be read here. The MLA and MP drafts are attached to Rampurhat Municipality only as the reviewer's starting point, with a mapping note saying so. They must be confirmed against the Delimitation Order 2008 or the ECI/CEO West Bengal polling-station list before verifying. A PIN code is never used.
+
+**Staleness.** The DPRDO profile pages carry no as-of date and their latest dated items are mostly from 2021–2022, before the July 2023 panchayat elections. Every pradhan, sabhapati and BDO draft carries a staleness note and cannot be verified without ticking that the note was resolved. Published contact numbers are copied as shown on the official pages; reviewers should decide whether to publish personal mobile numbers.
+
+**Public display.** "Who represents my area?" shows published records for the exact locality, plus administrative offices (SDO, BDO, sabhapati) inherited down the official hierarchy. MLA, MP and police records never inherit. Atlas search results show how many expected records are published. The Super Admin page shows the coverage report and the list of missing seats.
