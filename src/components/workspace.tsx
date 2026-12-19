@@ -657,7 +657,7 @@ export function Workspace({
                   />
                 ) : tab === 0 ? (
                   <>
-                    {district.slug === "birbhum" && <LocalDirectory key={district.id+"-"+matchTab+"-"+record} data={data} districtId={district.id} initialArea={matchTab === 0 ? record : undefined} />}
+                    {<LocalDirectory key={district.id+"-"+matchTab+"-"+record} data={data} districtId={district.id} initialArea={matchTab === 0 ? record : undefined} />}
                     <Overview data={data} district={district} />
                   </>
                 ) : tab === 1 ? (
