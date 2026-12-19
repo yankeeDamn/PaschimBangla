@@ -35,6 +35,8 @@ export function LocalDirectory({
 }) {
   const district = data.districts.find(d => d.id === districtId);
   const [constituency, setConstituency] = useState("");
+  const [query,setQuery]=useState("");
+  const matches=(value:string)=>value.toLowerCase().includes(query.trim().toLowerCase());
   const [id, setId] = useState(initialArea ?? 0);
   const area = pilotAreas.find((a) => a.id === id);
   const locality = civicLocalities.find((entry) => entry.id === id);
@@ -59,18 +61,18 @@ export function LocalDirectory({
       {!representatives.length && <p>Assembly records are not yet available for this district.</p>}
       <div className="office-card"><h4>Find other representatives</h4><p>MP, councillor and panchayat pradhan mappings are not available for every locality. Confirm your constituency and local body with official directories.</p><a className="text-link" href="https://sansad.in/ls/members">Lok Sabha members</a><a className="text-link" href="https://sec.wb.gov.in/">State Election Commission</a>{district?.official_portal_url && <a className="text-link" href={district.official_portal_url}>District official directory</a>}</div>
       {district?.slug !== "birbhum" && <a className="text-link" href="/services">Find government offices and public services</a>}
-      {district?.slug === "birbhum" && <><label>
+      {district?.slug === "birbhum" && <><label>Search recorded locality or office PIN<input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label><p>Office PIN does not establish electoral jurisdiction.</p><a href="https://birbhum.gov.in/divisions/district-administration/">Official district administration directory</a><label>
         Choose your locality or pilot ward / village
         <select value={id} onChange={(e) => setId(Number(e.target.value))}>
           <option value={0}>Choose subdivision, block, municipality, ward or village</option>
           <optgroup label="Rampurhat representative pilot">
-            {pilotAreas.map((a) => (
+            {pilotAreas.filter(a=>a.id===id||matches(a.title)).map((a) => (
               <option key={a.id} value={a.id}>{a.title}</option>
             ))}
           </optgroup>
           {(["Subdivision", "Development block", "Municipality", "Gram panchayat", "Municipal ward", "Village"] as const).map((kind) => (
             <optgroup key={kind} label={kind}>
-              {civicLocalities.filter((entry) => entry.kind === kind).map((entry) => (
+              {civicLocalities.filter((entry) => entry.kind === kind && (entry.id===id||matches(localityPath(entry).map(part=>part.name).join(" / "))||("pin" in entry && !!entry.pin && matches(String(entry.pin))))).map((entry) => (
                 <option key={entry.id} value={entry.id}>{localityPath(entry).map((part) => part.name).join(" / ")}</option>
               ))}
             </optgroup>
@@ -104,6 +106,7 @@ export function LocalDirectory({
           <p>Local representative and police jurisdiction mappings are not verified for this entry. Use the district directory and confirm with the relevant office. An office PIN does not establish your jurisdiction.</p>
         </article>
       )}
+      {locality && <section className="office-card form-stack"><h4>Published records for this exact locality</h4>{data.publishedRepresentatives.filter(r=>r.localityId===locality.id).map(r=><article key={r.role+r.seat}><small>{r.role} · {r.seat}</small><h4>{r.name}</h4><p>{r.contact}</p><a href={r.source} rel="noreferrer">Official evidence · {r.checked}</a></article>)}</section>}
       {area && (
         <div className="form-stack" aria-live="polite">
           <article>
