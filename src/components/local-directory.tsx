@@ -94,6 +94,7 @@ export function LocalDirectory({
           <p>Local representative and police jurisdiction mappings are not verified for this entry. Use the district directory and confirm with the relevant office. An office PIN does not establish your jurisdiction.</p>
         </article>
       )}
+      {locality && <section className="office-card form-stack"><h4>Published representative records for this exact locality</h4>{(data.publishedRepresentatives??[]).filter(r=>r.localityId===locality.id).map(r=><article key={r.role+r.seat}><small>{r.role} · {r.seat}</small><h4>{r.name}</h4><p>{r.contact}</p><a href={r.source} rel="noreferrer">Official evidence · {r.checked}</a></article>)}{!(data.publishedRepresentatives??[]).some(r=>r.localityId===locality.id)&&<p>No newly published records for this locality.</p>}</section>}
       {area && (
         <div className="form-stack" aria-live="polite">
           <article>
