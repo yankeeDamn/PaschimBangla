@@ -1,3 +1,4 @@
+import { parliamentaryRepresentatives } from "@/data/parliamentary-representatives";
 import { expansionUnits, policePortals, statePoliceIndex } from "@/data/statewide-police";
 import { useState } from "react";
 import { policeContact, matchesPoliceStation, policeDirectorySource, policeSourceDate, policeSourceAccessed } from "@/data/birbhum-police";
@@ -197,6 +198,7 @@ export function Assembly({
         </article>
       ))}
       {!list.length && <Empty>No assembly records have been added for {district.name}.</Empty>}
+      <details className="office-card"><summary>MP directory · West Bengal (partial coverage)</summary><p>Choose your parliamentary constituency independently. These records are statewide, not mapped to the selected district or locality. Confirm current membership with Digital Sansad.</p>{parliamentaryRepresentatives.map(m=><article key={m.constituency} className="office-card"><h4>{m.constituency}</h4><p>{m.name}</p><small>Profile checked {m.checked}</small><OfficialLink href={m.source}>Official parliamentary profile</OfficialLink></article>)}<OfficialLink href="https://sansad.in/ls/members">Full official member directory</OfficialLink></details>
     </div>
   );
 }
