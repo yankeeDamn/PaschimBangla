@@ -39,6 +39,7 @@ const station = {
   longitude: null,
 };
 const dir: Directory = {
+  publishedRepresentatives: [],
   districts: [district],
   jurisdictions: [unit],
   stations: [station],
