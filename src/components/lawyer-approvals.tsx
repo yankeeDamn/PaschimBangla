@@ -10,6 +10,8 @@ export function LawyerApprovals() {
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
+  const [filter,setFilter]=useState("ALL");
+  const [query,setQuery]=useState("");
   const reload = useCallback(async () => {
     try {
       setData(await request<Approvals>("/api/admin/lawyers"));
@@ -32,7 +34,7 @@ export function LawyerApprovals() {
         applicationId: id,
         listingId: listing === "new" ? null : listing,
       });
-      setNotice("Advocate verified. The listing is available in the district atlas.");
+      setNotice("Advocate verified. The private profile is available to the authorised account.");
       await reload();
     } catch (err) {
       setError(message(err));
@@ -42,6 +44,14 @@ export function LawyerApprovals() {
   }
   return (
     <div className="form-stack">
+      <section className="legal-box form-stack" aria-label="Advocate directory">
+        <h2>Advocate Management · আইনজীবী পরিচালনা</h2>
+        <p>Private administrator directory. Public discovery remains disabled.</p>
+        <div className="button-row" style={{flexWrap:"wrap"}}>{["ALL","PENDING","VERIFIED","UNLINKED"].map(v=><button type="button" key={v} className={"btn"+(filter===v?" primary":"")} aria-pressed={filter===v} onClick={()=>setFilter(v)}>{v==="ALL"?"All advocates":v==="UNLINKED"?"Unlinked profiles":v==="PENDING"?"Pending":"Verified"} ({data?.directory.filter(a=>v==="ALL"||(v==="UNLINKED"?a.status==="VERIFIED"&&!a.userId:a.status===v)).length??0})</button>)}</div>
+        <label>Search advocates<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name, district or Bar Council ID"/></label>
+        {data?.directory.filter(a=>(filter==="ALL"||(filter==="UNLINKED"?a.status==="VERIFIED"&&!a.userId:a.status===filter))&&[a.fullName,a.district,a.barCouncilId].some(v=>String(v??"").toLowerCase().includes(query.trim().toLowerCase()))).map(a=><details key={a.id} className="office-card"><summary><strong>{a.fullName}</strong> · {a.district} · {a.status} · {a.userId?"Account linked":"Account unlinked"}</summary><dl className="review-facts"><dt>Bar Council ID</dt><dd>{a.barCouncilId||"Not recorded"}</dd><dt>Bar association</dt><dd>{a.barAssociation||"Not recorded"}</dd><dt>Court</dt><dd>{a.courtJurisdiction||"Not recorded"}</dd><dt>Chamber</dt><dd>{a.chamberAddress||"Not recorded"}</dd><dt>Practice areas</dt><dd>{a.practiceAreas.join(" · ")||"Not recorded"}</dd></dl>{!a.userId&&a.status==="VERIFIED"&&<p>To link this profile, the advocate must register using their own identity. Review the matching application below after verifying enrolment.</p>}</details>)}
+        {data&& !data.directory.some(a=>(filter==="ALL"||(filter==="UNLINKED"?a.status==="VERIFIED"&&!a.userId:a.status===filter))&&[a.fullName,a.district,a.barCouncilId].some(v=>String(v??"").toLowerCase().includes(query.trim().toLowerCase())))&&<Empty>No matching advocates.</Empty>}
+      </section>
       <div className="row-between">
         <h2>Pending applications{data ? " (" + data.pending.length + ")" : ""}</h2>
         <button
