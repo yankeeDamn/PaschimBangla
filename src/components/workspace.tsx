@@ -309,7 +309,7 @@ export function Workspace({
       <a className="help-link" href="/services">
         Government offices &amp; public services · সরকারি পরিষেবা
       </a>
-      <div className="workspace-top">
+      <nav className="bt-workspace-shortcuts" aria-label="Citizen services"><button type="button" onClick={()=>setAll(false)}>District Atlas</button><button type="button" onClick={()=>showAll()}>My trackers · {items.length}</button><a href="/documents">Digital Documents</a><a href="/services">Public services</a><a href="/help">Emergency help</a></nav><div className="workspace-top">
         <div>
           <span className="eyebrow">
             <span className="small-line" /> Citizen workspace
@@ -353,7 +353,7 @@ export function Workspace({
               : ""}
         </span>
       </section>
-      <section aria-label="Atlas controls" style={{display:"flex",flexWrap:"wrap",gap:12,padding:"12px 20px",alignItems:"center"}}>
+      <section aria-label="Atlas controls" className="bt-atlas-controls">
         <div role="group" aria-label="Atlas view">
           <button className="btn" aria-pressed={atlasView==="map"} onClick={()=>setAtlasView("map")}>Map</button>
           <button className="btn" aria-pressed={atlasView==="list"} onClick={()=>setAtlasView("list")}>District list</button>

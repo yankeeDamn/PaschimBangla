@@ -8,7 +8,7 @@ export default async function Documents() {
   const user = await currentUser();
   const items = user?.role === "CUSTOMER" ? await myTrackers(user.id) : [];
   return (
-    <main className="help-page form-stack">
+    <main className="help-page form-stack bt-workspace-page">
       <Link href={user?.role === "SUPER_ADMIN" ? "/admin" : user ? "/dashboard" : "/"}>BanglaTrack</Link>
       <h1>Digital Document Centre · <span lang="bn">নাগরিক নথি পরিষেবা</span></h1>
       <p>Prepare documents in English, Bengali or both. These are self-help drafts, not legal advice or official filings. Enter your own Bengali text; automatic translation is not provided.</p>
