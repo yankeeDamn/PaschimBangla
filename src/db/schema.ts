@@ -464,3 +464,23 @@ export const representatives = pgTable("civic_representatives", {
  importBatch: text("import_batch").notNull().default(""),
  verifiedOn: date("verified_on"),
 }, t=>[unique("civic_rep_seat").on(t.localityId,t.role,t.seat),check("civic_rep_status",sql`${t.status} in ('DRAFT','VERIFIED','PUBLISHED')`),check("civic_rep_verified_date",sql`${t.status} = 'DRAFT' or ${t.verifiedOn} is not null`),index("civic_rep_locality_role").on(t.localityId,t.role)]);
+
+export const localityJurisdictions = pgTable("locality_jurisdictions", {
+ id: serial().primaryKey(),
+ localityId: integer("locality_id").notNull(),
+ kind: text().notNull(),
+ authorityId: text("authority_id").notNull(),
+ authorityName: text("authority_name").notNull(),
+ source: text().notNull(),
+ checked: date().notNull(),
+ evidence: text().notNull(),
+ status: text().notNull().default("DRAFT"),
+ verifiedOn: date("verified_on"),
+ revision: integer().notNull().default(1),
+}, t=>[
+ unique("locality_jurisdiction_identity").on(t.localityId,t.kind,t.authorityId),
+ check("locality_jurisdiction_kind",sql`${t.kind} in ('ASSEMBLY','PARLIAMENT','POLICE')`),
+ check("locality_jurisdiction_status",sql`${t.status} in ('DRAFT','VERIFIED','PUBLISHED')`),
+ check("locality_jurisdiction_verified",sql`(${t.status} = 'DRAFT' and ${t.verifiedOn} is null) or (${t.status} <> 'DRAFT' and ${t.verifiedOn} is not null)`),
+ uniqueIndex("locality_jurisdiction_one_published").on(t.localityId,t.kind).where(sql`${t.status} = 'PUBLISHED'`),
+]);
