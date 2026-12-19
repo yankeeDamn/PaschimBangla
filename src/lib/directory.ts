@@ -2,6 +2,7 @@ import { asc, desc, eq } from "drizzle-orm";
 import { db, type Tx } from "@/db";
 import {
   districts,
+  representatives,
   guides,
   jurisdictions,
   mlas,
@@ -30,7 +31,9 @@ export async function directory(tx?: Tx) {
         await queries[5],
       ] as const)
     : await Promise.all(queries);
+  const publishedRepresentatives = await d.select({localityId:representatives.localityId,role:representatives.role,seat:representatives.seat,name:representatives.name,contact:representatives.contact,source:representatives.source,checked:representatives.checked}).from(representatives).where(eq(representatives.status,"PUBLISHED"));
   return {
+    publishedRepresentatives,
     state: state.at(0) ?? null,
     districts: districtRows,
     jurisdictions: jurisdictionRows,
