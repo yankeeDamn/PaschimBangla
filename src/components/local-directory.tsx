@@ -33,6 +33,8 @@ export function LocalDirectory({
   districtId: number;
   initialArea?: number;
 }) {
+  const [query,setQuery]=useState("");
+  const matches=(value:string)=>value.toLowerCase().includes(query.trim().toLowerCase());
   const [id, setId] = useState(initialArea ?? 0);
   const area = pilotAreas.find((a) => a.id === id);
   const locality = civicLocalities.find((entry) => entry.id === id);
@@ -48,19 +50,22 @@ export function LocalDirectory({
       className="drawer-content form-stack"
       aria-label="Local representatives"
     >
-      <h3>Who represents my area?</h3>
+      <h3>Who represents my area? · আমার এলাকার প্রতিনিধি</h3>
+      <label>Search recorded locality or office PIN<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Village, ward, block or municipality"/></label>
+      <p>PIN matches identify recorded offices only, not electoral jurisdictions.</p>
+      <details className="office-card"><summary>District administration — official directory snapshot</summary>{[["District Magistrate","Dhaval Jain"],["ADM (Land Revenue)","Shubham Aggarwal"],["ADM (General)","Kaushik Chattopadhyay"],["ADM (Zilla Parishad)","Prasenjit Ghosh"],["ADM (Development)","Bulbul Bakchi"],["SDO Rampurhat","Rathod Ashwin Babusingh"],["SDO Sadar","Debdulal Biswas"],["SDO Bolpur","Nirmita Saha"]].map(([role,name])=><p key={role}><strong>{role}</strong> · {name}</p>)}<a href="https://birbhum.gov.in/divisions/district-administration/">Official directory</a> · Accessed 19 Dec 2026. Confirm before relying on officeholder details.</details>
       <label>
         Choose your locality or pilot ward / village
         <select value={id} onChange={(e) => setId(Number(e.target.value))}>
           <option value={0}>Select a Birbhum locality</option>
           <optgroup label="Rampurhat representative pilot">
-            {pilotAreas.map((a) => (
+            {pilotAreas.filter(a=>matches(a.title)).map((a) => (
               <option key={a.id} value={a.id}>{a.title}</option>
             ))}
           </optgroup>
           {(["Subdivision", "Development block", "Municipality", "Gram panchayat", "Municipal ward", "Village"] as const).map((kind) => (
             <optgroup key={kind} label={kind}>
-              {civicLocalities.filter((entry) => entry.kind === kind).map((entry) => (
+              {civicLocalities.filter((entry) => entry.kind === kind && (matches(localityPath(entry).map(part=>part.name).join(" / ")) || ("pin" in entry && !!entry.pin && matches(String(entry.pin))))).map((entry) => (
                 <option key={entry.id} value={entry.id}>{localityPath(entry).map((part) => part.name).join(" / ")}</option>
               ))}
             </optgroup>
