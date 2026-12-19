@@ -42,7 +42,7 @@ const tabs = [
   { name: "Overview", icon: Landmark },
   { name: "Police & Thanas", icon: Shield },
   { name: "MLAs", icon: UsersRound },
-  { name: "What to do & tracker", icon: BookOpenCheck },
+  { name: "Help & tracker", icon: BookOpenCheck },
 ];
 type Result = {
   district: number;
@@ -533,7 +533,7 @@ export function Workspace({
                   <div className="drawer-content">
                     {!items.length && (
                       <Empty>
-                        Your first tracker starts in a district’s “What to do & tracker” tab.
+                        Your first tracker starts in a district’s “Help & tracker” tab.
                       </Empty>
                     )}
                     {[...items]
@@ -620,7 +620,7 @@ export function Workspace({
                     setExpanded(true);
                   }}
                 >
-                  Verified Lawyers ({districtLawyers.length})
+                  Private legal help
                 </button>
               </div>
               {!lawyerTab && (
@@ -657,6 +657,7 @@ export function Workspace({
                   />
                 ) : tab === 0 ? (
                   <>
+                    <section className="drawer-content"><div className="office-card form-stack"><h3>Find representatives &amp; services</h3><div className="button-row"><button className="btn" onClick={()=>setTab(2)}>MLA directory</button><button className="btn" onClick={()=>setTab(1)}>Police contacts</button><button className="btn" onClick={()=>setTab(3)}>What should I do?</button></div><a href="https://voters.eci.gov.in/">Confirm your constituency with ECI</a></div></section>
                     {<LocalDirectory key={district.id+"-"+matchTab+"-"+record} data={data} districtId={district.id} initialArea={matchTab === 0 ? record : undefined} />}
                     <Overview data={data} district={district} />
                   </>
