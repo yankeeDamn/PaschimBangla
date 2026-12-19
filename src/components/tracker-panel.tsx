@@ -207,63 +207,6 @@ export function TrackerPanel({
   }
   return (
     <div className="drawer-content trackers-panel">
-      <div className="section-head">
-        <ClipboardList size={17} />
-        <h3>My district trackers</h3>
-        <span className="count">{items.length}</span>
-      </div>
-      {filterName && (
-        <p className="row-between">
-          {filterName} Police Station{" "}
-          <button className="text-link" onClick={clearFilter}>
-            Show entire district
-          </button>
-        </p>
-      )}
-      {items.map((t) => (
-        <article key={t.id} className="tracker-card">
-          <div className="row-between">
-            <strong>{t.title}</strong>
-            <TrackerBadge item={t} />
-          </div>
-          <p>
-            {t.reference_number}
-            {t.police_station_id
-              ? " · " +
-                (data.stations.find((s) => s.id === t.police_station_id)?.station_name || "Station")
-              : ""}
-          </p>
-          {t.next_followup_date && (
-            <small className="follow-date">
-              <CalendarClock size={13} /> Follow up {t.next_followup_date}
-            </small>
-          )}
-          <div className="row-between">
-            <button type="button" className="text-link" onClick={() => open(t)}>
-              Edit record <ListChecks size={14} />
-            </button>
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label={"Delete " + t.title}
-              onClick={() => setConfirm(t.id)}
-            >
-              <Trash2 size={14} />
-            </button>
-          </div>
-          <a className="text-link" href={"/drafts/tracker/" + t.id}>Prepare RTI / escalation draft</a>
-          {confirm === t.id && (
-            <div className="confirm">
-              <span>Delete this personal record?</span>
-              <button disabled={busy} onClick={() => discard(t)}>
-                Delete
-              </button>
-              <button onClick={() => setConfirm(null)}>Cancel</button>
-            </div>
-          )}
-        </article>
-      ))}
-      {!items.length && <Empty>Your saved references for {district.name} will appear here.</Empty>}
       {notice && (
         <p role="status" className="success">
           <Check size={14} />
@@ -277,8 +220,9 @@ export function TrackerPanel({
       )}
       <div className="section-head">
         <BookOpenCheck size={17} />
-        <h3>{edit ? "Edit tracker" : "What to do"}</h3>
+        <h3>{edit ? "Edit tracker" : "What to do · কী করবেন"}</h3>
       </div>
+      <div className="office-card"><p>Choose your issue to see the available guidance, documents and official links. Save a personal tracker after filing with the relevant authority. BanglaTrack does not file complaints or provide legal advice.</p><a className="text-link" href="/help">Emergency help</a> · <a className="text-link" href="/services">Government services</a></div>
       <label>
         Issue type
         <select
@@ -405,6 +349,63 @@ export function TrackerPanel({
           </div>
         </form>
       )}
+      <div className="section-head">
+        <ClipboardList size={17} />
+        <h3>My district trackers</h3>
+        <span className="count">{items.length}</span>
+      </div>
+      {filterName && (
+        <p className="row-between">
+          {filterName} Police Station{" "}
+          <button className="text-link" onClick={clearFilter}>
+            Show entire district
+          </button>
+        </p>
+      )}
+      {items.map((t) => (
+        <article key={t.id} className="tracker-card">
+          <div className="row-between">
+            <strong>{t.title}</strong>
+            <TrackerBadge item={t} />
+          </div>
+          <p>
+            {t.reference_number}
+            {t.police_station_id
+              ? " · " +
+                (data.stations.find((s) => s.id === t.police_station_id)?.station_name || "Station")
+              : ""}
+          </p>
+          {t.next_followup_date && (
+            <small className="follow-date">
+              <CalendarClock size={13} /> Follow up {t.next_followup_date}
+            </small>
+          )}
+          <div className="row-between">
+            <button type="button" className="text-link" onClick={() => open(t)}>
+              Edit record <ListChecks size={14} />
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label={"Delete " + t.title}
+              onClick={() => setConfirm(t.id)}
+            >
+              <Trash2 size={14} />
+            </button>
+          </div>
+          <a className="text-link" href={"/drafts/tracker/" + t.id}>Prepare RTI / escalation draft</a>
+          {confirm === t.id && (
+            <div className="confirm">
+              <span>Delete this personal record?</span>
+              <button disabled={busy} onClick={() => discard(t)}>
+                Delete
+              </button>
+              <button onClick={() => setConfirm(null)}>Cancel</button>
+            </div>
+          )}
+        </article>
+      ))}
+      {!items.length && <Empty>Your saved references for {district.name} will appear here.</Empty>}
     </div>
   );
 }

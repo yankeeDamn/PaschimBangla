@@ -33,6 +33,8 @@ export function LocalDirectory({
   districtId: number;
   initialArea?: number;
 }) {
+  const district = data.districts.find(d => d.id === districtId);
+  const [constituency, setConstituency] = useState("");
   const [id, setId] = useState(initialArea ?? 0);
   const area = pilotAreas.find((a) => a.id === id);
   const locality = civicLocalities.find((entry) => entry.id === id);
@@ -43,13 +45,21 @@ export function LocalDirectory({
   const station = data.stations.find(
     (s) => s.district_id === districtId && s.station_name === "Rampurhat",
   );
+  const representatives = data.mlas.filter(m => m.district_id === districtId);
+  const selectedMla = representatives.find(m => String(m.id) === constituency);
   return (
     <section
       className="drawer-content form-stack"
       aria-label="Local representatives"
     >
       <h3>Who represents my area?</h3>
-      <label>
+      <p>Find elected representatives for {district?.name}. Choose your known assembly constituency; locality and PIN alone do not confirm jurisdiction.</p>
+      <label>Assembly constituency<select value={constituency} onChange={e => setConstituency(e.target.value)}><option value="">Choose your constituency</option>{representatives.map(m => <option key={m.id} value={m.id}>{m.constituency_name}</option>)}</select></label>
+      {selectedMla && <article className="office-card"><small>MLA · {selectedMla.constituency_name}</small><h4>{selectedMla.mla_name || "Name not listed"}</h4><p>{selectedMla.contact_info}</p><a href="https://results.eci.gov.in/">Confirm election records</a></article>}
+      {!representatives.length && <p>Assembly records are not yet available for this district.</p>}
+      <div className="office-card"><h4>Find other representatives</h4><p>MP, councillor and panchayat pradhan mappings are not available for every locality. Confirm your constituency and local body with official directories.</p><a className="text-link" href="https://sansad.in/ls/members">Lok Sabha members</a><a className="text-link" href="https://sec.wb.gov.in/">State Election Commission</a>{district?.official_portal_url && <a className="text-link" href={district.official_portal_url}>District official directory</a>}</div>
+      {district?.slug !== "birbhum" && <a className="text-link" href="/services">Find government offices and public services</a>}
+      {district?.slug === "birbhum" && <><label>
         Choose your locality or pilot ward / village
         <select value={id} onChange={(e) => setId(Number(e.target.value))}>
           <option value={0}>Select a Birbhum locality</option>
@@ -158,7 +168,7 @@ export function LocalDirectory({
             </a>
           </article>
         </div>
-      )}
+      )}</>}
     </section>
   );
 }
