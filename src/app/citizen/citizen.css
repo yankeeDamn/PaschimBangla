@@ -1,0 +1,58 @@
+/* Citizen app. Every rule is scoped to .citizen so other pages are unaffected. */
+.citizen{--bg:#eef4f1;--card:#fff;--ink:#10251e;--mute:#53695f;--line:#d5e2dc;--pine:#0f4a3a;--on:#f4fbf8;--gold:#f6b21b;--red:#c62f2f;--soft:#e0eee8;--disp:"Anek Bangla Variable",system-ui,sans-serif;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Hind Siliguri",system-ui,sans-serif}
+.citizen.big{font-size:19px}
+@media (prefers-color-scheme:dark){.citizen{--bg:#0b1713;--card:#132420;--ink:#e8f3ee;--mute:#9db5ab;--line:#264139;--pine:#155c48;--soft:#1b332c;--red:#d94444;color-scheme:dark}}
+.citizen :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.citizen h1,.citizen h2,.citizen h3{font-family:var(--disp);line-height:1.2}
+.citizen ul{list-style:disc;padding-left:1.2em}
+.citizen .list{display:grid;gap:10px}
+.citizen .chips{display:flex;gap:8px;flex-wrap:wrap}
+.citizen .center{text-align:center}
+@media (prefers-reduced-motion:reduce){.citizen *{animation:none!important;transition:none!important}}
+.citizen .app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 16px calc(104px + env(safe-area-inset-bottom));overflow-x:clip}
+.citizen .top{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+.citizen .logo{font:800 1.35em var(--disp);margin-right:auto}.citizen .logo b{color:var(--pine);filter:brightness(1.25)}
+.citizen .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:40px;padding:4px 14px;font-weight:600}
+.citizen .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.citizen .screen{display:grid;gap:16px;animation:cz-in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes cz-in{from{transform:translateX(24px);opacity:.3}}
+.citizen .screen>*{animation:cz-up .45s backwards}.citizen .screen>:nth-child(2){animation-delay:.06s}.citizen .screen>:nth-child(3){animation-delay:.12s}.citizen .screen>:nth-child(4){animation-delay:.18s}.citizen .screen>:nth-child(5){animation-delay:.24s}
+@keyframes cz-up{from{transform:translateY(14px);opacity:.2}}
+.citizen .hero{position:relative;overflow:hidden;background:var(--pine);color:var(--on);border-radius:26px;padding:22px}
+.citizen .hero h1{font-size:1.9em;max-width:12ch}.citizen .hero p{opacity:.85;margin-top:6px;max-width:28ch}
+.citizen .alpona{position:absolute;right:-70px;top:-50px;width:230px;height:230px;opacity:.28;animation:cz-spin 60s linear infinite;pointer-events:none}
+@keyframes cz-spin{to{transform:rotate(360deg)}}
+.citizen .hero select{margin-top:14px;background:#fff;color:#10251e;border:0;border-radius:12px;min-height:44px;padding:0 10px;max-width:100%;position:relative}
+.citizen .sos{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:20px;background:var(--red);color:#fff;padding:14px 16px;text-align:left}
+.citizen .dot{width:46px;height:46px;border-radius:50%;background:#fff;color:#c62f2f;display:grid;place-items:center;font:800 .95em var(--disp);flex:none;animation:cz-pulse 1.8s infinite}
+@keyframes cz-pulse{0%{box-shadow:0 0 0 0 #fff9}70%,100%{box-shadow:0 0 0 14px #fff0}}
+.citizen .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.citizen .tile{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px;min-height:118px;transition:transform .15s}
+.citizen .tile:active,.citizen .row:active,.citizen .btn:active,.citizen .sos:active{transform:scale(.97)}.citizen .tile:hover{transform:translateY(-3px)}
+.citizen .tile svg{width:30px;height:30px;color:var(--pine);filter:brightness(1.2);display:block;margin-bottom:10px}
+.citizen .tile strong{display:block;font:700 1.1em/1.25 var(--disp)}
+.citizen .tile:first-child{background:var(--gold);border-color:var(--gold);color:#231900}.citizen .tile:first-child svg{color:#231900;filter:none}
+.citizen .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.citizen .row{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left;text-decoration:none;transition:transform .15s}
+.citizen .row b{display:block;font-family:var(--disp);font-size:1.05em}.citizen .muted{color:var(--mute);font-size:.9em}
+.citizen .tag{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;font-size:.8em;font-weight:600;white-space:nowrap}
+.citizen .tag.warn{background:var(--gold);color:#231900}.citizen .tag.ok{background:var(--pine);color:var(--on)}
+.citizen .field{display:grid;gap:4px;font-weight:600}
+.citizen .field input,.citizen .field select,.citizen .field textarea,.citizen .search{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:10px 12px}
+.citizen .btn{border:0;border-radius:14px;min-height:50px;padding:10px 18px;background:var(--pine);color:var(--on);font-weight:600;transition:transform .15s;text-align:center;text-decoration:none;display:inline-block}
+.citizen .btn.alt{background:var(--soft);color:var(--ink)}
+.citizen .pair{display:flex;gap:10px}.citizen .pair>*{flex:1}
+.citizen .bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden}.citizen .bar i{display:block;height:100%;background:var(--gold);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.citizen .step{display:flex;gap:12px;align-items:flex-start}.citizen .step input{width:24px;height:24px;accent-color:var(--pine);flex:none;margin-top:2px}
+.citizen .done{justify-self:center;width:96px;height:96px}.citizen .done path,.citizen .done circle{fill:none;stroke:var(--pine);stroke-width:6;stroke-linecap:round;stroke-dasharray:300;animation:cz-draw 1s ease forwards}
+@keyframes cz-draw{from{stroke-dashoffset:300}}
+.citizen nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.citizen nav button{background:none;border:0;display:grid;justify-items:center;gap:2px;font-size:.75em;font-weight:600;color:var(--mute);min-height:54px;position:relative;z-index:1;padding:4px 0}
+.citizen nav svg{width:24px;height:24px}.citizen nav button[aria-current=page]{color:var(--ink)}
+.citizen nav .ind{position:absolute;top:0;left:4px;width:calc((100% - 8px)/5);height:4px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.citizen nav .ind::after{content:"";display:block;margin:auto;width:32px;height:4px;border-radius:0 0 6px 6px;background:var(--gold)}
+.citizen dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(480px,100%);max-height:88vh;margin:auto auto 0;border-radius:24px 24px 0 0}
+.citizen dialog[open]{animation:cz-sheet .35s cubic-bezier(.2,.8,.2,1)}.citizen @keyframes sheet{from{transform:translateY(100%)}}
+.citizen dialog::backdrop{background:#0009}.citizen dialog>div{padding:18px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.citizen .num{font:800 1.5em var(--disp);color:var(--red);white-space:nowrap}
+.citizen .foot{text-align:center;color:var(--mute);font-size:.8em}
