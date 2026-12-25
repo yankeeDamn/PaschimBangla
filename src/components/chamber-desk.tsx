@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import type { ChamberData } from "@/lib/chamber";
 import { indiaToday } from "@/lib/model";
 import { request, message } from "@/lib/client";
+import { ChamberTasks } from "@/components/chamber-tasks";
 export function ChamberDesk({ data }: { data: ChamberData }) {
   const router = useRouter(),
     [client, setClient] = useState(""),
@@ -62,11 +63,18 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
   return (
     <main className="help-page form-stack bt-workspace-page">
       <a href="/lawyers/dashboard">Advocate dashboard</a>
-      <h1>Private chamber</h1><div className="bt-workspace-shortcuts"><a href="#chamber-hearings">Hearing diary</a><a href="#chamber-clients">Client intake</a><a href="#chamber-cases">Cases</a></div>
+      <h1>Chamber OS · Private chamber</h1>
+      <div className="bt-workspace-shortcuts">
+        <a href="#chamber-tasks">Daily tasks</a>
+        <a href="#chamber-hearings">Hearing diary</a>
+        <a href="#chamber-clients">Client intake</a>
+        <a href="#chamber-cases">Cases</a>
+      </div>
       <nav>
         <a href="/api/chamber/logs">Download case log (CSV)</a> ·{" "}
         <a href="/purchases">Subscription history</a>
       </nav>
+      <ChamberTasks data={data} />
       <section id="chamber-hearings" className="office-card form-stack">
         <h2>Hearing diary · শুনানির দিনপঞ্জি</h2>
         <p>{hearings.filter(m => m.hearing === today).length} today · {hearings.filter(m => (m.hearing ?? "") < today).length} past hearing dates to review</p>
@@ -79,103 +87,40 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
       <details className="office-card">
         <summary>Customize client intake</summary>
         <form className="form-stack" onSubmit={(e) => submit(e, "form")}>
-          <label>
-            Questions, one per line
-            <textarea name="fields" defaultValue={data.fields.join("\n")} />
-          </label>
+          <label>Questions, one per line<textarea name="fields" defaultValue={data.fields.join("\n")} /></label>
           <button disabled={busy}>Save form</button>
         </form>
       </details>
       <section id="chamber-clients" className="office-card form-stack">
         <h2>Client intake · মক্কেলের তথ্য</h2>
         <p>Collect only necessary information. Explain the purpose to the client before recording personal data. <a href="/privacy">Privacy notice</a></p>
-        <label>
-          Client record
-          <select value={client} onChange={(e) => setClient(e.target.value)}>
-            <option value="">New client</option>
-            {data.people.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <label>Client record<select value={client} onChange={(e) => setClient(e.target.value)}>
+          <option value="">New client</option>
+          {data.people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </select></label>
         <form key={client} className="form-stack" onSubmit={(e) => submit(e, "client")}>
-          <label>
-            Client name
-            <input name="name" required maxLength={100} defaultValue={person?.name} />
-          </label>
-          <label>
-            Indian mobile (optional)
-            <input type="tel" name="phone" pattern="[0-9]{10}" defaultValue={person?.phone ?? ""} />
-          </label>
-          {data.fields.map((k, i) => (
-            <label key={k}>
-              {k}
-              <input name={"field" + i} maxLength={500} defaultValue={person?.intake[k] ?? ""} />
-            </label>
-          ))}
+          <label>Client name<input name="name" required maxLength={100} defaultValue={person?.name} /></label>
+          <label>Indian mobile (optional)<input type="tel" name="phone" pattern="[0-9]{10}" defaultValue={person?.phone ?? ""} /></label>
+          {data.fields.map((k, i) => <label key={k}>{k}<input name={"field" + i} maxLength={500} defaultValue={person?.intake[k] ?? ""} /></label>)}
           <button disabled={busy}>Save client</button>
         </form>
-        {person?.phone && (
-          <a
-            href={
-              "https://wa.me/91" +
-              person.phone +
-              "?text=" +
-              encodeURIComponent("Please contact the chamber about your appointment.")
-            }
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open WhatsApp reminder
-          </a>
-        )}
+        {person?.phone && <a href={"https://wa.me/91" + person.phone + "?text=" + encodeURIComponent("Please contact the chamber about your appointment.")} target="_blank" rel="noreferrer">Open WhatsApp reminder</a>}
       </section>
       <section id="chamber-cases" className="office-card form-stack">
         <h2>Cases</h2>
-        <label>
-          Case record
-          <select value={matter} onChange={(e) => setMatter(e.target.value)}>
-            <option value="">New case</option>
-            {data.matters.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.title}
-              </option>
-            ))}
-          </select>
-        </label>
+        <label>Case record<select value={matter} onChange={(e) => setMatter(e.target.value)}>
+          <option value="">New case</option>
+          {data.matters.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
+        </select></label>
         <form key={matter} className="form-stack" onSubmit={(e) => submit(e, "case")}>
-          <label>
-            Client
-            <select name="client" required defaultValue={current?.client ?? ""}>
-              <option value="">Select client</option>
-              {data.people.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Case title
-            <input name="title" required maxLength={100} defaultValue={current?.title} />
-          </label>
-          <label>
-            Status
-            <select name="status" defaultValue={current?.status}>
-              <option>OPEN</option>
-              <option>CLOSED</option>
-            </select>
-          </label>
-          <label>
-            Next hearing
-            <input type="date" name="hearing" defaultValue={current?.hearing ?? ""} />
-          </label>
-          <label>
-            Case notes
-            <textarea name="notes" maxLength={5000} defaultValue={current?.notes} />
-          </label>
+          <label>Client<select name="client" required defaultValue={current?.client ?? ""}>
+            <option value="">Select client</option>
+            {data.people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          </select></label>
+          <label>Case title<input name="title" required maxLength={100} defaultValue={current?.title} /></label>
+          <label>Status<select name="status" defaultValue={current?.status}><option>OPEN</option><option>CLOSED</option></select></label>
+          <label>Next hearing<input type="date" name="hearing" defaultValue={current?.hearing ?? ""} /></label>
+          <label>Case notes<textarea name="notes" maxLength={5000} defaultValue={current?.notes} /></label>
           <button disabled={busy}>Save case</button>
         </form>
       </section>
