@@ -62,7 +62,7 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
   }
   return (
     <main className="help-page form-stack bt-workspace-page">
-      <a href="/lawyers/dashboard">Advocate dashboard</a>
+      <a href="/lawyers/dashboard">Advocate dashboard</a> · <a href="/chamber/team">Manage chamber team</a>
       <h1>Chamber OS · Private chamber</h1>
       <div className="bt-workspace-shortcuts">
         <a href="#chamber-tasks">Daily tasks</a>
