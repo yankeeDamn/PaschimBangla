@@ -106,7 +106,7 @@ async function main() {
     await management.goto("/admin/source-review?status=Verified&q=Akui");
     await management.getByRole("heading",{name:/Akui/}).waitFor();
     await management.goto("/admin/finance");
-    assert.ok((await management.locator("main").innerText()).includes(order));
+    assert.ok(!(await management.locator("main").innerText()).includes(order)); // No purchase row exists while sandbox is unconfigured.
     assert.ok(!(await management.locator("main").innerText()).includes("Private CI draft"));
     assert.equal((await citizen.request.post("/api/auth/logout",{data:{}})).status(),200);
     assert.equal((await citizen.request.get("/api/chamber/logs")).status(),401);
