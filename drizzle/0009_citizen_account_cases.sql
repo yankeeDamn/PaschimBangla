@@ -14,7 +14,12 @@ CREATE TABLE "citizen_cases" (
   CONSTRAINT "citizen_case_client_id" CHECK (length("client_id") BETWEEN 1 AND 80),
   CONSTRAINT "citizen_case_title" CHECK (length("title") BETWEEN 1 AND 300),
   CONSTRAINT "citizen_case_reference" CHECK (length("reference") <= 120),
-  CONSTRAINT "citizen_case_follow_up" CHECK ("follow_up" = '' OR "follow_up" ~ '^\\d{4}-\\d{2}-\\d{2}$'),
+  CONSTRAINT "citizen_case_follow_up" CHECK ("follow_up" = '' OR "follow_up" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}),
+  CONSTRAINT "citizen_case_owner_client" UNIQUE ("user_id", "client_id")
+);
+--> statement-breakpoint
+CREATE INDEX "citizen_case_owner_updated" ON "citizen_cases" ("user_id", "updated_at");
+),
   CONSTRAINT "citizen_case_owner_client" UNIQUE ("user_id", "client_id")
 );
 --> statement-breakpoint

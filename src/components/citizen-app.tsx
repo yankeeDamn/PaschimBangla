@@ -292,6 +292,7 @@ export function CitizenApp({
 
           {tab === "report" && !letter && (<>
             <h2>{t("Report a problem", "সমস্যা জানান")}</h2>
+            {caseError && <p className="card" role="alert">{caseError}</p>}
             <div className="bar" role="progressbar" aria-label={t("Step", "ধাপ")} aria-valuemin={1} aria-valuemax={3} aria-valuenow={draft.step + 1}><i style={{ width: ((draft.step + 1) / 3) * 100 + "%" }} /></div>
             {draft.step === 0 && (
               <div className="list">

@@ -5,7 +5,7 @@ export const citizenCaseInput = z.object({
   issue: z.number().int().min(0).max(100),
   title: z.string().trim().min(1).max(300),
   reference: z.string().max(120).default(""),
-  followUp: z.string().max(10).regex(/^(|\\d{4}-\\d{2}-\\d{2})$/).default(""),
+  followUp: z.string().max(10).regex(/^($|[0-9]{4}-[0-9]{2}-[0-9]{2})$/).default(""),
   status: z.number().int().min(0).max(3),
 });
 export const citizenCaseBatch = z.object({ cases: z.array(citizenCaseInput).max(100) });

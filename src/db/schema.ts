@@ -233,7 +233,250 @@ export const citizenCases = pgTable(
     check("citizen_case_client_id", sql`length(${t.clientId}) between 1 and 80`),
     check("citizen_case_title", sql`length(${t.title}) between 1 and 300`),
     check("citizen_case_reference", sql`length(${t.reference}) <= 120`),
-    check("citizen_case_follow_up", sql`${t.followUp} = '' or ${t.followUp} ~ '^\\d{4}-\\d{2}-\\d{2}
+    check("citizen_case_follow_up", sql`${t.followUp} = '' or ${t.followUp} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}
+    check(
+      "lawyer_location",
+      sql`${t.latitude} between -90 and 90 and ${t.longitude} between -180 and 180`,
+    ),
+    check("lawyer_fee", sql`${t.consultationFeeInr} >= 0`),
+    check("lawyer_practices", sql`cardinality(${t.practiceAreas}) > 0`),
+  ],
+);
+export const legalConsultations = pgTable(
+  "legal_consultations",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    citizenId: uuid("citizen_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    lawyerId: uuid("lawyer_id")
+      .notNull()
+      .references(() => lawyers.id, { onDelete: "restrict" }),
+    trackerId: uuid("tracker_id").references(() => trackers.id, {
+      onDelete: "set null",
+    }),
+    caseCategory: text("case_category").notNull(),
+    preferredDate: date("preferred_date").notNull(),
+    preferredSlot: text("preferred_slot").notNull(),
+    caseSummary: text("case_summary"),
+    status: consultationStatus().notNull().default("REQUESTED"),
+  },
+  (t) => [
+    index("consultations_citizen_date").on(t.citizenId, t.preferredDate),
+    index("consultations_lawyer_date").on(t.lawyerId, t.preferredDate),
+    uniqueIndex("consultations_active_request")
+      .on(t.citizenId, t.lawyerId, t.preferredDate, t.preferredSlot)
+      .where(sql`${t.status} in ('REQUESTED','CONFIRMED')`),
+    uniqueIndex("consultations_confirmed_slot")
+      .on(t.lawyerId, t.preferredDate, t.preferredSlot)
+      .where(sql`${t.status} = 'CONFIRMED'`),
+  ],
+);
+
+export const userRelations = relations(users, ({ many }) => ({
+  trackers: many(trackers),
+  sessions: many(sessions),
+}));
+export const sessionRelations = relations(sessions, ({ one }) => ({
+  user: one(users, { fields: [sessions.user_id], references: [users.id] }),
+}));
+export const districtRelations = relations(districts, ({ many }) => ({
+  jurisdictions: many(jurisdictions),
+  stations: many(stations),
+  mlas: many(mlas),
+  trackers: many(trackers),
+}));
+export const jurisdictionRelations = relations(
+  jurisdictions,
+  ({ one, many }) => ({
+    district: one(districts, {
+      fields: [jurisdictions.district_id],
+      references: [districts.id],
+    }),
+    stations: many(stations),
+  }),
+);
+export const stationRelations = relations(stations, ({ one, many }) => ({
+  district: one(districts, {
+    fields: [stations.district_id],
+    references: [districts.id],
+  }),
+  jurisdiction: one(jurisdictions, {
+    fields: [stations.jurisdiction_id],
+    references: [jurisdictions.id],
+  }),
+  trackers: many(trackers),
+}));
+export const mlaRelations = relations(mlas, ({ one }) => ({
+  district: one(districts, {
+    fields: [mlas.district_id],
+    references: [districts.id],
+  }),
+}));
+export const trackerRelations = relations(trackers, ({ one }) => ({
+  user: one(users, { fields: [trackers.user_id], references: [users.id] }),
+  district: one(districts, {
+    fields: [trackers.district_id],
+    references: [districts.id],
+  }),
+  station: one(stations, {
+    fields: [trackers.police_station_id],
+    references: [stations.id],
+  }),
+}));
+
+export const purchases = pgTable(
+  "platform_purchases",
+  {
+    id: uuid().primaryKey(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    product: text({ enum: ["DOCUMENT_PACK", "CHAMBER_PRO"] }).notNull(),
+    amount: integer().notNull(),
+    state: text({ enum: ["PENDING", "PAID", "REFUND_PENDING", "REFUNDED"] })
+      .notNull()
+      .default("PENDING"),
+    trackerId: uuid("tracker_id").references(() => trackers.id, {
+      onDelete: "set null",
+    }),
+    documentKind: text("document_kind"),
+    draft: text(),
+    language: text(),
+    created: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    paid: timestamp({ withTimezone: true }),
+    starts: timestamp({ withTimezone: true }),
+    expires: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    index("purchase_owner").on(t.owner),
+    check(
+      "platform_price",
+      sql`(${t.product}='DOCUMENT_PACK' AND ${t.amount}=99) OR (${t.product}='CHAMBER_PRO' AND ${t.amount}=799)`,
+    ),
+  ],
+);
+export const platformAudit = pgTable("platform_audit", {
+  id: serial().primaryKey(),
+  actor: uuid().references(() => users.id),
+  subject: text().notNull(),
+  event: text().notNull(),
+  created: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const chamberClients = pgTable(
+  "chamber_clients",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    name: text().notNull(),
+    phone: text(),
+    intake: jsonb().$type<Record<string, string>>().notNull().default({}),
+  },
+  (t) => [unique("chamber_client_owner").on(t.id, t.owner)],
+);
+export const chamberIntakes = pgTable("chamber_intakes", {
+  owner: uuid()
+    .primaryKey()
+    .references(() => users.id),
+  fields: text().array().notNull(),
+});
+export const chamberCases = pgTable(
+  "chamber_cases",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    client: uuid().notNull(),
+    title: text().notNull(),
+    status: text({ enum: ["OPEN", "CLOSED"] })
+      .notNull()
+      .default("OPEN"),
+    hearing: date(),
+    notes: text().notNull().default(""),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.client, t.owner],
+      foreignColumns: [chamberClients.id, chamberClients.owner],
+    }),
+    index("chamber_owner_hearing").on(t.owner, t.hearing),
+  ],
+);
+
+export const noticeReviews = pgTable(
+  "notice_reviews",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    advocate: uuid()
+      .notNull()
+      .references(() => lawyers.id),
+    draft: text().notNull(),
+    state: text({ enum: ["SUBMITTED", "APPROVED", "RETURNED"] })
+      .notNull()
+      .default("SUBMITTED"),
+    feedback: text(),
+    created: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("notice_owner").on(t.owner),
+    index("notice_advocate").on(t.advocate),
+    check(
+      "notice_state",
+      sql`${t.state} in ('SUBMITTED','APPROVED','RETURNED')`,
+    ),
+  ],
+);
+
+export const representatives = pgTable("civic_representatives", {
+ id: serial().primaryKey(),
+ localityId: integer("locality_id").notNull(),
+ role: text().notNull(),
+ seat: text().notNull(),
+ name: text().notNull(),
+ contact: text().notNull().default(""),
+ source: text().notNull(),
+ checked: date().notNull(),
+ status: text().notNull().default("DRAFT"),
+ revision: integer().notNull().default(1),
+ sourceTitle: text("source_title").notNull().default(""),
+ sourceDated: text("source_dated").notNull().default(""),
+ stalenessNote: text("staleness_note").notNull().default(""),
+ mappingNote: text("mapping_note").notNull().default(""),
+ importBatch: text("import_batch").notNull().default(""),
+ verifiedOn: date("verified_on"),
+}, t=>[unique("civic_rep_seat").on(t.localityId,t.role,t.seat),check("civic_rep_status",sql`${t.status} in ('DRAFT','VERIFIED','PUBLISHED')`),check("civic_rep_verified_date",sql`${t.status} = 'DRAFT' or ${t.verifiedOn} is not null`),index("civic_rep_locality_role").on(t.localityId,t.role)]);
+
+export const localityJurisdictions = pgTable("locality_jurisdictions", {
+ id: serial().primaryKey(),
+ localityId: integer("locality_id").notNull(),
+ kind: text().notNull(),
+ authorityId: text("authority_id").notNull(),
+ authorityName: text("authority_name").notNull(),
+ source: text().notNull(),
+ checked: date().notNull(),
+ evidence: text().notNull(),
+ status: text().notNull().default("DRAFT"),
+ verifiedOn: date("verified_on"),
+ revision: integer().notNull().default(1),
+}, t=>[
+ unique("locality_jurisdiction_identity").on(t.localityId,t.kind,t.authorityId),
+ check("locality_jurisdiction_kind",sql`${t.kind} in ('ASSEMBLY','PARLIAMENT','POLICE')`),
+ check("locality_jurisdiction_status",sql`${t.status} in ('DRAFT','VERIFIED','PUBLISHED')`),
+ check("locality_jurisdiction_verified",sql`(${t.status} = 'DRAFT' and ${t.verifiedOn} is null) or (${t.status} <> 'DRAFT' and ${t.verifiedOn} is not null)`),
+ uniqueIndex("locality_jurisdiction_one_published").on(t.localityId,t.kind).where(sql`${t.status} = 'PUBLISHED'`),
+]);
+`),
+  ],
+);
+
+export const lawyerStatus = pgEnum("lawyer_status", lawyerStatuses);
 export const consultationStatus = pgEnum(
   "consultation_status",
   consultationStatuses,
@@ -268,6 +511,245 @@ export const lawyers = pgTable(
   },
   (t) => [
     index("lawyers_status_district").on(t.status, t.district),
+    check(
+      "lawyer_location",
+      sql`${t.latitude} between -90 and 90 and ${t.longitude} between -180 and 180`,
+    ),
+    check("lawyer_fee", sql`${t.consultationFeeInr} >= 0`),
+    check("lawyer_practices", sql`cardinality(${t.practiceAreas}) > 0`),
+  ],
+);
+export const legalConsultations = pgTable(
+  "legal_consultations",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    citizenId: uuid("citizen_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    lawyerId: uuid("lawyer_id")
+      .notNull()
+      .references(() => lawyers.id, { onDelete: "restrict" }),
+    trackerId: uuid("tracker_id").references(() => trackers.id, {
+      onDelete: "set null",
+    }),
+    caseCategory: text("case_category").notNull(),
+    preferredDate: date("preferred_date").notNull(),
+    preferredSlot: text("preferred_slot").notNull(),
+    caseSummary: text("case_summary"),
+    status: consultationStatus().notNull().default("REQUESTED"),
+  },
+  (t) => [
+    index("consultations_citizen_date").on(t.citizenId, t.preferredDate),
+    index("consultations_lawyer_date").on(t.lawyerId, t.preferredDate),
+    uniqueIndex("consultations_active_request")
+      .on(t.citizenId, t.lawyerId, t.preferredDate, t.preferredSlot)
+      .where(sql`${t.status} in ('REQUESTED','CONFIRMED')`),
+    uniqueIndex("consultations_confirmed_slot")
+      .on(t.lawyerId, t.preferredDate, t.preferredSlot)
+      .where(sql`${t.status} = 'CONFIRMED'`),
+  ],
+);
+
+export const userRelations = relations(users, ({ many }) => ({
+  trackers: many(trackers),
+  sessions: many(sessions),
+}));
+export const sessionRelations = relations(sessions, ({ one }) => ({
+  user: one(users, { fields: [sessions.user_id], references: [users.id] }),
+}));
+export const districtRelations = relations(districts, ({ many }) => ({
+  jurisdictions: many(jurisdictions),
+  stations: many(stations),
+  mlas: many(mlas),
+  trackers: many(trackers),
+}));
+export const jurisdictionRelations = relations(
+  jurisdictions,
+  ({ one, many }) => ({
+    district: one(districts, {
+      fields: [jurisdictions.district_id],
+      references: [districts.id],
+    }),
+    stations: many(stations),
+  }),
+);
+export const stationRelations = relations(stations, ({ one, many }) => ({
+  district: one(districts, {
+    fields: [stations.district_id],
+    references: [districts.id],
+  }),
+  jurisdiction: one(jurisdictions, {
+    fields: [stations.jurisdiction_id],
+    references: [jurisdictions.id],
+  }),
+  trackers: many(trackers),
+}));
+export const mlaRelations = relations(mlas, ({ one }) => ({
+  district: one(districts, {
+    fields: [mlas.district_id],
+    references: [districts.id],
+  }),
+}));
+export const trackerRelations = relations(trackers, ({ one }) => ({
+  user: one(users, { fields: [trackers.user_id], references: [users.id] }),
+  district: one(districts, {
+    fields: [trackers.district_id],
+    references: [districts.id],
+  }),
+  station: one(stations, {
+    fields: [trackers.police_station_id],
+    references: [stations.id],
+  }),
+}));
+
+export const purchases = pgTable(
+  "platform_purchases",
+  {
+    id: uuid().primaryKey(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    product: text({ enum: ["DOCUMENT_PACK", "CHAMBER_PRO"] }).notNull(),
+    amount: integer().notNull(),
+    state: text({ enum: ["PENDING", "PAID", "REFUND_PENDING", "REFUNDED"] })
+      .notNull()
+      .default("PENDING"),
+    trackerId: uuid("tracker_id").references(() => trackers.id, {
+      onDelete: "set null",
+    }),
+    documentKind: text("document_kind"),
+    draft: text(),
+    language: text(),
+    created: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    paid: timestamp({ withTimezone: true }),
+    starts: timestamp({ withTimezone: true }),
+    expires: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    index("purchase_owner").on(t.owner),
+    check(
+      "platform_price",
+      sql`(${t.product}='DOCUMENT_PACK' AND ${t.amount}=99) OR (${t.product}='CHAMBER_PRO' AND ${t.amount}=799)`,
+    ),
+  ],
+);
+export const platformAudit = pgTable("platform_audit", {
+  id: serial().primaryKey(),
+  actor: uuid().references(() => users.id),
+  subject: text().notNull(),
+  event: text().notNull(),
+  created: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const chamberClients = pgTable(
+  "chamber_clients",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    name: text().notNull(),
+    phone: text(),
+    intake: jsonb().$type<Record<string, string>>().notNull().default({}),
+  },
+  (t) => [unique("chamber_client_owner").on(t.id, t.owner)],
+);
+export const chamberIntakes = pgTable("chamber_intakes", {
+  owner: uuid()
+    .primaryKey()
+    .references(() => users.id),
+  fields: text().array().notNull(),
+});
+export const chamberCases = pgTable(
+  "chamber_cases",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    client: uuid().notNull(),
+    title: text().notNull(),
+    status: text({ enum: ["OPEN", "CLOSED"] })
+      .notNull()
+      .default("OPEN"),
+    hearing: date(),
+    notes: text().notNull().default(""),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.client, t.owner],
+      foreignColumns: [chamberClients.id, chamberClients.owner],
+    }),
+    index("chamber_owner_hearing").on(t.owner, t.hearing),
+  ],
+);
+
+export const noticeReviews = pgTable(
+  "notice_reviews",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid()
+      .notNull()
+      .references(() => users.id),
+    advocate: uuid()
+      .notNull()
+      .references(() => lawyers.id),
+    draft: text().notNull(),
+    state: text({ enum: ["SUBMITTED", "APPROVED", "RETURNED"] })
+      .notNull()
+      .default("SUBMITTED"),
+    feedback: text(),
+    created: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("notice_owner").on(t.owner),
+    index("notice_advocate").on(t.advocate),
+    check(
+      "notice_state",
+      sql`${t.state} in ('SUBMITTED','APPROVED','RETURNED')`,
+    ),
+  ],
+);
+
+export const representatives = pgTable("civic_representatives", {
+ id: serial().primaryKey(),
+ localityId: integer("locality_id").notNull(),
+ role: text().notNull(),
+ seat: text().notNull(),
+ name: text().notNull(),
+ contact: text().notNull().default(""),
+ source: text().notNull(),
+ checked: date().notNull(),
+ status: text().notNull().default("DRAFT"),
+ revision: integer().notNull().default(1),
+ sourceTitle: text("source_title").notNull().default(""),
+ sourceDated: text("source_dated").notNull().default(""),
+ stalenessNote: text("staleness_note").notNull().default(""),
+ mappingNote: text("mapping_note").notNull().default(""),
+ importBatch: text("import_batch").notNull().default(""),
+ verifiedOn: date("verified_on"),
+}, t=>[unique("civic_rep_seat").on(t.localityId,t.role,t.seat),check("civic_rep_status",sql`${t.status} in ('DRAFT','VERIFIED','PUBLISHED')`),check("civic_rep_verified_date",sql`${t.status} = 'DRAFT' or ${t.verifiedOn} is not null`),index("civic_rep_locality_role").on(t.localityId,t.role)]);
+
+export const localityJurisdictions = pgTable("locality_jurisdictions", {
+ id: serial().primaryKey(),
+ localityId: integer("locality_id").notNull(),
+ kind: text().notNull(),
+ authorityId: text("authority_id").notNull(),
+ authorityName: text("authority_name").notNull(),
+ source: text().notNull(),
+ checked: date().notNull(),
+ evidence: text().notNull(),
+ status: text().notNull().default("DRAFT"),
+ verifiedOn: date("verified_on"),
+ revision: integer().notNull().default(1),
+}, t=>[
+ unique("locality_jurisdiction_identity").on(t.localityId,t.kind,t.authorityId),
+ check("locality_jurisdiction_kind",sql`${t.kind} in ('ASSEMBLY','PARLIAMENT','POLICE')`),
+ check("locality_jurisdiction_status",sql`${t.status} in ('DRAFT','VERIFIED','PUBLISHED')`),
+ check("locality_jurisdiction_verified",sql`(${t.status} = 'DRAFT' and ${t.verifiedOn} is null) or (${t.status} <> 'DRAFT' and ${t.verifiedOn} is not null)`),
+ uniqueIndex("locality_jurisdiction_one_published").on(t.localityId,t.kind).where(sql`${t.status} = 'PUBLISHED'`),
+]);
+`),
     check(
       "lawyer_location",
       sql`${t.latitude} between -90 and 90 and ${t.longitude} between -180 and 180`,
