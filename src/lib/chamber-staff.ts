@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { getPool } from "@/db";
 import { HttpError } from "@/lib/http";
-import { chamber } from "@/lib/chamber";
+import { assertChamberAccess } from "@/lib/chamber";
 
 type Kind = "client" | "case" | "task";
 const inputSchema = z.strictObject({ kind: z.enum(["client", "case", "task"]), recordId: z.uuid(), memberUserId: z.uuid() });
@@ -14,7 +14,7 @@ async function activeMembership(userId: string) {
   if (!result.rowCount) throw new HttpError(403, "You do not have an active chamber membership.");
   if (result.rowCount > 1) throw new HttpError(409, "Your account belongs to more than one chamber. Ask the advocate to resolve this before continuing.");
   const member = result.rows[0];
-  await chamber(member.owner);
+  await assertChamberAccess(member.owner);
   return member as { owner: string; role: string; permissions: string[]; owner_name: string };
 }
 
@@ -40,7 +40,7 @@ export async function staffWorkspace(userId: string) {
 }
 
 export async function listAssignments(owner: string) {
-  await chamber(owner);
+  await assertChamberAccess(owner);
   const [members, clients, cases, tasks, assignments] = await Promise.all([
     getPool().query("SELECT m.member_user_id AS id,u.name,u.email,m.role,m.permissions,m.status FROM chamber_members m JOIN users u ON u.id=m.member_user_id WHERE m.owner=$1 ORDER BY u.name",[owner]),
     getPool().query("SELECT id,name FROM chamber_clients WHERE owner=$1 ORDER BY name LIMIT 500",[owner]),
