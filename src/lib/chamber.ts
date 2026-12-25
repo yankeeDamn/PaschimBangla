@@ -28,7 +28,7 @@ async function access(tx: Tx, owner: string) {
     .for("share");
   if (!grant) throw new HttpError(403, "An active Chamber Pro subscription is required.");
 }
-export function chamber(owner: string) {
+export function assertChamberAccess(owner: string) {\n  return db().transaction((tx) => access(tx, owner));\n}\nexport function chamber(owner: string) {
   return db().transaction(async (tx) => {
     await access(tx, owner);
     const people = await tx
