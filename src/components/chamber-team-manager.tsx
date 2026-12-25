@@ -4,7 +4,7 @@ import { useEffect,useState } from "react";
 type Data={members:{id:string;name:string;email:string;role:string;status:string}[];clients:{id:string;name:string}[];cases:{id:string;title:string}[];tasks:{id:string;title:string}[];assignments:{kind:string;record_id:string;member_user_id:string}[]};
 type InvitationData={invitations:{id:string;email:string;role:string;expires_at:string;accepted_at:string|null;revoked_at:string|null}[]};
 export function ChamberTeamManager(){
- const [data,setData]=useState<Data|null>(null),[invites,setInvites]=useState<InvitationData|null>(null),[kind,setKind]=useState("client"),[recordId,setRecordId]=useState(""),[memberUserId,setMemberUserId]=useState(""),[email,setEmail]=useState(""),[role,setRole]=useState("MOHORI"),[permissions,setPermissions]=useState<string[]>(["clients:read","cases:read","tasks:read"]),[shareLink,setShareLink]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+ const [data,setData]=useState<Data|null>(null),[invites,setInvites]=useState<InvitationData|null>(null),[kind,setKind]=useState("client"),[recordId,setRecordId]=useState(""),[memberUserId,setMemberUserId]=useState(""),[email,setEmail]=useState(""),[role,setRole]=useState("MOHORI"),[permissions,setPermissions]=useState<string[]>([]),[shareLink,setShareLink]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
  async function reload(){const [a,b]=await Promise.all([fetch("/api/chamber/assignments"),fetch("/api/chamber/members")]);if(!a.ok||!b.ok)throw new Error("Unable to load chamber team data.");setData(await a.json());setInvites(await b.json());}
  useEffect(()=>{reload().catch(e=>setError(e.message));},[]);
  const records=kind==="client"?data?.clients:kind==="case"?data?.cases:data?.tasks;
