@@ -157,7 +157,10 @@ export function CitizenApp({
       for (const local of deviceCases) {
         if (!merged.some((item) => item.id === local.id)) merged.push(local);
       }
-      const saved = await request<SavedCase[]>("/api/citizen/cases", "POST", { cases: merged });
+      let saved: SavedCase[] = cases;
+      for (let offset = 0; offset < merged.length; offset += 100) {
+        saved = await request<SavedCase[]>("/api/citizen/cases", "POST", { cases: merged.slice(offset, offset + 100) });
+      }
       setCases(readCases(saved, issues.length));
       setDeviceCases([]);
       const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
@@ -171,8 +174,13 @@ export function CitizenApp({
   async function updateCase(next: SavedCase[]) {
     setCaseError("");
     if (!user) { setCases(next); return; }
+    const changed = next.find((item) => {
+      const old = cases.find((existing) => existing.id === item.id);
+      return old && (old.status !== item.status || old.title !== item.title || old.reference !== item.reference || old.followUp !== item.followUp);
+    });
+    if (!changed) return;
     try {
-      const saved = await request<SavedCase[]>("/api/citizen/cases", "POST", { cases: next });
+      const saved = await request<SavedCase[]>("/api/citizen/cases", "POST", { cases: [changed] });
       setCases(readCases(saved, issues.length));
     } catch (error) {
       setCaseError(message(error));
@@ -351,7 +359,9 @@ export function CitizenApp({
             {user && deviceCases.length > 0 && accountReady && (
               <section className="card list" aria-label={t("Device case import", "ডিভাইসের অভিযোগ স্থানান্তর")}>
                 <b>{t("Cases found on this device", "এই ডিভাইসে অভিযোগ পাওয়া গেছে")}</b>
-                <p className="muted">{t("Import " + deviceCases.length + " saved case(s) into this signed-in account? Only case titles, issue type, reference number, follow-up date and status are copied. Complaint letter text and personal narrative are not stored.", "এই অ্যাকাউন্টে " + deviceCases.length + "টি অভিযোগ স্থানান্তর করবেন? শুধু শিরোনাম, সমস্যার ধরন, রেফারেন্স, পরবর্তী তারিখ ও অবস্থা কপি হবে। অভিযোগের সম্পূর্ণ লেখা বা ব্যক্তিগত বিবরণ সংরক্ষিত হবে না।")}</p>
+                <p className="muted">{t("Review these device cases before importing. Only case titles, issue type, reference number, follow-up date and status are copied. Complaint letter text and personal narrative are not stored.", "স্থানান্তরের আগে ডিভাইসের অভিযোগগুলি দেখে নিন। শুধু শিরোনাম, সমস্যার ধরন, রেফারেন্স, পরবর্তী তারিখ ও অবস্থা কপি হবে। অভিযোগের সম্পূর্ণ লেখা বা ব্যক্তিগত বিবরণ সংরক্ষিত হবে না।")}</p>
+                <ul>{deviceCases.slice(0, 5).map((item) => <li key={item.id}>{item.title}</li>)}</ul>
+                {deviceCases.length > 5 && <p className="muted">{t("And " + (deviceCases.length - 5) + " more.", "আরও " + (deviceCases.length - 5) + "টি।")}</p>}
                 <button type="button" className="btn" disabled={syncing} onClick={importDeviceCases}>{syncing ? t("Importing…", "স্থানান্তর হচ্ছে…") : t("Import my device cases", "আমার অভিযোগ স্থানান্তর করুন")}</button>
               </section>
             )}
