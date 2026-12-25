@@ -211,6 +211,32 @@ export const trackers = pgTable(
   ],
 );
 
+export const citizenCases = pgTable(
+  "citizen_cases",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    clientId: text("client_id").notNull(),
+    issue: integer().notNull(),
+    title: text().notNull(),
+    reference: text().notNull().default(""),
+    followUp: text("follow_up").notNull().default(""),
+    status: integer().notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("citizen_case_owner_client").on(t.userId, t.clientId),
+    index("citizen_case_owner_updated").on(t.userId, t.updatedAt),
+    check("citizen_case_issue", sql`${t.issue} between 0 and 100`),
+    check("citizen_case_status", sql`${t.status} between 0 and 3`),
+    check("citizen_case_client_id", sql`length(${t.clientId}) between 1 and 80`),
+    check("citizen_case_title", sql`length(${t.title}) between 1 and 300`),
+    check("citizen_case_reference", sql`length(${t.reference}) <= 120`),
+    check("citizen_case_follow_up", sql`${t.followUp} = '' or ${t.followUp} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'`),
+  ],
+);
+
 export const lawyerStatus = pgEnum("lawyer_status", lawyerStatuses);
 export const consultationStatus = pgEnum(
   "consultation_status",
