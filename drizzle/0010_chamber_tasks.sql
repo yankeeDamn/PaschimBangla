@@ -13,8 +13,7 @@ CREATE TABLE "chamber_tasks" (
   "updated_at" timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT "chamber_task_client_owner_fk"
     FOREIGN KEY ("client_id", "owner")
-    REFERENCES "chamber_clients"("id", "owner")
-    ON DELETE SET NULL (client_id),
+    REFERENCES "chamber_clients"("id", "owner"),
   CONSTRAINT "chamber_task_priority_check"
     CHECK ("priority" IN ('LOW', 'NORMAL', 'HIGH', 'URGENT')),
   CONSTRAINT "chamber_task_status_check"
