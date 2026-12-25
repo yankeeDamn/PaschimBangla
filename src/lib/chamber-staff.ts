@@ -36,7 +36,30 @@ export async function staffWorkspace(userId: string) {
       [member.owner,userId],
     ) : Promise.resolve(empty),
   ]);
-  return { chamber: member.owner_name, role: member.role, permissions: [...permissions], clients: clients.rows, cases: cases.rows, tasks: tasks.rows };
+  return {
+    chamber: member.owner_name,
+    role: member.role,
+    permissions: [...permissions],
+    clients: clients.rows.map((row) => ({
+      id: String(row.id),
+      name: String(row.name),
+      phone: row.phone == null ? null : String(row.phone),
+    })),
+    cases: cases.rows.map((row) => ({
+      id: String(row.id),
+      title: String(row.title),
+      status: String(row.status),
+      hearing: row.hearing == null ? null : String(row.hearing),
+    })),
+    tasks: tasks.rows.map((row) => ({
+      id: String(row.id),
+      title: String(row.title),
+      description: row.description == null ? "" : String(row.description),
+      due_date: row.due_date == null ? null : String(row.due_date),
+      priority: String(row.priority),
+      status: String(row.status),
+    })),
+  };
 }
 
 export async function listAssignments(owner: string) {
