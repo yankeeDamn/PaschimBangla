@@ -77,22 +77,48 @@ export async function listAssignments(owner: string) {
 export async function changeAssignment(owner: string, actor: string, raw: unknown, remove = false) {
   const value = inputSchema.parse(raw);
   await assertChamberAccess(owner);
-  const member = await getPool().query("SELECT id FROM chamber_members WHERE owner=$1 AND member_user_id=$2 AND status='ACTIVE'",[owner,value.memberUserId]);
-  if (!member.rowCount) throw new HttpError(404,"Active chamber member unavailable.");
   const tables: Record<Kind,{table:string;column:string;recordTable:string}> = {
     client:{table:"chamber_client_assignments",column:"client_id",recordTable:"chamber_clients"},
     case:{table:"chamber_case_assignments",column:"case_id",recordTable:"chamber_cases"},
     task:{table:"chamber_task_assignments",column:"task_id",recordTable:"chamber_tasks"},
   };
   const target=tables[value.kind];
-  const record=await getPool().query("SELECT id FROM "+target.recordTable+" WHERE id=$1 AND owner=$2",[value.recordId,owner]);
-  if (!record.rowCount) throw new HttpError(404,"Chamber record unavailable.");
-  if (remove) {
-    const deleted=await getPool().query("DELETE FROM "+target.table+" WHERE owner=$1 AND "+target.column+"=$2 AND member_user_id=$3 RETURNING member_user_id",[owner,value.recordId,value.memberUserId]);
-    if (!deleted.rowCount) throw new HttpError(404,"Assignment unavailable.");
-  } else {
-    await getPool().query("INSERT INTO "+target.table+" (owner,"+target.column+",member_user_id,assigned_by) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING",[owner,value.recordId,value.memberUserId,actor]);
+  const pool=getPool();
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const member=await client.query(
+      "SELECT id FROM chamber_members WHERE owner=$1 AND member_user_id=$2 AND status='ACTIVE' FOR UPDATE",
+      [owner,value.memberUserId],
+    );
+    if (!member.rowCount) throw new HttpError(404,"Active chamber member unavailable.");
+    const record=await client.query(
+      "SELECT id FROM "+target.recordTable+" WHERE id=$1 AND owner=$2 FOR UPDATE",
+      [value.recordId,owner],
+    );
+    if (!record.rowCount) throw new HttpError(404,"Chamber record unavailable.");
+    if (remove) {
+      const deleted=await client.query(
+        "DELETE FROM "+target.table+" WHERE owner=$1 AND "+target.column+"=$2 AND member_user_id=$3 RETURNING member_user_id",
+        [owner,value.recordId,value.memberUserId],
+      );
+      if (!deleted.rowCount) throw new HttpError(404,"Assignment unavailable.");
+    } else {
+      await client.query(
+        "INSERT INTO "+target.table+" (owner,"+target.column+",member_user_id,assigned_by) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING",
+        [owner,value.recordId,value.memberUserId,actor],
+      );
+    }
+    await client.query(
+      "INSERT INTO platform_audit (actor,subject,event) VALUES ($1,$2,$3)",
+      [actor,value.recordId,"CHAMBER_"+value.kind.toUpperCase()+"_"+(remove?"UNASSIGNED":"ASSIGNED")],
+    );
+    await client.query("COMMIT");
+    return { saved:true };
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
   }
-  await getPool().query("INSERT INTO platform_audit (actor,subject,event) VALUES ($1,$2,$3)",[actor,value.recordId,"CHAMBER_"+value.kind.toUpperCase()+"_"+(remove?"UNASSIGNED":"ASSIGNED")]);
-  return { saved:true };
 }
