@@ -67,6 +67,7 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
       <div className="bt-workspace-shortcuts">
         <a href="/chamber/documents">Document Studio</a>
         <a href="/chamber/accounts">Fees & Accounts</a>
+        <a href="/chamber/notifications">Notifications</a>
         <a href="#chamber-tasks">Daily tasks</a>
         <a href="#chamber-hearings">Hearing diary</a>
         <a href="#chamber-clients">Client intake</a>
