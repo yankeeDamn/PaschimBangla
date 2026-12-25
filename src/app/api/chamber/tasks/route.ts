@@ -12,7 +12,7 @@ export function GET() {
 export function POST(req: Request) {
   return endpoint(async () => {
     const user = await requireApi("CUSTOMER");
-    return json(await createChamberTask(user.id, await readBody(req)), { status: 201 });
+    return json(await createChamberTask(user.id, await readBody(req)), 201);
   });
 }
 
