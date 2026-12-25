@@ -8,6 +8,7 @@ import { Account } from "./account";
 import { birbhumPoliceStations, controlRoomPhones } from "@/data/birbhum-police";
 import { districtNamesBn, helplines, issues, safetyTips, services, type Pair } from "@/data/citizen-content";
 import { complaintLetter, readCases, type Lang, type SavedCase } from "@/lib/citizen";
+import { request, message } from "@/lib/client";
 
 const storageKey = "banglatrack-citizen-v1";
 const tabs = [
@@ -55,6 +56,10 @@ export function CitizenApp({
   const [letter, setLetter] = useState("");
   const [copied, setCopied] = useState("");
   const [cases, setCases] = useState<SavedCase[]>([]);
+  const [deviceCases, setDeviceCases] = useState<SavedCase[]>([]);
+  const [accountReady, setAccountReady] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const [caseError, setCaseError] = useState("");
   const [confirm, setConfirm] = useState("");
   const [loaded, setLoaded] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
@@ -63,22 +68,39 @@ export function CitizenApp({
   const districtName = (name: string) => t(name, districtNamesBn[name]);
 
   useEffect(() => {
+    let active = true;
+    let localCases: SavedCase[] = [];
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
       if (saved.lang === "bn") setLang("bn");
       if (saved.big === true) setBig(true);
       if (districtNamesBn[saved.district]) setDistrict(saved.district);
-      setCases(readCases(saved.cases, issues.length));
+      localCases = readCases(saved.cases, issues.length);
     } catch {}
-    setLoaded(true);
-  }, []);
-  // Names and complaint details are deliberately left out of storage: phones are often shared.
+    setDeviceCases(localCases);
+    if (user) {
+      // Keep shared-device records hidden until the signed-in owner explicitly imports them.
+      void request<SavedCase[]>("/api/citizen/cases").then((remote) => {
+        if (active) setCases(readCases(remote, issues.length));
+      }).catch((error) => {
+        if (active) setCaseError(message(error));
+      }).finally(() => {
+        if (active) { setAccountReady(true); setLoaded(true); }
+      });
+    } else {
+      setCases(localCases);
+      setAccountReady(true);
+      setLoaded(true);
+    }
+    return () => { active = false; };
+  }, [user?.id]);
+  // Guest cases remain local; signed-in account cases are stored on the server.
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || user) return;
     try {
       localStorage.setItem(storageKey, JSON.stringify({ lang, big, district, cases }));
     } catch {}
-  }, [loaded, lang, big, district, cases]);
+  }, [loaded, lang, big, district, cases, user]);
 
   function go(next: Tab) {
     if (next === "report" && letter) {
@@ -94,9 +116,29 @@ export function CitizenApp({
     setDraft((d) => ({ ...d, step: next }));
     window.scrollTo(0, 0);
   }
-  function save(e: React.FormEvent) {
+  async function save(e: React.FormEvent) {
     e.preventDefault();
+    setCaseError("");
     const issue = issues[draft.issue];
+    const nextCase = {
+      id: globalThis.crypto?.randomUUID?.() ?? String(Date.now()),
+      issue: draft.issue,
+      title: say(issue.title) + " · " + draft.place,
+      reference: draft.reference,
+      followUp: draft.followUp,
+      status: draft.reference ? 1 : 0,
+    };
+    if (user) {
+      try {
+        const saved = await request<SavedCase[]>("/api/citizen/cases", "POST", { cases: [nextCase] });
+        setCases(readCases(saved, issues.length));
+      } catch (error) {
+        setCaseError(message(error));
+        return;
+      }
+    } else {
+      setCases((list) => [nextCase, ...list]);
+    }
     setLetter(complaintLetter(lang, {
       subject: say(issue.title),
       place: draft.place,
@@ -104,15 +146,47 @@ export function CitizenApp({
       details: draft.details,
       name: draft.name,
     }));
-    setCases((list) => [{
-      id: String(Date.now()),
-      issue: draft.issue,
-      title: say(issue.title) + " · " + draft.place,
-      reference: draft.reference,
-      followUp: draft.followUp,
-      status: draft.reference ? 1 : 0,
-    }, ...list]);
     window.scrollTo(0, 0);
+  }
+  async function importDeviceCases() {
+    if (!user || !deviceCases.length) return;
+    setSyncing(true);
+    setCaseError("");
+    try {
+      const merged = [...cases];
+      for (const local of deviceCases) {
+        if (!merged.some((item) => item.id === local.id)) merged.push(local);
+      }
+      const saved = await request<SavedCase[]>("/api/citizen/cases", "POST", { cases: merged });
+      setCases(readCases(saved, issues.length));
+      setDeviceCases([]);
+      const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      localStorage.setItem(storageKey, JSON.stringify({ ...stored, cases: [] }));
+    } catch (error) {
+      setCaseError(message(error));
+    } finally {
+      setSyncing(false);
+    }
+  }
+  async function updateCase(next: SavedCase[]) {
+    setCaseError("");
+    if (!user) { setCases(next); return; }
+    try {
+      const saved = await request<SavedCase[]>("/api/citizen/cases", "POST", { cases: next });
+      setCases(readCases(saved, issues.length));
+    } catch (error) {
+      setCaseError(message(error));
+    }
+  }
+  async function deleteCase(id: string) {
+    setCaseError("");
+    if (!user) { setCases(cases.filter((item) => item.id !== id)); return; }
+    try {
+      await request<{ deleted: boolean }>("/api/citizen/cases", "DELETE", { ids: [id] });
+      setCases(cases.filter((item) => item.id !== id));
+    } catch (error) {
+      setCaseError(message(error));
+    }
   }
   async function copy() {
     try {
@@ -271,17 +345,26 @@ export function CitizenApp({
 
           {tab === "cases" && (<>
             <h2>{t("My cases", "আমার অভিযোগ")}</h2>
-            <p className="muted">{t("Saved on this device only. Sign in to open your account workspace and account-linked trackers.", "শুধু এই ডিভাইসে থাকে। অবস্থা আপনি নিজে বদলান।")} <Link href="/login?next=%2Fcitizen">{t("Sign in for your account trackers", "অ্যাকাউন্টের তথ্যের জন্য সাইন ইন করুন")}</Link></p>
+            <p className="muted">{user ? t("Your cases are private to your BanglaTrack account.", "আপনার অভিযোগ আপনার অ্যাকাউন্টে ব্যক্তিগতভাবে সংরক্ষিত।") : t("Saved on this device only. Sign in to keep your cases across devices.", "শুধু এই ডিভাইসে থাকে। একাধিক ডিভাইসে রাখতে সাইন ইন করুন।")} {!user && <Link href="/login?next=%2Fcitizen">{t("Sign in", "সাইন ইন")}</Link>}</p>
+            {caseError && <p className="card" role="alert">{caseError}</p>}
+            {user && deviceCases.length > 0 && accountReady && (
+              <section className="card list" aria-label={t("Device case import", "ডিভাইসের অভিযোগ স্থানান্তর")}>
+                <b>{t("Cases found on this device", "এই ডিভাইসে অভিযোগ পাওয়া গেছে")}</b>
+                <p className="muted">{t("Import " + deviceCases.length + " saved case(s) into this signed-in account? Only case titles, issue type, reference number, follow-up date and status are copied. Complaint letter text and personal narrative are not stored.", "এই অ্যাকাউন্টে " + deviceCases.length + "টি অভিযোগ স্থানান্তর করবেন? শুধু শিরোনাম, সমস্যার ধরন, রেফারেন্স, পরবর্তী তারিখ ও অবস্থা কপি হবে। অভিযোগের সম্পূর্ণ লেখা বা ব্যক্তিগত বিবরণ সংরক্ষিত হবে না।")}</p>
+                <button type="button" className="btn" disabled={syncing} onClick={importDeviceCases}>{syncing ? t("Importing…", "স্থানান্তর হচ্ছে…") : t("Import my device cases", "আমার অভিযোগ স্থানান্তর করুন")}</button>
+              </section>
+            )}
+            {!accountReady && user && <p className="muted">{t("Loading your private cases…", "আপনার ব্যক্তিগত অভিযোগ লোড হচ্ছে…")}</p>}
             {cases.map((c) => (
               <article key={c.id} className="card list">
                 <div className="row"><b>{c.title}</b><span className={"tag" + (c.status === 3 ? " ok" : c.status === 2 ? " warn" : "")}>{say(statuses[c.status])}</span></div>
                 <span className="muted">{say(issues[c.issue].title)}{c.reference && " · " + c.reference}{c.followUp && " · " + t("follow up ", "খোঁজ ") + c.followUp}</span>
                 <div className="bar"><i style={{ width: (c.status + 1) * 25 + "%" }} /></div>
                 <div className="pair">
-                  <select className="chip" aria-label={t("Status", "অবস্থা")} value={c.status} onChange={(e) => setCases(cases.map((x) => (x.id === c.id ? { ...x, status: Number(e.target.value) } : x)))}>
+                  <select className="chip" aria-label={t("Status", "অবস্থা")} value={c.status} onChange={(e) => updateCase(cases.map((x) => (x.id === c.id ? { ...x, status: Number(e.target.value) } : x)))}>
                     {statuses.map((s, i) => <option key={s[0]} value={i}>{say(s)}</option>)}
                   </select>
-                  <button type="button" className="chip" onClick={() => (confirm === c.id ? setCases(cases.filter((x) => x.id !== c.id)) : setConfirm(c.id))}>
+                  <button type="button" className="chip" onClick={() => (confirm === c.id ? deleteCase(c.id) : setConfirm(c.id))}>
                     {confirm === c.id ? t("Tap again to delete", "মুছতে আবার চাপুন") : t("Delete", "মুছুন")}
                   </button>
                 </div>
