@@ -53,7 +53,7 @@ export async function listAssignments(owner: string) {
 
 export async function changeAssignment(owner: string, actor: string, raw: unknown, remove = false) {
   const value = inputSchema.parse(raw);
-  await chamber(owner);
+  await assertChamberAccess(owner);
   const member = await getPool().query("SELECT id FROM chamber_members WHERE owner=$1 AND member_user_id=$2 AND status='ACTIVE'",[owner,value.memberUserId]);
   if (!member.rowCount) throw new HttpError(404,"Active chamber member unavailable.");
   const tables: Record<Kind,{table:string;column:string;recordTable:string}> = {
