@@ -10,8 +10,12 @@ import {
 } from "@/db/schema";
 import { verifiedOwner } from "./lawyer-service";
 import { HttpError } from "./http";
+import { users } from "@/db/schema";
+import { isChamberPilotEmail } from "./chamber-pilot";
 async function access(tx: Tx, owner: string) {
   await verifiedOwner(tx, owner);
+  const [account] = await tx.select({ email: users.email }).from(users).where(eq(users.id, owner)).limit(1);
+  if (isChamberPilotEmail(account?.email)) return;
   const [grant] = await tx
     .select({ id: purchases.id })
     .from(purchases)

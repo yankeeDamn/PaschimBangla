@@ -4,6 +4,7 @@ import { currentUser, homeFor } from "@/lib/access";
 import { ownLawyer } from "@/lib/lawyer-service";
 import { LegalWorkspace } from "@/components/legal-navigation";
 import { LawyerDashboard } from "@/components/lawyer-dashboard";
+import { isCashfreeSandboxConfigured } from "@/lib/chamber-pilot";
 export const metadata = { title: "Advocate dashboard" };
 export default async function Dashboard() {
   const user = await currentUser();
@@ -11,6 +12,7 @@ export default async function Dashboard() {
   if (user.role !== "CUSTOMER") redirect(homeFor(user.role));
   const profile = await ownLawyer(user.id);
   if (profile?.status !== "VERIFIED") redirect("/lawyers/register");
+  const paymentsReady = isCashfreeSandboxConfigured();
   return (
     <LegalWorkspace user={user} title={profile.fullName}>
       <section className="legal-box form-stack">
@@ -23,7 +25,7 @@ export default async function Dashboard() {
         </div>
       </section>
       <LawyerDashboard initialAvailability={profile.isAvailableNow} />
-      <section className="legal-box form-stack"><h2>Chamber Pro · ₹799/month</h2><p>Sandbox checkout only. No live payment.</p><SandboxCheckout product="CHAMBER_PRO"/></section>
+      <section className="legal-box form-stack"><h2>Chamber Pro · ₹799/month</h2><p>{paymentsReady ? "Sandbox checkout is configured; no live payment is enabled." : "Payment integration status: sandbox pending. Verified pilot access is available only to explicitly allowlisted advocate accounts."}</p><SandboxCheckout product="CHAMBER_PRO" enabled={paymentsReady}/></section>
     </LegalWorkspace>
   );
 }

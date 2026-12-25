@@ -5,14 +5,23 @@ import { message, request } from "@/lib/client";
 export function SandboxCheckout({
   product,
   document,
+  enabled = false,
 }: {
   product: "DOCUMENT_PACK" | "CHAMBER_PRO";
+  enabled?: boolean;
   document?: { trackerId: string; documentKind: string; language: string; draft: string };
 }) {
   const [phone, setPhone] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   const intent = useRef({ key: "", id: "" });
+  if (!enabled) return (
+    <section className="office-card form-stack" aria-live="polite">
+      <h3>{product === "CHAMBER_PRO" ? "Chamber Pro payment · Pending" : "Document payment · Pending"}</h3>
+      <p>Sandbox payment setup is pending. No payment will be requested and no purchase will be created until the payment provider is configured and tested.</p>
+      <a href="/purchases">Purchase history</a>
+    </section>
+  );
   async function pay() {
     setBusy(true);
     setError("");

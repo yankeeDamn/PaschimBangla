@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { purchases, platformAudit, trackers, users } from "@/db/schema";
 import { ownLawyer } from "./lawyer-service";
 import { HttpError } from "./http";
+import { isCashfreeSandboxConfigured } from "./chamber-pilot";
 
 export function verifySignature(
   body: string,
@@ -69,6 +70,8 @@ export async function ownedPurchase(owner: string, id: string) {
 }
 export async function checkout(owner: string, input: unknown) {
   const v = purchaseInput.parse(input);
+  if (!isCashfreeSandboxConfigured())
+    throw new HttpError(503, "Sandbox payments are pending configuration. No payment order was created.");
   const amount = v.product === "CHAMBER_PRO" ? 799 : 99;
   if (v.product === "CHAMBER_PRO" && (await ownLawyer(owner))?.status !== "VERIFIED")
     throw new HttpError(403, "A verified advocate account is required.");
