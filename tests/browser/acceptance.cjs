@@ -36,7 +36,7 @@ async function main() {
     assert.ok((await ownCaseSave.json()).some(item => item.id === citizenCaseId));
     await page.goto("/citizen");
     await page.getByRole("link", { name: "My account" }).waitFor();
-    await page.getByRole("button", { name: "Cases" }).click();
+    await page.getByRole("button", { name: "Cases", exact: true }).click();
     await page.getByText("Road repair · Suri", { exact: true }).waitFor();
     const cookie=(await citizen.cookies()).find(c=>c.name==="banglatrack_session");
     assert.ok(cookie && cookie.httpOnly && cookie.secure && cookie.sameSite==="Lax");
