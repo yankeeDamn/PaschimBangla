@@ -14,6 +14,7 @@ const taskInput = z.strictObject({
 const updateInput = z.strictObject({ id: z.uuid(), status: z.enum(["OPEN", "DONE"]) });
 
 export type ChamberTask = {
+  [key: string]: any;
   id: string;
   title: string;
   description: string;
@@ -63,7 +64,7 @@ export async function createChamberTask(owner: string, input: unknown) {
     if (!client.rowCount) throw new HttpError(404, "Client unavailable.");
   }
   if (value.caseId) {
-    const matter = await getPool().query<{ client: string }>(
+    const matter = await getPool().query<{ [key: string]: any; client: string }>(
       "SELECT client FROM chamber_cases WHERE id = $1 AND owner = $2",
       [value.caseId, owner],
     );
@@ -73,7 +74,7 @@ export async function createChamberTask(owner: string, input: unknown) {
     clientId = matter.rows[0].client;
   }
 
-  const result = await getPool().query<{ id: string }>(
+  const result = await getPool().query<{ [key: string]: any; id: string }>(
     `WITH created AS (
        INSERT INTO chamber_tasks
          (owner, created_by, client_id, case_id, title, description, due_date, priority)
