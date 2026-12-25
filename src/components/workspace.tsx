@@ -8,6 +8,7 @@ import {
   ClipboardList,
   Copy,
   Landmark,
+  House,
   Layers3,
   Map as MapIcon,
   MapPin,
@@ -296,6 +297,9 @@ export function Workspace({
         <div className="header-inner">
           <Brand />
           <nav className="app-nav" aria-label="Workspace navigation">
+            <a className="citizen-home-link" href="/citizen" aria-label="Citizen App · নাগরিক অ্যাপ" title="Return to Citizen App">
+              <House size={16} /> <span>Citizen App</span>
+            </a>
             <button className={!all ? "active" : ""} onClick={() => setAll(false)}>
               <MapIcon size={16} /> District atlas
             </button>
