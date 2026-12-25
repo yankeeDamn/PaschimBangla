@@ -271,7 +271,7 @@ export function CitizenApp({
 
           {tab === "cases" && (<>
             <h2>{t("My cases", "আমার অভিযোগ")}</h2>
-            <p className="muted">{t("Saved on this device only. Sign in to open your account workspace and account-linked trackers.", "শুধু এই ডিভাইসে থাকে। অবস্থা আপনি নিজে বদলান।")} <Link href="/login">{t("Sign in for your account trackers", "অ্যাকাউন্টের তথ্যের জন্য সাইন ইন করুন")}</Link></p>
+            <p className="muted">{t("Saved on this device only. Sign in to open your account workspace and account-linked trackers.", "শুধু এই ডিভাইসে থাকে। অবস্থা আপনি নিজে বদলান।")} <Link href="/login?next=%2Fcitizen">{t("Sign in for your account trackers", "অ্যাকাউন্টের তথ্যের জন্য সাইন ইন করুন")}</Link></p>
             {cases.map((c) => (
               <article key={c.id} className="card list">
                 <div className="row"><b>{c.title}</b><span className={"tag" + (c.status === 3 ? " ok" : c.status === 2 ? " warn" : "")}>{say(statuses[c.status])}</span></div>
