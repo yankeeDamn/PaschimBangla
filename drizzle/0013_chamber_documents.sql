@@ -9,7 +9,7 @@ CREATE TABLE "chamber_documents" (
   "created_at" timestamptz NOT NULL DEFAULT now(),
   "updated_at" timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT "chamber_document_case_owner_fk"
-    FOREIGN KEY ("case_id","owner") REFERENCES "chamber_cases"("id","owner") ON DELETE SET NULL,
+    FOREIGN KEY ("case_id","owner") REFERENCES "chamber_cases"("id","owner") ON DELETE RESTRICT,
   CONSTRAINT "chamber_document_title_check" CHECK (length(trim("title")) BETWEEN 1 AND 180),
   CONSTRAINT "chamber_document_type_check" CHECK ("document_type" IN ('GENERAL','LEGAL_NOTICE','RTI','APPLICATION','AFFIDAVIT','REPLY','OTHER')),
   CONSTRAINT "chamber_document_status_check" CHECK ("status" IN ('DRAFT','IN_REVIEW','APPROVED','RETURNED','ARCHIVED')),
