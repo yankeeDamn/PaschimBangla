@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ChamberTask } from "@/lib/chamber-tasks";
 import type { ChamberData } from "@/lib/chamber";
+import { indiaToday } from "@/lib/model";
 
 type Props = { data: ChamberData };
 const priorityLabel: Record<ChamberTask["priority"], string> = {
@@ -39,7 +40,7 @@ export function ChamberTasks({ data }: Props) {
   }, []);
 
   const openCount = tasks.filter((task) => task.status === "OPEN").length;
-  const overdueCount = tasks.filter((task) => task.status === "OPEN" && task.due_date && task.due_date < new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })).length;
+  const overdueCount = tasks.filter((task) => task.status === "OPEN" && task.due_date && task.due_date < indiaToday()).length;
   const cases = useMemo(() => data.matters.filter((item) => !clientId || item.client === clientId), [data.matters, clientId]);
 
   async function createTask(event: React.FormEvent<HTMLFormElement>) {
