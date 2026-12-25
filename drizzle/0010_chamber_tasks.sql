@@ -1,9 +1,12 @@
+ALTER TABLE "chamber_cases"
+  ADD CONSTRAINT "chamber_case_id_owner_unique" UNIQUE ("id", "owner");
+--> statement-breakpoint
 CREATE TABLE "chamber_tasks" (
   "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
   "owner" uuid NOT NULL REFERENCES "users"("id") ON DELETE CASCADE,
   "created_by" uuid NOT NULL REFERENCES "users"("id") ON DELETE RESTRICT,
   "client_id" uuid,
-  "case_id" uuid REFERENCES "chamber_cases"("id") ON DELETE SET NULL,
+  "case_id" uuid,
   "title" text NOT NULL,
   "description" text NOT NULL DEFAULT '',
   "due_date" date,
@@ -14,6 +17,9 @@ CREATE TABLE "chamber_tasks" (
   CONSTRAINT "chamber_task_client_owner_fk"
     FOREIGN KEY ("client_id", "owner")
     REFERENCES "chamber_clients"("id", "owner"),
+  CONSTRAINT "chamber_task_case_owner_fk"
+    FOREIGN KEY ("case_id", "owner")
+    REFERENCES "chamber_cases"("id", "owner"),
   CONSTRAINT "chamber_task_priority_check"
     CHECK ("priority" IN ('LOW', 'NORMAL', 'HIGH', 'URGENT')),
   CONSTRAINT "chamber_task_status_check"
