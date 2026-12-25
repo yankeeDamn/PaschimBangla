@@ -59,8 +59,10 @@ async function main() {
     const order=randomUUID();
     const payment=await citizen.request.post("/api/billing",{data:{id:order,phone:"9876543210",product:"DOCUMENT_PACK",trackerId:tracker.id,documentKind:"RTI",draft:"Private CI draft",language:"BILINGUAL"}});
     assert.equal(payment.status(),503); // No merchant credentials in CI.
+    const {rows:pendingRows}=await pool.query("select id from platform_purchases where id=$1",[order]);
+    assert.equal(pendingRows.length,0); // Reject before creating an orphan pending purchase.
     await page.goto("/purchases");
-    assert.ok(await page.getByText("₹99 · PENDING").isVisible());
+    assert.ok(await page.getByText("No sandbox purchases yet.",{exact:true}).isVisible());
     assert.equal((await citizen.request.post("/api/consultations",{data:{}})).status(),403);
     assert.equal((await citizen.request.get("/api/chamber/logs")).status(),403);
     const other=await context();
@@ -104,7 +106,7 @@ async function main() {
     await management.goto("/admin/source-review?status=Verified&q=Akui");
     await management.getByRole("heading",{name:/Akui/}).waitFor();
     await management.goto("/admin/finance");
-    assert.ok((await management.locator("main").innerText()).includes(order));
+    assert.ok(!(await management.locator("main").innerText()).includes(order)); // No purchase row exists while sandbox is unconfigured.
     assert.ok(!(await management.locator("main").innerText()).includes("Private CI draft"));
     assert.equal((await citizen.request.post("/api/auth/logout",{data:{}})).status(),200);
     assert.equal((await citizen.request.get("/api/chamber/logs")).status(),401);
