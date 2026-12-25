@@ -32,12 +32,15 @@ export function LegalWorkspace({
       <header className="site-header">
         <div className="header-inner">
           <Brand />
-          <Link
-            className="text-link"
-            href={user?.role === "SUPER_ADMIN" ? "/admin" : user ? "/dashboard" : "/"}
-          >
-            District atlas
-          </Link>
+          <nav className="header-workspace-links" aria-label="Workspace navigation">
+            <Link className="text-link" href="/citizen">Citizen app</Link>
+            <Link
+              className="text-link"
+              href={user?.role === "SUPER_ADMIN" ? "/admin" : user ? "/dashboard" : "/"}
+            >
+              District atlas
+            </Link>
+          </nav>
           {user && <Account user={user} />}
         </div>
       </header>

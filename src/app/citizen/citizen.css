@@ -56,3 +56,12 @@
 .citizen dialog::backdrop{background:#0009}.citizen dialog>div{padding:18px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px}
 .citizen .num{font:800 1.5em var(--disp);color:var(--red);white-space:nowrap}
 .citizen .foot{text-align:center;color:var(--mute);font-size:.8em}
+
+/* Account shortcuts added to the signed-in citizen app. */
+.citizen .citizen-account-actions{display:flex;align-items:center;gap:5px;min-width:0}
+.citizen .citizen-account-actions .chip{padding-inline:9px;font-size:.78em;white-space:nowrap}
+.citizen .citizen-account-actions .account{gap:4px;min-width:0}
+.citizen .citizen-account-actions .account-name{display:none}
+.citizen .citizen-account-actions .avatar{width:28px;height:28px;min-width:28px}
+.citizen .header-workspace-links{display:flex;align-items:center;gap:14px}
+@media(max-width:390px){.citizen .citizen-account-actions .chip{padding-inline:7px;font-size:.72em}.citizen .top{gap:6px}}

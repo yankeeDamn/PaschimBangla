@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Bell, CirclePlus, House, LayoutGrid, List, ShieldCheck } from "lucide-react";
 import { districtSeed } from "@/data/districts";
+import type { CurrentUser } from "@/lib/model";
+import { Account } from "./account";
 import { birbhumPoliceStations, controlRoomPhones } from "@/data/birbhum-police";
 import { districtNamesBn, helplines, issues, safetyTips, services, type Pair } from "@/data/citizen-content";
 import { complaintLetter, readCases, type Lang, type SavedCase } from "@/lib/citizen";
@@ -37,7 +39,13 @@ function Alpona() {
   );
 }
 
-export function CitizenApp() {
+export function CitizenApp({
+  user = null,
+  advocateVerified = false,
+}: {
+  user?: CurrentUser | null;
+  advocateVerified?: boolean;
+}) {
   const [lang, setLang] = useState<Lang>("en");
   const [big, setBig] = useState(false);
   const [tab, setTab] = useState<Tab>("home");
@@ -142,6 +150,17 @@ export function CitizenApp() {
       <div className="app">
         <header className="top">
           <Link className="logo" href="/">Bangla<b>Track</b></Link>
+          <div className="citizen-account-actions">
+            {user ? (
+              <>
+                <Link className="chip" href="/dashboard">{t("My account", "আমার অ্যাকাউন্ট")}</Link>
+                {advocateVerified && <Link className="chip" href="/lawyers/dashboard">{t("Advocate", "আইনজীবী")}</Link>}
+                <Account user={user} />
+              </>
+            ) : (
+              <Link className="chip" href="/login?next=%2Fcitizen">{t("Sign in", "সাইন ইন")}</Link>
+            )}
+          </div>
           <button type="button" className="chip" onClick={() => setLang(lang === "en" ? "bn" : "en")}>{t("বাংলা", "English")}</button>
           <button type="button" className="chip" aria-label={t("Larger text", "বড় লেখা")} aria-pressed={big} onClick={() => setBig(!big)}>A+</button>
         </header>
@@ -252,7 +271,7 @@ export function CitizenApp() {
 
           {tab === "cases" && (<>
             <h2>{t("My cases", "আমার অভিযোগ")}</h2>
-            <p className="muted">{t("Saved on this device only. You update the status.", "শুধু এই ডিভাইসে থাকে। অবস্থা আপনি নিজে বদলান।")} <Link href="/login">{t("Sign in for your account trackers", "অ্যাকাউন্টের তথ্যের জন্য সাইন ইন করুন")}</Link></p>
+            <p className="muted">{t("Saved on this device only. Sign in to open your account workspace and account-linked trackers.", "শুধু এই ডিভাইসে থাকে। অবস্থা আপনি নিজে বদলান।")} <Link href="/login?next=%2Fcitizen">{t("Sign in for your account trackers", "অ্যাকাউন্টের তথ্যের জন্য সাইন ইন করুন")}</Link></p>
             {cases.map((c) => (
               <article key={c.id} className="card list">
                 <div className="row"><b>{c.title}</b><span className={"tag" + (c.status === 3 ? " ok" : c.status === 2 ? " warn" : "")}>{say(statuses[c.status])}</span></div>

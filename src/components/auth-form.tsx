@@ -19,14 +19,15 @@ export function AuthForm({
     [error, setError] = useState(""),
     [show, setShow] = useState(false);
   const dest = districtSeed.find((d) => d.slug === district);
-  const legalNext =
+  const safeNext =
+    next === "/citizen" ||
     next === "/lawyers/register" ||
     next === "/lawyers/dashboard" ||
     next === "/dashboard?view=lawyers"
       ? next
       : undefined;
-  const suffix = legalNext
-    ? "?next=" + encodeURIComponent(legalNext)
+  const suffix = safeNext
+    ? "?next=" + encodeURIComponent(safeNext)
     : dest
       ? "?district=" + encodeURIComponent(dest.slug)
       : "";
@@ -42,7 +43,9 @@ export function AuthForm({
         fields,
       );
       location.assign(
-        data.redirect === "/dashboard" ? (legalNext ?? data.redirect + suffix) : data.redirect,
+        data.redirect === "/dashboard"
+          ? safeNext ?? data.redirect + (dest ? "?district=" + encodeURIComponent(dest.slug) : "")
+          : data.redirect,
       );
     } catch (e) {
       setError(message(e));
