@@ -445,6 +445,52 @@ export const chamberCases = pgTable(
   ],
 );
 
+export const chamberMembers = pgTable(
+  "chamber_members",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid().notNull().references(() => users.id, { onDelete: "cascade" }),
+    memberUserId: uuid("member_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    role: text().notNull(),
+    permissions: text().array().notNull().default([]),
+    status: text().notNull().default("ACTIVE"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+  },
+  (t) => [
+    unique("chamber_member_owner_user_unique").on(t.owner, t.memberUserId),
+    index("chamber_members_owner_status").on(t.owner, t.status),
+    index("chamber_members_user_status").on(t.memberUserId, t.status),
+    check("chamber_member_role_check", sql`${t.role} in ('CHAMBER_MANAGER','MOHORI','READ_ONLY_ASSISTANT')`),
+    check("chamber_member_status_check", sql`${t.status} in ('ACTIVE','SUSPENDED','REVOKED')`),
+    check("chamber_member_not_owner", sql`${t.owner} <> ${t.memberUserId}`),
+  ],
+);
+export const chamberInvitations = pgTable(
+  "chamber_invitations",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    owner: uuid().notNull().references(() => users.id, { onDelete: "cascade" }),
+    invitedBy: uuid("invited_by").notNull().references(() => users.id, { onDelete: "restrict" }),
+    email: text().notNull(),
+    tokenHash: text("token_hash").notNull().unique(),
+    role: text().notNull(),
+    permissions: text().array().notNull().default([]),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    acceptedAt: timestamp("accepted_at", { withTimezone: true }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("chamber_invitations_owner_created").on(t.owner, t.createdAt),
+    index("chamber_invitations_pending_email").on(t.email, t.expiresAt)
+      .where(sql`${t.acceptedAt} is null and ${t.revokedAt} is null`),
+    check("chamber_invitation_role_check", sql`${t.role} in ('CHAMBER_MANAGER','MOHORI','READ_ONLY_ASSISTANT')`),
+    check("chamber_invitation_email_check", sql`${t.email} = lower(trim(${t.email})) and length(${t.email}) between 3 and 254`),
+  ],
+);
+
 export const noticeReviews = pgTable(
   "notice_reviews",
   {
