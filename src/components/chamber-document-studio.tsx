@@ -18,12 +18,14 @@ export function ChamberDocumentStudio({ initialDocuments }: { initialDocuments: 
   const [caseId,setCaseId] = useState("");
   const [content,setContent] = useState("");
   const [note,setNote] = useState("");
+  const [viewVersion,setViewVersion] = useState("");
   const [busy,setBusy] = useState(false);
   const [status,setStatus] = useState("");
   function load(id: string) {
     const doc = initialDocuments.find(d => d.id === id);
     setSelected(id); setTitle(doc?.title ?? ""); setDocumentType(doc?.document_type ?? "GENERAL");
     setCaseId(doc?.case_id ?? ""); setContent(doc?.content ?? "");
+    setViewVersion(doc ? String(doc.current_version) : "");
   }
   async function act(payload: Record<string,unknown>) {
     if (busy) return;
@@ -47,6 +49,7 @@ export function ChamberDocumentStudio({ initialDocuments }: { initialDocuments: 
       <label>Document title<input value={title} onChange={e=>setTitle(e.target.value)} maxLength={180} required /></label>
       <label>Document type<select value={documentType} onChange={e=>setDocumentType(e.target.value)}>{types.map(t=><option key={t} value={t}>{t.replaceAll("_"," ")}</option>)}</select></label>
       <label>Linked chamber case ID (optional)<input value={caseId} onChange={e=>setCaseId(e.target.value)} placeholder="Case UUID" /></label>
+      {current && <label>Version history<select value={viewVersion} onChange={e=>{const version=e.target.value;setViewVersion(version);const item=current.versions?.find(v=>String(v.version)===version);if(item)setContent(item.content);}}>{(current.versions ?? []).map(v=><option key={v.version} value={String(v.version)}>Version {v.version} · {new Date(v.created_at).toLocaleString("en-IN")}</option>)}</select></label>}
       <label>Document text<textarea value={content} onChange={e=>setContent(e.target.value)} rows={14} maxLength={100000} /></label>
       <button disabled={busy || !title.trim()} onClick={()=>act({action:"save",id:selected || undefined,title,documentType,caseId:caseId || null,content})}>Save draft / new version</button>
       {selected && current?.status !== "APPROVED" && current?.status !== "ARCHIVED" && <button disabled={busy} onClick={()=>act({action:"submit",id:selected})}>Submit for advocate review</button>}
@@ -59,7 +62,7 @@ export function ChamberDocumentStudio({ initialDocuments }: { initialDocuments: 
       <p role="status">{status}</p>
     </div>
     <section className="form-stack"><h2>Version history</h2>
-      {initialDocuments.map(d=><article className="office-card" key={d.id}><strong>{d.title}</strong><p>{statusLabel[d.status] ?? d.status} · Current version {d.current_version} · Updated {new Date(d.updated_at).toLocaleString("en-IN")}</p><button type="button" onClick={()=>load(d.id)}>Open current version</button></article>)}
+      {initialDocuments.map(d=><article className="office-card" key={d.id}><strong>{d.title}</strong><p>{statusLabel[d.status] ?? d.status} · Current version {d.current_version} · {d.versions?.length ?? 1} recent version(s) retained here · Updated {new Date(d.updated_at).toLocaleString("en-IN")}</p><button type="button" onClick={()=>load(d.id)}>Open current version</button></article>)}
       {!initialDocuments.length && <p>No chamber documents yet.</p>}
     </section>
   </main>;
