@@ -22,6 +22,7 @@ export type ChamberDocument = {
   id: string; title: string; document_type: string; status: string;
   current_version: number; case_id: string | null; updated_at: string;
   content: string; version_created_at: string;
+  versions: { version: number; content: string; created_at: string }[];
 };
 
 export async function listChamberDocuments(owner: string): Promise<ChamberDocument[]> {
@@ -29,9 +30,16 @@ export async function listChamberDocuments(owner: string): Promise<ChamberDocume
   const result = await getPool().query<ChamberDocument>(
     `SELECT d.id,d.title,d.document_type,d.status,d.current_version,d.case_id,
             d.updated_at::text,v.content,v.created_at::text AS version_created_at
+       ,vh.versions
        FROM chamber_documents d
        JOIN chamber_document_versions v
          ON v.document_id=d.id AND v.owner=d.owner AND v.version=d.current_version
+       LEFT JOIN LATERAL (
+         SELECT json_agg(json_build_object('version',recent.version,'content',recent.content,'created_at',recent.created_at)
+                         ORDER BY recent.version DESC) AS versions
+           FROM (SELECT version,content,created_at FROM chamber_document_versions
+                  WHERE document_id=d.id AND owner=d.owner ORDER BY version DESC LIMIT 10) recent
+       ) vh ON true
       WHERE d.owner=$1 AND d.status <> 'ARCHIVED'
       ORDER BY d.updated_at DESC LIMIT 100`, [owner]);
   return result.rows;
