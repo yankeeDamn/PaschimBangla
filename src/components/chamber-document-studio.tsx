@@ -17,7 +17,6 @@ export function ChamberDocumentStudio({ initialDocuments }: { initialDocuments: 
   const [documentType,setDocumentType] = useState("GENERAL");
   const [caseId,setCaseId] = useState("");
   const [content,setContent] = useState("");
-  const [note,setNote] = useState("");
   const [viewVersion,setViewVersion] = useState("");
   const [busy,setBusy] = useState(false);
   const [status,setStatus] = useState("");
@@ -55,8 +54,7 @@ export function ChamberDocumentStudio({ initialDocuments }: { initialDocuments: 
       {selected && current?.status !== "APPROVED" && current?.status !== "ARCHIVED" && <button disabled={busy} onClick={()=>act({action:"submit",id:selected})}>Submit for advocate review</button>}
       {selected && current?.status === "IN_REVIEW" && <>
         <button disabled={busy} onClick={()=>act({action:"approve",id:selected})}>Approve document</button>
-        <label>Return note (kept private)<input value={note} onChange={e=>setNote(e.target.value)} maxLength={1000}/></label>
-        <button disabled={busy} onClick={()=>act({action:"return",id:selected,note})}>Return for changes</button>
+        <button disabled={busy} onClick={()=>act({action:"return",id:selected})}>Return for changes</button>
       </>}
       {selected && current?.status !== "ARCHIVED" && current?.status !== "IN_REVIEW" && <button disabled={busy} onClick={()=>act({action:"archive",id:selected})}>Archive</button>}
       <p role="status">{status}</p>
