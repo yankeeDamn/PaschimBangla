@@ -8,7 +8,7 @@ export function POST(req:Request) {
  return endpoint(async()=>{
   const ip=req.headers.get("x-real-ip")??req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()??"unknown";
   await throttle("public-grievance:"+ip,8);
-  const input=grievanceInput.parse(await readBody(req,24000));
+  const input=grievanceInput.parse(await readBody(req,65536));
   const user=await currentUser();
   if(user&&user.role!=="CUSTOMER") throw new HttpError(403,"Use a citizen account to save this grievance.");
   const reference="PB-"+randomBytes(5).toString("hex").toUpperCase();
