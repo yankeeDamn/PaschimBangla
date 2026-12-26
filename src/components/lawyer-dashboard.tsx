@@ -4,7 +4,7 @@ import { useState } from "react";
 import { request, message } from "@/lib/client";
 import { ConsultationList } from "./consultation-list";
 import { CalendarClock, CircleCheck, CircleHelp, Clock3 } from "lucide-react";
-import { LanguageToggle, useLanguagePreference } from "./language-preference";
+import { useLanguagePreference } from "./language-preference";
 
 export function LawyerDashboard({ initialAvailability }: { initialAvailability: boolean }) {
   const { language } = useLanguagePreference();
@@ -31,7 +31,6 @@ export function LawyerDashboard({ initialAvailability }: { initialAvailability: 
 
   return (
     <div className="form-stack" style={{ gap: 16 }}>
-      <div style={{ display: "flex", justifyContent: "flex-end" }}><LanguageToggle /></div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,210px),1fr))", gap: 12 }}>
         <article style={{ border: "1px solid #d9dfd3", borderRadius: 11, padding: 15, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -39,7 +38,7 @@ export function LawyerDashboard({ initialAvailability }: { initialAvailability: 
             <div><strong style={{ display: "block", fontSize: 13 }}>{t("Availability preference", "উপস্থিতির পছন্দ")}</strong><small style={{ color: "#647469" }}>{t("Private profile setting", "ব্যক্তিগত প্রোফাইল সেটিং")}</small></div>
           </div>
           <button type="button" className="availability-switch" role="switch" aria-label={t("Available now", "এখন উপলব্ধ")} aria-checked={available} disabled={busy} onClick={toggle}>
-            <i />{busy ? "Saving…" : available ? "Available" : "Away"}
+            <i />{busy ? t("Saving…", "সংরক্ষণ হচ্ছে…") : available ? t("Available", "উপলব্ধ") : t("Away", "অনুপস্থিত")}
           </button>
         </article>
         <article style={{ border: "1px solid #d9dfd3", borderRadius: 11, padding: 15, display: "flex", alignItems: "center", gap: 10 }}>
