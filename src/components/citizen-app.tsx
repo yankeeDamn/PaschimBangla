@@ -9,6 +9,7 @@ import { birbhumPoliceStations, controlRoomPhones } from "@/data/birbhum-police"
 import { districtNamesBn, helplines, issues, safetyTips, services, type Pair } from "@/data/citizen-content";
 import { complaintLetter, readCases, type Lang, type SavedCase } from "@/lib/citizen";
 import { request, message } from "@/lib/client";
+import { useLanguagePreference } from "./language-preference";
 
 const storageKey = "banglatrack-citizen-v1";
 const tabs = [
@@ -47,6 +48,7 @@ export function CitizenApp({
   user?: CurrentUser | null;
   advocateVerified?: boolean;
 }) {
+  const { language: sharedLanguage, changeLanguage } = useLanguagePreference();
   const [lang, setLang] = useState<Lang>("en");
   const [big, setBig] = useState(false);
   const [tab, setTab] = useState<Tab>("home");
@@ -72,7 +74,10 @@ export function CitizenApp({
     let localCases: SavedCase[] = [];
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-      if (saved.lang === "bn") setLang("bn");
+      const shared = localStorage.getItem("banglatrack-language");
+      const initialLanguage = shared === "bn" || shared === "en" ? shared : saved.lang === "bn" ? "bn" : "en";
+      setLang(initialLanguage);
+      changeLanguage(initialLanguage);
       if (saved.big === true) setBig(true);
       if (districtNamesBn[saved.district]) setDistrict(saved.district);
       localCases = readCases(saved.cases, issues.length);
@@ -93,7 +98,9 @@ export function CitizenApp({
       setLoaded(true);
     }
     return () => { active = false; };
-  }, [user?.id]);
+  }, [user?.id, changeLanguage]);
+  useEffect(() => { if (loaded && sharedLanguage !== lang) setLang(sharedLanguage); }, [sharedLanguage, loaded, lang]);
+
   // Guest cases remain local; signed-in account cases are stored on the server.
   useEffect(() => {
     if (!loaded || user) return;
@@ -243,7 +250,7 @@ export function CitizenApp({
               <Link className="chip" href="/login?next=%2Fcitizen">{t("Sign in", "সাইন ইন")}</Link>
             )}
           </div>
-          <button type="button" className="chip" onClick={() => setLang(lang === "en" ? "bn" : "en")}>{t("বাংলা", "English")}</button>
+          <button type="button" className="chip" onClick={() => { const next = lang === "en" ? "bn" : "en"; setLang(next); changeLanguage(next); }}>{t("বাংলা", "English")}</button>
           <button type="button" className="chip" aria-label={t("Larger text", "বড় লেখা")} aria-pressed={big} onClick={() => setBig(!big)}>A+</button>
         </header>
         <main className="screen" key={tab + draft.step + (letter ? "done" : "")}>

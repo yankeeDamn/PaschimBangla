@@ -1,4 +1,5 @@
 import "@fontsource-variable/dm-sans/wght.css";
+import "@fontsource-variable/anek-bangla/wght.css";
 import "@fontsource-variable/newsreader/wght.css";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import type { Metadata } from "next";
