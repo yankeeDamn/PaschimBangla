@@ -3,6 +3,7 @@ import { ArrowUpRight, Phone, Scale } from "lucide-react";
 import type { CurrentUser } from "@/lib/model";
 import { Brand } from "./common";
 import { Account } from "./account";
+import { LanguageToggle } from "./language-preference";
 export function LegalHelpBar({ verified = false }: { verified?: boolean }) {
   return (
     <nav className="legal-help-bar" aria-label="Emergency and legal help">
@@ -41,6 +42,7 @@ export function LegalWorkspace({
               District atlas
             </Link>
           </nav>
+          <LanguageToggle compact />
           {user && <Account user={user} />}
         </div>
       </header>
