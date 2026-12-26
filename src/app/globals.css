@@ -2046,3 +2046,37 @@ label small {
   .atlas-layer-menu { bottom: 58px; left: 8px; }
   .bt-colour-map .bt-map-selection { right: 8px; }
 }
+
+
+/* Shared English/Bengali workspace language control */
+.bt-language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffef8;
+  width: fit-content;
+}
+.bt-language-toggle button {
+  min-height: 30px;
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: #52675a;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+}
+.bt-language-toggle button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--green);
+}
+.bt-language-toggle button:focus-visible {
+  outline: 3px solid #b37335;
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .bt-language-toggle button { min-height: 34px; padding-inline: 9px; }
+}
