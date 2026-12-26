@@ -2080,3 +2080,5 @@ label small {
 @media (max-width: 520px) {
   .bt-language-toggle button { min-height: 34px; padding-inline: 9px; }
 }
+
+html[lang="bn"] body { font-family: "Anek Bangla Variable", "Noto Sans Bengali", var(--sans); }
