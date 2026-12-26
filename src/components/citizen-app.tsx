@@ -98,7 +98,7 @@ export function CitizenApp({
       setLoaded(true);
     }
     return () => { active = false; };
-  }, [user?.id]);
+  }, [user?.id, changeLanguage]);
   useEffect(() => { if (loaded && sharedLanguage !== lang) setLang(sharedLanguage); }, [sharedLanguage, loaded, lang]);
 
   // Guest cases remain local; signed-in account cases are stored on the server.
