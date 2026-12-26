@@ -122,3 +122,58 @@ export async function changeAssignment(owner: string, actor: string, raw: unknow
     client.release();
   }
 }
+
+
+const staffTaskUpdateSchema = z.strictObject({
+  taskId: z.uuid(),
+  status: z.enum(["OPEN", "DONE"]),
+});
+
+/**
+ * Staff task updates are deliberately narrow: the caller must have tasks:update,
+ * an active membership and an explicit assignment to this exact task.
+ * Membership, assignment and task rows are locked in one transaction so a
+ * concurrent suspension/reassignment cannot race the write.
+ */
+export async function updateAssignedStaffTask(userId: string, raw: unknown) {
+  const value = staffTaskUpdateSchema.parse(raw);
+  const member = await activeMembership(userId);
+  if (!member.permissions.includes("tasks:update")) {
+    throw new HttpError(403, "Your chamber permissions do not allow task updates.");
+  }
+
+  const client = await getPool().connect();
+  try {
+    await client.query("BEGIN");
+    const active = await client.query(
+      "SELECT id FROM chamber_members WHERE owner=$1 AND member_user_id=$2 AND status='ACTIVE' FOR UPDATE",
+      [member.owner, userId],
+    );
+    if (!active.rowCount) throw new HttpError(403, "Your chamber membership is no longer active.");
+
+    const assigned = await client.query(
+      `SELECT t.id FROM chamber_task_assignments a
+         JOIN chamber_tasks t ON t.id=a.task_id AND t.owner=a.owner
+        WHERE a.owner=$1 AND a.member_user_id=$2 AND a.task_id=$3
+        FOR UPDATE OF a,t`,
+      [member.owner, userId, value.taskId],
+    );
+    if (!assigned.rowCount) throw new HttpError(404, "This task is not assigned to your account.");
+
+    await client.query(
+      "UPDATE chamber_tasks SET status=$3, updated_at=now() WHERE id=$1 AND owner=$2",
+      [value.taskId, member.owner, value.status],
+    );
+    await client.query(
+      "INSERT INTO platform_audit (actor,subject,event) VALUES ($1,$2,$3)",
+      [userId, value.taskId, value.status === "DONE" ? "CHAMBER_STAFF_TASK_COMPLETED" : "CHAMBER_STAFF_TASK_REOPENED"],
+    );
+    await client.query("COMMIT");
+    return { saved: true };
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
