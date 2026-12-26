@@ -76,12 +76,12 @@ export function StaffWorkspace({ data }: { data: StaffData }) {
           <article key={task.id} className="office-card form-stack">
             <div>
               <strong>{task.title}</strong>
-              <p>{task.status} · {task.priority}{task.due_date ? " · Due " + task.due_date : ""}</p>
+              <p>{task.status === "DONE" ? t("Completed", "সম্পন্ন") : t("Open", "বাকি")} · {task.priority}{task.due_date ? " · " + t("Due", "শেষ তারিখ") + " " + task.due_date : ""}</p>
               {task.description && <p>{task.description}</p>}
             </div>
             {canUpdateTasks && (
               <button type="button" disabled={busyId !== null} onClick={() => updateTask(task.id, task.status === "DONE" ? "OPEN" : "DONE")}>
-                {busyId === task.id ? "Saving…" : task.status === "DONE" ? "Reopen task" : "Mark complete"}
+                {busyId === task.id ? t("Saving…", "সংরক্ষণ হচ্ছে…") : task.status === "DONE" ? t("Reopen task", "আবার খুলুন") : t("Mark complete", "সম্পন্ন করুন")}
               </button>
             )}
           </article>
@@ -95,7 +95,7 @@ export function StaffWorkspace({ data }: { data: StaffData }) {
         {!data.permissions.includes("cases:read") ? <p>{t("Case access has not been granted.", "মামলা দেখার অনুমতি দেওয়া হয়নি।")}</p> : !data.cases.length ? <p>{t("No cases assigned.", "কোনও মামলা বরাদ্দ নেই।")}</p> : data.cases.map((item) => (
           <article key={item.id}>
             <strong>{item.title}</strong>
-            <p>{item.status}{item.hearing ? " · Next hearing " + item.hearing : ""}</p>
+            <p>{item.status === "OPEN" ? t("Open", "চলমান") : t("Closed", "নিষ্পত্তি")} {item.hearing ? " · " + t("Next hearing", "পরবর্তী শুনানি") + " " + item.hearing : ""}</p>
           </article>
         ))}
       </section>
