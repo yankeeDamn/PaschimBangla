@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { getPool } from "../src/db";
-import { changeAssignment, staffWorkspace } from "../src/lib/chamber-staff";
+import { changeAssignment, staffWorkspace, updateAssignedStaffTask } from "../src/lib/chamber-staff";
 
 test(
   "Phase 8: Chamber staff access is owner-scoped, permission-gated, and revoked immediately",
@@ -18,6 +18,7 @@ test(
       staffNone: randomUUID(),
       clientA: randomUUID(),
       clientB: randomUUID(),
+      taskA: randomUUID(),
       memberRead: randomUUID(),
       memberNone: randomUUID(),
     };
@@ -56,9 +57,30 @@ test(
         `INSERT INTO chamber_members
           (id,owner,member_user_id,role,permissions,status)
          VALUES
-          ($1,$2,$3,'MOHORI',ARRAY['clients:read'],'ACTIVE'),
+          ($1,$2,$3,'MOHORI',ARRAY['clients:read','tasks:read','tasks:update'],'ACTIVE'),
           ($4,$2,$5,'READ_ONLY_ASSISTANT',ARRAY[]::text[],'ACTIVE')`,
         [ids.memberRead, ids.ownerA, ids.staffRead, ids.memberNone, ids.staffNone],
+      );
+
+      await pool.query(
+        "INSERT INTO chamber_tasks (id,owner,created_by,title,description) VALUES ($1,$2,$2,'Prepare filing bundle','Fixture task')",
+        [ids.taskA, ids.ownerA],
+      );
+      await pool.query(
+        "INSERT INTO chamber_task_assignments (owner,task_id,member_user_id,assigned_by) VALUES ($1,$2,$3,$1)",
+        [ids.ownerA, ids.taskA, ids.staffRead],
+      );
+
+      // A staff task update requires both tasks:update and this exact assignment.
+      await updateAssignedStaffTask(ids.staffRead, { taskId: ids.taskA, status: "DONE" });
+      const taskStatus = await pool.query("SELECT status FROM chamber_tasks WHERE id=$1 AND owner=$2", [ids.taskA, ids.ownerA]);
+      assert.equal(taskStatus.rows[0].status, "DONE");
+      await assert.rejects(
+        updateAssignedStaffTask(ids.staffNone, { taskId: ids.taskA, status: "OPEN" }),
+        (error: unknown) => {
+          assert.equal((error as { status?: number }).status, 403);
+          return true;
+        },
       );
 
       // A valid assignment is visible to the staff member with clients:read.
@@ -123,6 +145,8 @@ test(
       await pool.query("DELETE FROM chamber_members WHERE id = ANY($1::uuid[])", [
         [ids.memberRead, ids.memberNone],
       ]);
+      await pool.query("DELETE FROM chamber_task_assignments WHERE task_id=$1", [ids.taskA]);
+      await pool.query("DELETE FROM chamber_tasks WHERE id=$1", [ids.taskA]);
       await pool.query("DELETE FROM chamber_clients WHERE id = ANY($1::uuid[])", [
         [ids.clientA, ids.clientB],
       ]);
