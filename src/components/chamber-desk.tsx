@@ -5,6 +5,7 @@ import type { ChamberData } from "@/lib/chamber";
 import { indiaToday } from "@/lib/model";
 import { request, message } from "@/lib/client";
 import { ChamberTasks } from "@/components/chamber-tasks";
+import { ChamberRecords } from "@/components/chamber-records";
 export function ChamberDesk({ data }: { data: ChamberData }) {
   const router = useRouter(),
     [client, setClient] = useState(""),
@@ -72,6 +73,7 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
         <a href="/chamber/reports">Reports & Analytics</a>
         <a href="#chamber-tasks">Daily tasks</a>
         <a href="#chamber-hearings">Hearing diary</a>
+        <a href="#chamber-records">Case & client overview</a>
         <a href="#chamber-clients">Client intake</a>
         <a href="#chamber-cases">Cases</a>
       </div>
@@ -80,6 +82,9 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
         <a href="/purchases">Subscription history</a>
       </nav>
       <ChamberTasks data={data} />
+      <div id="chamber-records">
+        <ChamberRecords data={data} onSelectClient={setClient} onSelectCase={setMatter} />
+      </div>
       <section id="chamber-hearings" className="office-card form-stack">
         <h2>Hearing diary · শুনানির দিনপঞ্জি</h2>
         <p>{hearings.filter(m => m.hearing === today).length} today · {hearings.filter(m => (m.hearing ?? "") < today).length} past hearing dates to review</p>
