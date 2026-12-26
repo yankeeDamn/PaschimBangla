@@ -92,7 +92,7 @@ test(
       const assigned = await staffWorkspace(ids.staffRead);
       assert.deepEqual(assigned.clients.map((client) => client.id), [ids.clientA]);
       assert.deepEqual(assigned.cases, []);
-      assert.deepEqual(assigned.tasks, []);
+      assert.deepEqual(assigned.tasks.map((task) => task.id), [ids.taskA]);
 
       // A record owned by a different advocate cannot be assigned into this chamber.
       await assert.rejects(
