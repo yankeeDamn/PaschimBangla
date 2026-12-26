@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export type WorkspaceLanguage = "en" | "bn";
 const STORAGE_KEY = "banglatrack-language";
@@ -33,7 +33,7 @@ export function useLanguagePreference() {
     };
   }, []);
 
-  function changeLanguage(next: WorkspaceLanguage) {
+  const changeLanguage = useCallback((next: WorkspaceLanguage) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -42,7 +42,7 @@ export function useLanguagePreference() {
     document.documentElement.lang = next;
     setLanguage(next);
     window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: next }));
-  }
+  }, []);
 
   return { language, changeLanguage };
 }
