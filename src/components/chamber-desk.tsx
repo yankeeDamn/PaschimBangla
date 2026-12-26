@@ -6,7 +6,10 @@ import { indiaToday } from "@/lib/model";
 import { request, message } from "@/lib/client";
 import { ChamberTasks } from "@/components/chamber-tasks";
 import { ChamberRecords } from "@/components/chamber-records";
+import { LanguageToggle, useLanguagePreference } from "@/components/language-preference";
 export function ChamberDesk({ data }: { data: ChamberData }) {
+  const { language } = useLanguagePreference();
+  const t = (en: string, bn: string) => language === "bn" ? bn : en;
   const router = useRouter(),
     [client, setClient] = useState(""),
     [matter, setMatter] = useState(""),
@@ -63,75 +66,75 @@ export function ChamberDesk({ data }: { data: ChamberData }) {
   }
   return (
     <main className="help-page form-stack bt-workspace-page">
-      <a href="/lawyers/dashboard">Advocate dashboard</a> · <a href="/chamber/team">Manage chamber team</a>
-      <h1>Chamber OS · Private chamber</h1>
+      <div className="row-between" style={{ flexWrap: "wrap" }}><div><a href="/lawyers/dashboard">{t("Advocate dashboard", "আইনজীবী ড্যাশবোর্ড")}</a> · <a href="/chamber/team">{t("Manage chamber team", "চেম্বার টিম পরিচালনা")}</a></div><LanguageToggle compact /></div>
+      <h1>{t("Chamber OS · Private chamber", "চেম্বার ওএস · ব্যক্তিগত চেম্বার")}</h1>
       <div className="bt-workspace-shortcuts">
-        <a href="/chamber/documents">Document Studio</a>
-        <a href="/chamber/accounts">Fees & Accounts</a>
-        <a href="/chamber/notifications">Notifications</a>
-        <a href="/chamber/assistant">Legal Assistant</a>
-        <a href="/chamber/reports">Reports & Analytics</a>
-        <a href="#chamber-tasks">Daily tasks</a>
-        <a href="#chamber-hearings">Hearing diary</a>
-        <a href="#chamber-records">Case & client overview</a>
-        <a href="#chamber-clients">Client intake</a>
-        <a href="#chamber-cases">Cases</a>
+        <a href="/chamber/documents">{t("Document Studio", "নথি স্টুডিও")}</a>
+        <a href="/chamber/accounts">{t("Fees & Accounts", "ফি ও হিসাব")}</a>
+        <a href="/chamber/notifications">{t("Notifications", "বিজ্ঞপ্তি")}</a>
+        <a href="/chamber/assistant">{t("Legal Assistant", "আইনি সহায়ক")}</a>
+        <a href="/chamber/reports">{t("Reports & Analytics", "রিপোর্ট ও বিশ্লেষণ")}</a>
+        <a href="#chamber-tasks">{t("Daily tasks", "দৈনিক কাজ")}</a>
+        <a href="#chamber-hearings">{t("Hearing diary", "শুনানির দিনপঞ্জি")}</a>
+        <a href="#chamber-records">{t("Case & client overview", "মামলা ও মক্কেলের সারসংক্ষেপ")}</a>
+        <a href="#chamber-clients">{t("Client intake", "মক্কেলের তথ্য")}</a>
+        <a href="#chamber-cases">{t("Cases", "মামলা")}</a>
       </div>
       <nav>
-        <a href="/api/chamber/logs">Download case log (CSV)</a> ·{" "}
-        <a href="/purchases">Subscription history</a>
+        <a href="/api/chamber/logs">{t("Download case log (CSV)", "মামলার তালিকা ডাউনলোড (CSV)")}</a> ·{" "}
+        <a href="/purchases">{t("Subscription history", "সাবস্ক্রিপশনের ইতিহাস")}</a>
       </nav>
       <ChamberTasks data={data} />
       <div id="chamber-records">
         <ChamberRecords data={data} onSelectClient={setClient} onSelectCase={setMatter} />
       </div>
       <section id="chamber-hearings" className="office-card form-stack">
-        <h2>Hearing diary · শুনানির দিনপঞ্জি</h2>
+        <h2>{t("Hearing diary", "শুনানির দিনপঞ্জি")}</h2>
         <p>{hearings.filter(m => m.hearing === today).length} today · {hearings.filter(m => (m.hearing ?? "") < today).length} past hearing dates to review</p>
-        <label>Hearing period<select value={diaryFilter} onChange={e=>setDiaryFilter(e.target.value)}><option value="upcoming">Upcoming (including today)</option><option value="past">Past dates to review</option><option value="all">All open cases</option></select></label>
-        <label>Specific date<input type="date" value={diaryDate} onChange={e=>{setDiaryDate(e.target.value);setDiaryFilter("all");}} /></label>
-        <button type="button" onClick={()=>setDiaryDate("")}>Clear date filter</button>
-        {!visibleHearings.length && <p>No hearings match this selection.</p>}
+        <label>{t("Hearing period", "শুনানির সময়কাল")}<select value={diaryFilter} onChange={e=>setDiaryFilter(e.target.value)}><option value="upcoming">{t("Upcoming (including today)", "আসন্ন (আজসহ)")}</option><option value="past">{t("Past dates to review", "পর্যালোচনার জন্য অতীতের তারিখ")}</option><option value="all">{t("All open cases", "সব চলমান মামলা")}</option></select></label>
+        <label>{t("Specific date", "নির্দিষ্ট তারিখ")}<input type="date" value={diaryDate} onChange={e=>{setDiaryDate(e.target.value);setDiaryFilter("all");}} /></label>
+        <button type="button" onClick={()=>setDiaryDate("")}>{t("Clear date filter", "তারিখের ফিল্টার মুছুন")}</button>
+        {!visibleHearings.length && <p>{t("No hearings match this selection.", "এই নির্বাচনের সঙ্গে কোনও শুনানি মেলেনি।")}</p>}
         {visibleHearings.map(m=><p key={m.id}><time>{m.hearing}</time> · <button type="button" onClick={()=>{setMatter(m.id);document.getElementById("chamber-cases")?.scrollIntoView({block:"start"});}}>{m.title}</button></p>)}
       </section>
       <details className="office-card">
-        <summary>Customize client intake</summary>
+        <summary>{t("Customize client intake", "মক্কেলের তথ্যের ফর্ম সাজান")}</summary>
         <form className="form-stack" onSubmit={(e) => submit(e, "form")}>
-          <label>Questions, one per line<textarea name="fields" defaultValue={data.fields.join("\n")} /></label>
-          <button disabled={busy}>Save form</button>
+          <label>{t("Questions, one per line", "প্রতি লাইনে একটি প্রশ্ন")}<textarea name="fields" defaultValue={data.fields.join("\n")} /></label>
+          <button disabled={busy}>{t("Save form", "ফর্ম সংরক্ষণ করুন")}</button>
         </form>
       </details>
       <section id="chamber-clients" className="office-card form-stack">
-        <h2>Client intake · মক্কেলের তথ্য</h2>
+        <h2>{t("Client intake", "মক্কেলের তথ্য")}</h2>
         <p>Collect only necessary information. Explain the purpose to the client before recording personal data. <a href="/privacy">Privacy notice</a></p>
-        <label>Client record<select value={client} onChange={(e) => setClient(e.target.value)}>
-          <option value="">New client</option>
+        <label>{t("Client record", "মক্কেলের নথি")}<select value={client} onChange={(e) => setClient(e.target.value)}>
+          <option value="">{t("New client", "নতুন মক্কেল")}</option>
           {data.people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select></label>
         <form key={client} className="form-stack" onSubmit={(e) => submit(e, "client")}>
-          <label>Client name<input name="name" required maxLength={100} defaultValue={person?.name} /></label>
-          <label>Indian mobile (optional)<input type="tel" name="phone" pattern="[0-9]{10}" defaultValue={person?.phone ?? ""} /></label>
+          <label>{t("Client name", "মক্কেলের নাম")}<input name="name" required maxLength={100} defaultValue={person?.name} /></label>
+          <label>{t("Indian mobile (optional)", "ভারতীয় মোবাইল (ঐচ্ছিক)")}<input type="tel" name="phone" pattern="[0-9]{10}" defaultValue={person?.phone ?? ""} /></label>
           {data.fields.map((k, i) => <label key={k}>{k}<input name={"field" + i} maxLength={500} defaultValue={person?.intake[k] ?? ""} /></label>)}
-          <button disabled={busy}>Save client</button>
+          <button disabled={busy}>{t("Save client", "মক্কেলের তথ্য সংরক্ষণ")}</button>
         </form>
         {person?.phone && <a href={"https://wa.me/91" + person.phone + "?text=" + encodeURIComponent("Please contact the chamber about your appointment.")} target="_blank" rel="noreferrer">Open WhatsApp reminder</a>}
       </section>
       <section id="chamber-cases" className="office-card form-stack">
-        <h2>Cases</h2>
-        <label>Case record<select value={matter} onChange={(e) => setMatter(e.target.value)}>
-          <option value="">New case</option>
+        <h2>{t("Cases", "মামলা")}</h2>
+        <label>{t("Case record", "মামলার নথি")}<select value={matter} onChange={(e) => setMatter(e.target.value)}>
+          <option value="">{t("New case", "নতুন মামলা")}</option>
           {data.matters.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
         </select></label>
         <form key={matter} className="form-stack" onSubmit={(e) => submit(e, "case")}>
-          <label>Client<select name="client" required defaultValue={current?.client ?? ""}>
-            <option value="">Select client</option>
+          <label>{t("Client", "মক্কেল")}<select name="client" required defaultValue={current?.client ?? ""}>
+            <option value="">{t("Select client", "মক্কেল নির্বাচন করুন")}</option>
             {data.people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select></label>
-          <label>Case title<input name="title" required maxLength={100} defaultValue={current?.title} /></label>
-          <label>Status<select name="status" defaultValue={current?.status}><option>OPEN</option><option>CLOSED</option></select></label>
-          <label>Next hearing<input type="date" name="hearing" defaultValue={current?.hearing ?? ""} /></label>
-          <label>Case notes<textarea name="notes" maxLength={5000} defaultValue={current?.notes} /></label>
-          <button disabled={busy}>Save case</button>
+          <label>{t("Case title", "মামলার শিরোনাম")}<input name="title" required maxLength={100} defaultValue={current?.title} /></label>
+          <label>{t("Status", "অবস্থা")}<select name="status" defaultValue={current?.status}><option>OPEN</option><option>CLOSED</option></select></label>
+          <label>{t("Next hearing", "পরবর্তী শুনানি")}<input type="date" name="hearing" defaultValue={current?.hearing ?? ""} /></label>
+          <label>{t("Case notes", "মামলার নোট")}<textarea name="notes" maxLength={5000} defaultValue={current?.notes} /></label>
+          <button disabled={busy}>{t("Save case", "মামলার তথ্য সংরক্ষণ")}</button>
         </form>
       </section>
       <p role="status">{status}</p>
