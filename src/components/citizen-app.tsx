@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Bell, CirclePlus, House, LayoutGrid, List, ShieldCheck } from "lucide-react";
+import { Bell, CirclePlus, House, LayoutGrid, List, ShieldCheck, Megaphone } from "lucide-react";
+import { GrievanceComposer } from "./grievance-composer";
 import { districtSeed } from "@/data/districts";
 import type { CurrentUser } from "@/lib/model";
 import { Account } from "./account";
@@ -18,6 +19,7 @@ const tabs = [
   { id: "report", Icon: CirclePlus, label: ["Report", "জানান"] },
   { id: "safety", Icon: ShieldCheck, label: ["Safety", "নিরাপত্তা"] },
   { id: "cases", Icon: List, label: ["Cases", "অভিযোগ"] },
+  { id: "escalate", Icon: Megaphone, label: ["Escalate", "জনস্বার্থে জানান"] },
 ] as const;
 type Tab = (typeof tabs)[number]["id"];
 const statuses: Pair[] = [["Draft", "খসড়া"], ["Submitted", "জমা দেওয়া"], ["Follow up", "খোঁজ নিন"], ["Resolved", "মিটে গেছে"]];
@@ -350,6 +352,12 @@ export function CitizenApp({
                 </div>
               </form>
             )}
+          </>)}
+
+          {tab === "escalate" && (<>
+            <h2>{t("Public grievance & escalation", "জনস্বার্থে অভিযোগ ও সমাধানের আবেদন")}</h2>
+            <p className="card muted">{t("Write your concern, review the post and choose where to share it. BanglaTrack does not publish automatically or submit a formal government complaint.", "আপনার সমস্যা লিখুন, পোস্ট দেখে নিন এবং কোথায় শেয়ার করবেন বেছে নিন। BanglaTrack নিজে থেকে পোস্ট প্রকাশ বা সরকারি অভিযোগ জমা দেয় না।")}</p>
+            <GrievanceComposer />
           </>)}
 
           {tab === "safety" && (<>

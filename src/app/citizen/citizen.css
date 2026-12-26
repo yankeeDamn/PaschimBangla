@@ -46,10 +46,10 @@
 .citizen .step{display:flex;gap:12px;align-items:flex-start}.citizen .step input{width:24px;height:24px;accent-color:var(--pine);flex:none;margin-top:2px}
 .citizen .done{justify-self:center;width:96px;height:96px}.citizen .done path,.citizen .done circle{fill:none;stroke:var(--pine);stroke-width:6;stroke-linecap:round;stroke-dasharray:300;animation:cz-draw 1s ease forwards}
 @keyframes cz-draw{from{stroke-dashoffset:300}}
-.citizen nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.citizen nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
 .citizen nav button{background:none;border:0;display:grid;justify-items:center;gap:2px;font-size:.75em;font-weight:600;color:var(--mute);min-height:54px;position:relative;z-index:1;padding:4px 0}
 .citizen nav svg{width:24px;height:24px}.citizen nav button[aria-current=page]{color:var(--ink)}
-.citizen nav .ind{position:absolute;top:0;left:4px;width:calc((100% - 8px)/5);height:4px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.citizen nav .ind{position:absolute;top:0;left:4px;width:calc((100% - 8px)/6);height:4px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .citizen nav .ind::after{content:"";display:block;margin:auto;width:32px;height:4px;border-radius:0 0 6px 6px;background:var(--gold)}
 .citizen dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(480px,100%);max-height:88vh;margin:auto auto 0;border-radius:24px 24px 0 0}
 .citizen dialog[open]{animation:cz-sheet .35s cubic-bezier(.2,.8,.2,1)}.citizen @keyframes sheet{from{transform:translateY(100%)}}
