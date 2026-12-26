@@ -4,7 +4,7 @@ import { currentUser, homeFor } from "@/lib/access";
 import { ownLawyer } from "@/lib/lawyer-service";
 import { LegalWorkspace } from "@/components/legal-navigation";
 import { LawyerDashboard } from "@/components/lawyer-dashboard";
-import { BilingualText, LanguageToggle } from "@/components/language-preference";
+import { BilingualText } from "@/components/language-preference";
 import { isCashfreeSandboxConfigured } from "@/lib/chamber-pilot";
 import Link from "next/link";
 import { ArrowUpRight, BriefcaseBusiness, FileCheck2, LockKeyhole, WalletCards } from "lucide-react";
@@ -28,7 +28,6 @@ export default async function Dashboard() {
   return (
     <LegalWorkspace user={user} title={profile.fullName}>
       <div className="form-stack" style={{ gap: 22 }}>
-        <div style={{ display: "flex", justifyContent: "flex-end" }}><LanguageToggle /></div>
         <section aria-labelledby="advocate-welcome" style={{ borderRadius: 18, padding: "clamp(20px, 4vw, 34px)", color: "#f7fbf8", background: "linear-gradient(125deg,#123d31 0%,#1c5b49 62%,#28745d 100%)", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 18, alignItems: "center" }}>
           <div className="form-stack" style={{ gap: 10 }}>
             <span style={{ color: "#c7e5d8", fontSize: 11, fontWeight: 800, letterSpacing: ".14em", textTransform: "uppercase" }}><BilingualText en="Verified advocate workspace" bn="যাচাইকৃত আইনজীবী কর্মক্ষেত্র" /></span>
