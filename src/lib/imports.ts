@@ -163,7 +163,7 @@ export function previewRows(kind: Resource, input: unknown[], d: Directory): Pre
     }
   });
 }
-export async function importDirectory(input: z.infer<typeof importInput>): Promise<Preview> {
+export async function importDirectory(input: z.infer<typeof importInput>, actorId: string): Promise<Preview> {
   const records = parseFile(input.format, input.content);
   return db().transaction(
     async (tx) => {
@@ -179,7 +179,7 @@ export async function importDirectory(input: z.infer<typeof importInput>): Promi
           409,
           "Preview this file again. The contents or directory have changed.",
         );
-      for (const row of rows) await persist(tx, input.resource, row.values, row.id);
+      for (const row of rows) await persist(tx, input.resource, row.values, actorId, row.id);
       return { rows, revision, saved: rows.length };
     },
     { isolationLevel: "serializable" },
