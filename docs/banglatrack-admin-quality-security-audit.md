@@ -2,7 +2,7 @@
 
 **Audit type:** Read-only source review  
 **Repository:** `yankeeDamn/PaschimBangla`  
-**Reviewed ref:** `main` as available during this review (source search returned commit `6416cfbf8a32d949b3a3f563a6c644c1962daca1`)  
+**Reviewed ref:** `main` at PR #99 base SHA `5e2a28a91340d621a7c4b485f0ba753cf8a96d42`  
 **Date:** 2026-12-28  
 **Status:** Initial source audit; runtime/security tests NOT RUN  
 **Scope rule:** Feature freeze. No production data changes, migrations, deployment or new product features.
@@ -31,7 +31,7 @@ No exploit is confirmed by this source review. All risks below require staging t
 - `src/lib/forms.ts`: strict object schemas, URL, phone, email, coordinate, map key, guide-step and document-list validation.
 - `src/lib/imports.ts` and `src/app/api/admin/import/route.ts`: CSV/JSON parsing, preview/commit, row validation, revision hash and serializable transaction.
 - `src/app/admin/jurisdictions/page.tsx`: draft/verified/published transitions, revision check and audit event for jurisdiction mappings.
-- `src/app/admin/representatives/page.tsx`: representative editing, source evidence, draft reset on edit, status transitions, revision check and audit events.
+- `src/app/admin/representatives/page.tsx`: representative editing, source evidence, draft reset on edit, revision check and audit events.
 
 ### Other administration areas
 - `src/app/admin/source-review/page.tsx`: source review queue with confirmation/revision decisions.
