@@ -15,6 +15,16 @@ export function StatewideDirectory() {
   const kolkata = slug === "kolkata" ? kolkataStations.filter(s=>s.name.toLowerCase().includes(q)) : [];
   return <section className="admin-box form-stack">
     <h2>Statewide official directories</h2>
+    <article className="office-card" aria-label="West Bengal Police state department">
+      <small>STATE-LEVEL LAW ENFORCEMENT · পশ্চিমবঙ্গ পুলিশ</small>
+      <h3>West Bengal Police</h3>
+      <p>State police department and statewide police-unit directory. Use the official portal to identify the correct district, commissionerate or police unit for your area.</p>
+      <p><a href="https://wbpolice.gov.in/" target="_blank" rel="noopener noreferrer">West Bengal Police official website ↗</a></p>
+      <p><a href="https://x.com/WBPolice" target="_blank" rel="noopener noreferrer">@WBPolice · Official X profile ↗</a></p>
+      <p><a href="https://www.wbpolice.gov.in/wbp/Common/WBP_Viewunitlist.aspx?IsOthers=False" target="_blank" rel="noopener noreferrer">Statewide police unit and station directory ↗</a></p>
+      <p><a href="https://birbhumpolice.wb.gov.in/PublicGrievanceCell" target="_blank" rel="noopener noreferrer">Birbhum Police public grievance cell ↗</a></p>
+      <small>Department website and official unit directory are the primary sources. Social profile links are provided for reference; verify the profile before tagging. For emergencies, call 112.</small>
+    </article>
     <label>District<select value={slug} onChange={e=>{setSlug(e.target.value);setSearch("");}}>
       {districtSeed.map(d=><option key={d.slug} value={d.slug}>{d.name}</option>)}</select></label>
     <a href={district.official_portal_url}>{district.name} district administration</a>
